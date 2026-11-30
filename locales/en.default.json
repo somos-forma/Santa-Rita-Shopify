@@ -161,6 +161,7 @@
     "blog_details_separator": "|",
     "cart_estimated_total": "Estimated total",
     "cart_total_saved": "Total saved",
+    "cart_savings_message_html": "You're <strong>saving {{ amount }}</strong> on your order!",
     "cart_title": "Cart",
     "cart_subtotal": "Subtotal",
     "cart_total": "Cart total",

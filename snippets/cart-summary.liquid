@@ -56,6 +56,8 @@
     {%- endif -%}
   </div>
 
+  {% render 'cart-savings' %}
+
   {% if settings.show_cart_note or settings.show_add_discount_code %}
     <div class="cart-actions">
       {% if settings.show_cart_note %}
@@ -243,7 +245,6 @@
 
   <div class="cart-totals__container{% if settings.show_installments %} cart-totals__container--has-installments{% endif %}">
     <div class="cart-totals__status" role="status" aria-atomic="true">
-      {% render 'cart-savings' %}
       <span
         class="cart-totals__item cart-totals__total"
       >

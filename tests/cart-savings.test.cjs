@@ -21,7 +21,10 @@ function renderer(globals) {
   }
   liquid.registerFilter('money', (value) => `money:${value}`);
   liquid.registerFilter('money_with_currency', (value) => `currency:${value}`);
-  liquid.registerFilter('t', (key) => key);
+  liquid.registerFilter('t', (key, ...args) => {
+    const amountArg = args.find((arg) => Array.isArray(arg) && arg[0] === 'amount');
+    return amountArg ? `${key} ${amountArg[1]}` : key;
+  });
   return liquid;
 }
 
