@@ -56,6 +56,9 @@
     {%- endif -%}
   </div>
 
+  {% # Aviso de ahorro total (experimento Metrix, nov 2026) # %}
+  {% render 'cart-savings' %}
+
   {% if settings.show_cart_note or settings.show_add_discount_code %}
     <div class="cart-actions">
       {% if settings.show_cart_note %}
