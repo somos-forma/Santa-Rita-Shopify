@@ -5,12 +5,23 @@
   if customer and settings.age_gate_show_for_logged_in_customers == false
     assign should_render_age_gate = false
   endif
+
+  # Textos de botones: si en el editor quedan los valores por defecto del esquema
+  # ("Sí" / "No"), se usan los textos explícitos. Cualquier otro texto escrito en el editor se respeta.
+  assign age_gate_accept_label = settings.age_gate_accept_label | strip
+  if age_gate_accept_label == blank or age_gate_accept_label == 'Sí' or age_gate_accept_label == 'Si'
+    assign age_gate_accept_label = 'Sí, soy mayor de 18 años'
+  endif
+
+  assign age_gate_reject_label = settings.age_gate_reject_label | strip
+  if age_gate_reject_label == blank or age_gate_reject_label == 'No'
+    assign age_gate_reject_label = 'No, soy menor'
+  endif
 %}
 
 {% comment %}
   Diseño simplificado (nov 2026): sin imagen en ningún dispositivo, panel de una columna.
-  Botón "Sí" a la izquierda y "No" a la derecha.
-  Versión compacta para pantallas bajas (celular en horizontal).
+  Botones apilados con "Sí, soy mayor de 18 años" primero (en horizontal de celular, lado a lado con Sí a la izquierda).
   El ajuste "Imagen del modal" (settings.age_gate_image) queda sin uso.
 {% endcomment %}
 
@@ -85,7 +96,7 @@
             class="age-gate__button age-gate__button--primary"
             data-age-gate-accept
           >
-            {{ settings.age_gate_accept_label | default: 'Sí' }}
+            {{ age_gate_accept_label }}
           </button>
 
           <button
@@ -93,7 +104,7 @@
             class="age-gate__button age-gate__button--secondary"
             data-age-gate-reject
           >
-            {{ settings.age_gate_reject_label | default: 'No' }}
+            {{ age_gate_reject_label }}
           </button>
         </div>
       </div>
@@ -169,19 +180,19 @@
 
     .age-gate__actions {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr;
       gap: 12px;
-      width: min(100%, 352px);
+      width: min(100%, 320px);
     }
 
     .age-gate__button {
       min-height: 48px;
-      padding: 0 24px;
+      padding: 10px 20px;
       border: 1px solid #9d1238;
       border-radius: 10px;
       font: inherit;
       font-weight: 600;
-      line-height: 1;
+      line-height: 1.2;
       cursor: pointer;
       transition:
         background-color 160ms ease,
@@ -225,7 +236,7 @@
 
       .age-gate__content {
         gap: 16px;
-        padding: 80px 30px;
+        padding: 72px 30px;
       }
 
       .age-gate__question {
@@ -237,7 +248,8 @@
       }
     }
 
-    /* Pantallas bajas: celular en horizontal o ventanas de poca altura */
+    /* Pantallas bajas: celular en horizontal o ventanas de poca altura.
+       Botones lado a lado (Sí a la izquierda) para que todo quepa sin scroll. */
     @media screen and (max-height: 600px) {
       .age-gate {
         padding:
@@ -248,7 +260,7 @@
       }
 
       .age-gate__panel {
-        width: min(100%, 460px);
+        width: min(100%, 520px);
         max-height: calc(100vh - 24px);
         max-height: calc(100dvh - 24px);
       }
@@ -273,11 +285,14 @@
       }
 
       .age-gate__actions {
-        width: min(100%, 320px);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: min(100%, 440px);
       }
 
       .age-gate__button {
         min-height: 44px;
+        padding: 8px 14px;
+        font-size: 14px;
       }
     }
   </style>
