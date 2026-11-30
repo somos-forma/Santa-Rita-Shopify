@@ -588,10 +588,15 @@
     container: santa-rita-card-form / inline-size;
   }
 
+  .santa-rita-product-card__button-icon {
+    display: none;
+  }
+
   /* Adapt to the available card width, including two-column mobile grids. */
   @container santa-rita-card-form (max-width: 210px) {
     .santa-rita-product-card__form .santa-rita-product-card__actions {
       grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
     }
 
     .santa-rita-product-card__form .santa-rita-product-card__amount {
@@ -600,15 +605,18 @@
 
     .santa-rita-product-card__form .santa-rita-product-card__amount button {
       flex-basis: 32px;
-      min-height: 44px;
+      min-height: 40px;
     }
 
     .santa-rita-product-card .santa-rita-product-card__form .santa-rita-product-card__button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       min-width: 0;
-      min-height: 44px;
-      padding-inline: 8px;
-      white-space: normal;
-      overflow-wrap: anywhere;
+      min-height: 42px;
+      padding: 8px 10px;
+      white-space: nowrap;
     }
 
     .santa-rita-product-card .santa-rita-product-card__form .santa-rita-product-card__quantity-options {
@@ -662,26 +670,17 @@
       overflow-wrap: anywhere;
     }
   }
-  .santa-rita-product-card__button-icon {
-    display: none;
-  }
-
   @media screen and (max-width: 749px) {
-    .santa-rita-product-card__form .santa-rita-product-card__actions {
+    .product-grid-container--santa-rita .santa-rita-product-card__form .santa-rita-product-card__actions {
       grid-template-columns: minmax(0, 1fr);
       gap: 8px;
     }
 
-    .santa-rita-product-card__form .santa-rita-product-card__amount {
-      justify-content: space-between;
+    .product-grid-container--santa-rita .santa-rita-product-card__form .santa-rita-product-card__amount {
+      display: none;
     }
 
-    .santa-rita-product-card__form .santa-rita-product-card__amount button {
-      flex-basis: 32px;
-      min-height: 40px;
-    }
-
-    .santa-rita-product-card .santa-rita-product-card__form .santa-rita-product-card__button {
+    .product-grid-container--santa-rita .santa-rita-product-card .santa-rita-product-card__form .santa-rita-product-card__button {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -690,21 +689,6 @@
       min-height: 42px;
       padding: 8px 10px;
       white-space: nowrap;
-    }
-
-    .santa-rita-product-card__button-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      width: 18px;
-      height: 18px;
-      --icon-stroke-width: 1.5px;
-    }
-
-    .santa-rita-product-card__button-icon svg {
-      width: 100%;
-      height: 100%;
     }
   }
 {% endstylesheet %}
