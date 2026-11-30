@@ -96,6 +96,22 @@
       slider.style.setProperty('--sr-price-max', `${(Number(maxRange.value) / maxValue) * 100}%`);
     };
 
+    const syncCollectionNavHeight = (container) => {
+      const nav = container.querySelector('.santa-rita-collection-nav');
+      if (nav instanceof HTMLElement) {
+        container.style.setProperty('--sr-collection-nav-height', `${Math.round(nav.getBoundingClientRect().height)}px`);
+      }
+    };
+
+    const syncCollectionNavSticky = () => {
+      document.querySelectorAll('[data-santa-rita-collection] .santa-rita-collection-nav').forEach((nav) => {
+        if (!(nav instanceof HTMLElement)) return;
+        const stickyTop = parseFloat(window.getComputedStyle(nav).top) || 0;
+        const isStuck = nav.getBoundingClientRect().top <= stickyTop + 1;
+        nav.classList.toggle('is-stuck', isStuck);
+      });
+    };
+
     const applyFilterState = () => {
       document.querySelectorAll('[data-santa-rita-collection]').forEach((container) => {
         const shouldOpen = window.santaRitaCollectionFiltersOpen === true;
@@ -103,9 +119,19 @@
 
         container.classList.toggle('santa-rita-filters-open', shouldOpen);
         toggle?.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+        syncCollectionNavHeight(container);
         container.querySelectorAll('[data-sr-price-slider]').forEach((slider) => setupSlider(slider, true));
       });
+      syncCollectionNavSticky();
     };
+
+    window.addEventListener('scroll', syncCollectionNavSticky, { passive: true });
+    window.addEventListener('resize', () => {
+      document.querySelectorAll('[data-santa-rita-collection]').forEach((container) => {
+        syncCollectionNavHeight(container);
+      });
+      syncCollectionNavSticky();
+    }, { passive: true });
 
     const syncSlider = (range) => {
       const slider = range.closest('[data-sr-price-slider]');
@@ -174,6 +200,7 @@
 
       window.santaRitaCollectionFiltersOpen = isOpen;
       toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (container) syncCollectionNavHeight(container);
 
       container?.querySelectorAll('[data-sr-price-slider]').forEach((slider) => setupSlider(slider, true));
 
@@ -599,14 +626,34 @@
   }
 
   .santa-rita-collection-nav {
-    grid-column: var(--centered);
+    position: sticky;
+    top: 0;
+    z-index: calc(var(--layer-sticky) - 1);
+    grid-column: var(--full-width);
     display: flex;
     align-items: center;
     gap: 28px;
-    padding-block: 24px;
+    padding-block: 20px;
+    padding-inline: var(--util-page-margin-offset);
     border-top: 1px solid rgba(140, 26, 62, 0.12);
     border-bottom: 1px solid rgba(140, 26, 62, 0.12);
+    background: #FFFCF7;
+    box-shadow: none;
     color: #21000f;
+  }
+
+  body:has(> #header-group header-component[sticky='always']) .santa-rita-collection-nav,
+  body:has(> #header-group header-component[sticky][data-sticky-state='active']) .santa-rita-collection-nav {
+    top: calc(var(--header-height, 0px) - 1px);
+  }
+
+  .santa-rita-collection-nav.is-stuck {
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+  }
+
+  .santa-rita-collection-nav:has(.facets__panel[open]) {
+    z-index: var(--layer-overlay);
   }
 
   .santa-rita-collection-nav__filter,
@@ -784,6 +831,29 @@
     pointer-events: auto;
     transform: translateX(0);
     visibility: visible;
+  }
+
+  @media screen and (min-width: 750px) {
+    .product-grid-container--santa-rita.santa-rita-filters-open .facets-block-wrapper--vertical:not(#filters-drawer) {
+      position: sticky;
+      top: calc(var(--sr-collection-nav-height, 84px) - 1px);
+      align-self: start;
+      max-height: calc(100dvh - var(--sr-collection-nav-height, 84px) - 16px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-bottom: 24px;
+      padding-inline-end: 8px;
+    }
+
+    body:has(> #header-group header-component[sticky='always'])
+      .product-grid-container--santa-rita.santa-rita-filters-open
+      .facets-block-wrapper--vertical:not(#filters-drawer),
+    body:has(> #header-group header-component[sticky][data-sticky-state='active'])
+      .product-grid-container--santa-rita.santa-rita-filters-open
+      .facets-block-wrapper--vertical:not(#filters-drawer) {
+      top: calc(var(--header-height, 0px) + var(--sr-collection-nav-height, 84px) - 1px);
+      max-height: calc(100dvh - var(--header-height, 0px) - var(--sr-collection-nav-height, 84px) - 16px);
+    }
   }
 
   .product-grid-container--santa-rita.santa-rita-filters-transitioning .product-grid {

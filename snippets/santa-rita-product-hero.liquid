@@ -589,6 +589,14 @@ resolved subtitle: {{ subtitle }}</pre>
   </div>
 </section>
 
+{% render 'santa-rita-mobile-sticky-bar',
+  product: product,
+  variant: variant,
+  image: image,
+  section_id: section.id,
+  wpd_product_collection_ids: wpd_product_collection_ids
+%}
+
 <script>
   if (!customElements.get('santa-rita-product-presentation-selector')) {
     customElements.define(
