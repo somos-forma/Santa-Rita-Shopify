@@ -16,7 +16,7 @@
           "type": "_product-media-gallery",
           "static": true,
           "settings": {
-            "media_presentation": "grid",
+            "media_presentation": "carousel",
             "media_columns": "two",
             "image_gap": 4,
             "large_first_image": false,
@@ -338,7 +338,8 @@
     "santa_rita_product_more_info": {
       "type": "santa-rita-product-more-info",
       "settings": {
-        "heading": "Más información del producto"
+        "heading": "Más información del producto",
+        "open_by_default": true
       }
     },
     "santa_rita_wine_reviews": {
@@ -354,6 +355,7 @@
     "santa_rita_related_wines": {
       "type": "santa-rita-product-related-wines",
       "settings": {
+        "product_card_image_scale": 100,
         "heading": "Tus próximos vinos",
         "max_products": 12,
         "autoplay": true,
@@ -362,7 +364,9 @@
         "pack_label": "x12 un.",
         "unit_price_label": "$2.970",
         "liter_price_label": "$3.960",
-        "rating_count": "134"
+        "rating_count": "134",
+        "excluded_collections": [],
+        "excluded_tags": ""
       }
     }
   },
