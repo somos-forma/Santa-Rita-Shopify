@@ -14,14 +14,30 @@
     "header_announcements_9jGBFp": {
       "type": "header-announcements",
       "blocks": {
+        "announcement_hChRfC": {
+          "type": "_announcement",
+          "name": "t:names.announcement",
+          "settings": {
+            "text": "&nbsp;10MIL DE REGALO con EL codigo &nbsp;",
+            "span": "&nbsp;BLACKMP&nbsp;",
+            "link": "",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "weight": "",
+            "letter_spacing": "normal",
+            "case": "none"
+          },
+          "blocks": {}
+        },
         "announcement_KeVUtN": {
           "type": "_announcement",
           "name": "t:names.announcement",
+          "disabled": true,
           "settings": {
             "text": "Despacho gratis",
             "span": "SOLO RM",
             "link": "",
-            "font": "var(--font-subheading--family)",
+            "font": "var(--font-heading--family)",
             "font_size": "0.75rem",
             "weight": "",
             "letter_spacing": "normal",
@@ -45,6 +61,7 @@
         }
       },
       "block_order": [
+        "announcement_hChRfC",
         "announcement_KeVUtN",
         "announcement_BxgCk9"
       ],
