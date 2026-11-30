@@ -9,6 +9,7 @@
 
 {% comment %}
   Diseño simplificado (nov 2026): sin imagen en ningún dispositivo, panel de una columna.
+  Botón "Sí" a la izquierda y "No" a la derecha.
   El ajuste "Imagen del modal" (settings.age_gate_image) queda sin uso.
 {% endcomment %}
 
@@ -80,18 +81,18 @@
         <div class="age-gate__actions">
           <button
             type="button"
-            class="age-gate__button age-gate__button--secondary"
-            data-age-gate-reject
-          >
-            {{ settings.age_gate_reject_label | default: 'No' }}
-          </button>
-
-          <button
-            type="button"
             class="age-gate__button age-gate__button--primary"
             data-age-gate-accept
           >
             {{ settings.age_gate_accept_label | default: 'Sí' }}
+          </button>
+
+          <button
+            type="button"
+            class="age-gate__button age-gate__button--secondary"
+            data-age-gate-reject
+          >
+            {{ settings.age_gate_reject_label | default: 'No' }}
           </button>
         </div>
       </div>
