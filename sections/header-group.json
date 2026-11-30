@@ -14,6 +14,21 @@
     "header_announcements_9jGBFp": {
       "type": "header-announcements",
       "blocks": {
+        "announcement_yqja8b": {
+          "type": "_announcement",
+          "name": "t:names.announcement",
+          "settings": {
+            "text": "&nbsp;ENVÍO GRATIS - Sobre $30.000 en pedidos &nbsp;",
+            "span": "&nbsp;SOLO RM",
+            "link": "",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "weight": "",
+            "letter_spacing": "normal",
+            "case": "none"
+          },
+          "blocks": {}
+        },
         "announcement_hChRfC": {
           "type": "_announcement",
           "name": "t:names.announcement",
@@ -47,6 +62,7 @@
         },
         "announcement_BxgCk9": {
           "type": "_announcement",
+          "disabled": true,
           "settings": {
             "text": "#1 MEJOR VIÑA DEL MUNDO",
             "span": "GUÍA FORBES",
@@ -61,6 +77,7 @@
         }
       },
       "block_order": [
+        "announcement_yqja8b",
         "announcement_hChRfC",
         "announcement_KeVUtN",
         "announcement_BxgCk9"
