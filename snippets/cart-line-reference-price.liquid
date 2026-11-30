@@ -1,0 +1,41 @@
+{%- doc -%}
+  Outputs the regular unit price applicable to this customer, in Shopify money units.
+  WCP tariffs replace the public compare-at price. Shopify prices retain their
+  buyer context. WCP volume discounts are deliberately not part of the reference.
+
+  @param {line_item} item - Cart line to evaluate.
+  @example
+  {% capture reference_price %}{% render 'cart-line-reference-price', item: item %}{% endcapture %}
+{%- enddoc -%}
+
+{%- liquid
+  assign reference_price = item.original_price
+  assign reference_price = item.variant.compare_at_price | default: 0 | at_least: reference_price
+-%}
+
+{%- if customer and shop.metafields.wcp_status.wcp_status != 'disabled' -%}
+  {%- capture customer_prices -%}
+    {%- render 'wcp_discount', wcp_discount: item.product, wpd_discount_variant: item.variant, wpd_is_render: 'yes' -%}
+  {%- endcapture -%}
+  {%- liquid
+    assign price_parts = customer_prices | strip | split: '|'
+    assign individual_tag = price_parts[6] | strip
+    assign group_tag = price_parts[8] | strip
+    assign multiplier = price_parts[7] | plus: 0
+    assign set_prices = item.product.metafields.wcp_set_prices.wcp_set_prices | split: ','
+  -%}
+  {%- if individual_tag != blank or group_tag != blank -%}
+    {%- capture customer_reference -%}
+      {%- render 'wcp_variant',
+        wcp_variant: item.variant,
+        wcp_discount_value: multiplier,
+        set_prices_array: set_prices,
+        v_discount_tag: individual_tag,
+        reference_price_only: true
+      -%}
+    {%- endcapture -%}
+    {%- assign reference_price = customer_reference | strip | plus: 0 -%}
+  {%- endif -%}
+{%- endif -%}
+
+{{- reference_price -}}

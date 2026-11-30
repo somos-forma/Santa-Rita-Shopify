@@ -1,0 +1,95 @@
+{%- doc -%}
+  Renders positive merchandise savings for the cart page and drawer using cart,
+  customer and theme currency settings. Shopify allocations include both line and
+  cart discounts, so they are subtracted once from original_line_price. Shipping
+  discounts and customer tariff reductions are not presented as savings.
+
+  @example
+  {% render 'cart-savings' %}
+{%- enddoc -%}
+
+{%- assign total_savings = 0 -%}
+{%- for item in cart.items -%}
+  {%- capture reference_price -%}
+    {%- render 'cart-line-reference-price', item: item -%}
+  {%- endcapture -%}
+  {%- liquid
+    assign reference_total = reference_price | strip | plus: 0 | times: item.quantity
+    assign allocated_discount = 0
+    for allocation in item.discount_allocations
+      assign allocated_discount = allocated_discount | plus: allocation.amount
+    endfor
+    assign paid_total = item.original_line_price | minus: allocated_discount | at_least: 0
+    assign line_savings = reference_total | minus: paid_total | at_least: 0
+    assign total_savings = total_savings | plus: line_savings
+  -%}
+{%- endfor -%}
+
+{%- if total_savings > 0 -%}
+  <span class="cart-totals__item cart-totals__savings" data-testid="cart-savings">
+    <span class="cart-totals__savings-label cart-primary-typography">
+      <span class="cart-totals__savings-icon" aria-hidden="true">
+        {{- 'icon-discount.svg' | inline_asset_content -}}
+      </span>
+      {{ 'content.cart_total_saved' | t }}
+    </span>
+    <span class="cart-totals__savings-value cart-secondary-typography" data-testid="cart-savings-value">
+      {%- if settings.currency_code_enabled_cart_total -%}
+        {{- total_savings | money_with_currency -}}
+      {%- else -%}
+        {{- total_savings | money -}}
+      {%- endif -%}
+    </span>
+  </span>
+{%- endif -%}
+
+{% stylesheet %}
+  .cart-totals__savings {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--gap-2xs) var(--gap-sm);
+    padding: 0.375rem var(--padding-sm);
+    margin-block-end: var(--margin-2xs);
+    border-radius: 7px;
+    background-color: #8c1a3e;
+    font-size: var(--font-size--xs);
+    line-height: 1.25;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+  }
+
+  .cart-page__summary .cart-totals__savings {
+    background-color: #000000;
+  }
+
+  .cart-totals__savings > span {
+    min-width: 0;
+  }
+
+  .cart-totals__savings .cart-totals__savings-label {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-2xs);
+    font-weight: 500;
+    color: inherit;
+  }
+
+  .cart-totals__savings-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .cart-totals__savings-icon svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .cart-totals__savings .cart-totals__savings-value {
+    margin-inline-start: auto;
+    font-size: var(--font-size--sm);
+    font-weight: var(--font-weight-bold);
+    font-variant-numeric: tabular-nums;
+    color: inherit;
+    text-align: end;
+  }
+{% endstylesheet %}
