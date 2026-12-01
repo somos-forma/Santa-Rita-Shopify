@@ -18,7 +18,7 @@
           "type": "_announcement",
           "name": "t:names.announcement",
           "settings": {
-            "text": "&nbsp;ENVÍO GRATIS - Sobre $30.000 en pedidos &nbsp;",
+            "text": "&nbsp;ENVÍO GRATIS - Sobre $50.000 en pedidos &nbsp;",
             "span": "&nbsp;SOLO RM",
             "link": "",
             "font": "var(--font-subheading--family)",
@@ -32,6 +32,7 @@
         "announcement_hChRfC": {
           "type": "_announcement",
           "name": "t:names.announcement",
+          "disabled": true,
           "settings": {
             "text": "&nbsp;10MIL DE REGALO con EL codigo &nbsp;",
             "span": "&nbsp;BLACKMP&nbsp;",

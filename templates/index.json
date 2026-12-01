@@ -17,8 +17,8 @@
           "name": "test black",
           "settings": {
             "media_type": "video",
-            "video": "shopify://files/videos/BANNER DESKTOP.mp4",
-            "video_mobile": "shopify://files/videos/Video Back Home mobile (1).mp4",
+            "video": "shopify://files/videos/vino-escudo-amaranta-medalla.mp4",
+            "video_mobile": "shopify://files/videos/vino-escudo--amaranta-medalla.mp4",
             "video_asset_name": "",
             "heading": "",
             "text": "",
@@ -101,7 +101,6 @@
           "disabled": true,
           "settings": {
             "media_type": "video",
-            "video_mobile": "shopify://files/videos/800x800.mp4",
             "video_asset_name": "",
             "heading": "",
             "text": "",
