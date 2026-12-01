@@ -91,13 +91,13 @@ export class DialogComponent extends Component {
       subtree: false,
     });
 
+    dialog.close();
+    dialog.classList.remove('dialog-closing');
+
     document.body.style.width = '';
     document.body.style.position = '';
     document.body.style.top = '';
     window.scrollTo({ top: this.#previousScrollY, behavior: 'instant' });
-
-    dialog.close();
-    dialog.classList.remove('dialog-closing');
 
     this.dispatchEvent(new DialogCloseEvent());
   };

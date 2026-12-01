@@ -52,6 +52,26 @@ class CartDrawerComponent extends DialogComponent {
   #handleHistoryClose = () => {
     this.#historyAbortController?.abort();
     if (history.state?.cartDrawerOpen) {
+      const targetScrollY = window.scrollY;
+      const previousRestoration = history.scrollRestoration;
+      history.scrollRestoration = 'manual';
+
+      window.addEventListener(
+        'popstate',
+        () => {
+          if (!this.refs.dialog?.open) {
+            window.scrollTo({ top: targetScrollY, behavior: 'instant' });
+          }
+          requestAnimationFrame(() => {
+            if (!this.refs.dialog?.open) {
+              window.scrollTo({ top: targetScrollY, behavior: 'instant' });
+            }
+            history.scrollRestoration = previousRestoration;
+          });
+        },
+        { once: true }
+      );
+
       history.back();
     }
   };
