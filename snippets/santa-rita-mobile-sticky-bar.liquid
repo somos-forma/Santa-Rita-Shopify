@@ -484,16 +484,16 @@
     .santa-rita-sticky-bar__inner {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      gap: 12px;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
     }
 
     .santa-rita-sticky-bar__presentations {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 4px;
-      padding: 3px;
-      border-radius: 10px;
+      padding: 4px;
+      border-radius: 11px;
       background: #f5f1ed;
     }
 
@@ -502,14 +502,14 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      min-height: 34px;
-      padding: 4px 8px;
+      min-height: 38px;
+      padding: 5px 8px;
       border: 0;
       border-radius: 8px;
       background: transparent;
       color: #4a3a40;
       font: inherit;
-      font-size: 13px;
+      font-size: clamp(13px, 3.6vw, 14px);
       font-weight: 600;
       line-height: 1.1;
       cursor: pointer;
@@ -538,11 +538,11 @@
       display: inline-flex;
       align-items: center;
       flex-shrink: 0;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: #8c1a3e;
       color: #ffffff;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       line-height: 1.1;
     }
@@ -558,15 +558,15 @@
     .santa-rita-sticky-bar__product {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       min-width: 0;
       flex: 1 1 auto;
     }
 
     .santa-rita-sticky-bar__thumb {
-      flex: 0 0 34px;
-      width: 34px;
-      height: 46px;
+      flex: 0 0 40px;
+      width: 40px;
+      height: 54px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -582,7 +582,7 @@
     .santa-rita-sticky-bar__info {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
       min-width: 0;
       flex: 1 1 auto;
     }
@@ -591,7 +591,7 @@
       margin: 0;
       color: #21000f;
       font-family: var(--font-heading--family);
-      font-size: 13px;
+      font-size: clamp(13px, 3.6vw, 15px);
       font-weight: 600;
       line-height: 1.2;
       display: -webkit-box;
@@ -604,7 +604,7 @@
       display: flex;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
       line-height: 1.15;
     }
 
@@ -614,14 +614,14 @@
 
     .santa-rita-sticky-bar__price-panel strong {
       color: #21000f;
-      font-size: 15px;
+      font-size: clamp(15px, 4.2vw, 17px);
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
     .santa-rita-sticky-bar__price-panel s {
       color: #8c7b80;
-      font-size: 11px;
+      font-size: clamp(11px, 3vw, 12.5px);
       font-variant-numeric: tabular-nums;
     }
 
@@ -636,8 +636,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: space-between;
-      width: 88px;
-      height: 44px;
+      width: clamp(86px, 24vw, 98px);
+      height: 48px;
       border: 1px solid #e5ded9;
       border-radius: 10px;
       background: #ffffff;
@@ -647,14 +647,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
+      width: 30px;
       height: 100%;
       padding: 0;
       border: 0;
       background: transparent;
       color: #4a3a40;
       font: inherit;
-      font-size: 16px;
+      font-size: 18px;
       cursor: pointer;
     }
 
@@ -671,7 +671,7 @@
       background: transparent;
       color: #21000f;
       font: inherit;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       text-align: center;
       appearance: textfield;
@@ -688,8 +688,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 46px;
-      height: 44px;
+      width: 50px;
+      height: 48px;
       padding: 0;
       border: 0;
       border-radius: 10px;
@@ -710,8 +710,8 @@
 
     .santa-rita-sticky-bar__add-icon {
       display: inline-flex;
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       --icon-stroke-width: 1.5px;
     }
 
@@ -721,7 +721,7 @@
     }
 
     body:has(.santa-rita-sticky-bar) {
-      padding-bottom: 120px;
+      padding-bottom: 136px;
     }
   }
 
