@@ -630,44 +630,57 @@
     }
 
     .santa-rita-product-card .santa-rita-product-card__form .santa-rita-product-card__quantity-label {
-      grid-template-columns: minmax(0, 1fr) 14px;
+      grid-template-columns: minmax(0, 1fr) 12px;
       grid-template-rows: auto auto 1fr;
       align-items: start;
       height: 100%;
-      gap: 6px 2px;
-      padding: 8px 4px;
+      gap: 4px 2px;
+      padding: 6px 5px;
+      overflow: hidden;
     }
 
     .santa-rita-product-card .santa-rita-product-card__form .santa-rita-product-card__quantity-count {
       grid-column: 1;
       grid-row: 1;
       min-width: 0;
-      line-height: 1.25;
+      font-size: 11px;
+      line-height: 1.2;
       overflow-wrap: break-word;
     }
 
     .santa-rita-product-card .santa-rita-product-card__form .santa-rita-product-card__quantity-check {
       grid-column: 2;
       grid-row: 1;
+      width: 12px;
+      height: 12px;
     }
 
-    .santa-rita-product-card .santa-rita-product-card__form .santa-rita-product-card__quantity-price,
+    .santa-rita-product-card .santa-rita-product-card__form .santa-rita-product-card__quantity-price {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      min-width: 0;
+      font-size: clamp(10.5px, 7cqi, 13px);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
     .santa-rita-product-card .santa-rita-product-card__form .santa-rita-product-card__quantity-unavailable {
       grid-column: 1 / -1;
       grid-row: 2;
       min-width: 0;
-      line-height: 1.25;
+      font-size: 10px;
+      line-height: 1.2;
       white-space: normal;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
     }
 
     .santa-rita-product-card .santa-rita-product-card__form .santa-rita-product-card__quantity-compare {
       grid-column: 1 / -1;
       grid-row: 3;
       min-width: 0;
-      line-height: 1.25;
-      white-space: normal;
-      overflow-wrap: anywhere;
+      font-size: clamp(9.5px, 6cqi, 11px);
+      line-height: 1.2;
+      white-space: nowrap;
     }
   }
   @media screen and (max-width: 749px) {
@@ -688,6 +701,66 @@
       min-width: 0;
       min-height: 42px;
       padding: 8px 10px;
+      white-space: nowrap;
+    }
+  }
+
+  @media screen and (max-width: 319px) {
+    .santa-rita-product-card .santa-rita-product-card__form .santa-rita-product-card__quantity-options {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .santa-rita-product-card .santa-rita-product-card__form .santa-rita-product-card__quantity-label {
+      grid-template-columns: minmax(0, 1fr) 12px;
+      grid-template-rows: auto auto 1fr;
+      align-items: start;
+      height: 100%;
+      gap: 4px 2px;
+      padding: 6px 8px;
+      overflow: hidden;
+    }
+
+    .santa-rita-product-card .santa-rita-product-card__form .santa-rita-product-card__quantity-count {
+      grid-column: 1;
+      grid-row: 1;
+      min-width: 0;
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    .santa-rita-product-card .santa-rita-product-card__form .santa-rita-product-card__quantity-check {
+      grid-column: 2;
+      grid-row: 1;
+      width: 12px;
+      height: 12px;
+    }
+
+    .santa-rita-product-card .santa-rita-product-card__form .santa-rita-product-card__quantity-price {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      min-width: 0;
+      font-size: 13px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .santa-rita-product-card .santa-rita-product-card__form .santa-rita-product-card__quantity-unavailable {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      min-width: 0;
+      font-size: 11px;
+      line-height: 1.2;
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+
+    .santa-rita-product-card .santa-rita-product-card__form .santa-rita-product-card__quantity-compare {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      min-width: 0;
+      font-size: 11px;
+      line-height: 1.2;
       white-space: nowrap;
     }
   }
