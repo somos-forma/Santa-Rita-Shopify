@@ -451,6 +451,137 @@
       </aside>
     </div>
   </div>
+
+  {% if section.settings.show_related_tours %}
+    {% liquid
+      assign current_tour_handle = current_tour.system.handle
+      assign tours_page_url = section.settings.tours_page.url | default: '/pages/tours'
+      assign related_tours_heading = section.settings.related_tours_heading | default: 'Otros tours que te pueden interesar'
+      assign related_card_button_label = section.settings.related_tours_button_label | default: 'Ver más'
+      assign all_tours_button_label = section.settings.all_tours_button_label | default: 'Ir a la página principal de tours'
+      assign related_tours_count = 0
+
+      for related_tour in metaobjects.tour.values
+        if related_tour.system.handle == current_tour_handle
+          continue
+        endif
+        assign related_tours_count = related_tours_count | plus: 1
+        if related_tours_count >= 4
+          break
+        endif
+      endfor
+    %}
+
+    {% if related_tours_count > 0 %}
+      <section
+        class="santa-rita-tour-related"
+        aria-labelledby="santa-rita-tour-related-title-{{ section.id }}"
+      >
+        <div class="santa-rita-tour-related__inner">
+          {% if related_tours_heading != blank %}
+            <h2 id="santa-rita-tour-related-title-{{ section.id }}" class="santa-rita-tour-related__heading">
+              {{ related_tours_heading }}
+            </h2>
+          {% endif %}
+
+          <div class="santa-rita-tour-related__grid">
+            {% assign rendered_related_tours = 0 %}
+            {% for related_tour in metaobjects.tour.values %}
+              {% if related_tour.system.handle == current_tour_handle %}
+                {% continue %}
+              {% endif %}
+              {% if rendered_related_tours >= 4 %}
+                {% break %}
+              {% endif %}
+              {% assign rendered_related_tours = rendered_related_tours | plus: 1 %}
+
+              {% liquid
+                assign related_title = related_tour.title.value | default: related_tour.title | default: related_tour.system.handle
+                assign related_image = related_tour.banner_image.value | default: related_tour.banner_image
+                assign related_duration = related_tour.duration.value | default: related_tour.duration
+                assign related_description = related_tour.short_description.value | default: related_tour.short_description
+                assign related_price = related_tour.price.value | default: related_tour.price
+                assign related_price_amount = related_price.amount | default: related_price | default: 0
+                assign related_price_number = related_price_amount | plus: 0
+                assign related_price_cents = related_price_number | round
+                assign related_is_free = false
+                if related_price_number <= 0
+                  assign related_is_free = true
+                endif
+                assign related_url = related_tour.system.url | default: tours_page_url
+              %}
+
+              <article class="santa-rita-tour-related__card">
+                <a
+                  class="santa-rita-tour-related__media"
+                  href="{{ related_url }}"
+                  aria-label="Ver {{ related_title | escape }}"
+                >
+                  {% if related_image != blank %}
+                    {{
+                      related_image
+                      | image_url: width: 640
+                      | image_tag:
+                        widths: '320, 480, 640',
+                        sizes: '(min-width: 1024px) 24vw, (min-width: 640px) 46vw, 100vw',
+                        loading: 'lazy',
+                        class: 'santa-rita-tour-related__image'
+                    }}
+                  {% else %}
+                    {{ 'image' | placeholder_svg_tag: 'santa-rita-tour-related__image santa-rita-tour-related__image--placeholder' }}
+                  {% endif %}
+                </a>
+
+                <div class="santa-rita-tour-related__body">
+                  <h3>
+                    <a href="{{ related_url }}">{{ related_title }}</a>
+                  </h3>
+
+                  {% if related_description != blank %}
+                    <p>{{ related_description | strip_html | truncatewords: 16 }}</p>
+                  {% endif %}
+
+                  <div class="santa-rita-tour-related__footer">
+                    <div>
+                      <strong>
+                        {%- if related_is_free -%}
+                          Gratuito
+                        {%- else -%}
+                          {{ related_price_cents | money | replace: ',', '.' }}
+                        {%- endif -%}
+                      </strong>
+                      {% if related_is_free %}
+                        <small>Sin costo por persona</small>
+                      {% elsif related_duration != blank %}
+                        <small>
+                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                          </svg>
+                          {{ related_duration }} aprox.
+                        </small>
+                      {% elsif section.settings.price_note != blank %}
+                        <small>{{ section.settings.price_note }}</small>
+                      {% endif %}
+                    </div>
+
+                    <a class="santa-rita-tour-related__card-button" href="{{ related_url }}">
+                      {{ related_card_button_label }}
+                    </a>
+                  </div>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+
+          <div class="santa-rita-tour-related__actions">
+            <a class="santa-rita-tour-related__all-button" href="{{ tours_page_url }}">
+              {{ all_tours_button_label }}
+            </a>
+          </div>
+        </div>
+      </section>
+    {% endif %}
+  {% endif %}
 </santa-rita-tour-metaobject-detail-v2>
 
 <script>
@@ -2004,6 +2135,229 @@ box-shadow: 0px 2px 2px 0px #8C1A3E0D;
       display: none !important;
     }
   }
+
+  .santa-rita-tour-related {
+    border-top: 1px solid #f0e4dc;
+    background: #ffffff;
+    padding-block: 56px 72px;
+  }
+
+  .santa-rita-tour-related__inner {
+    width: min(100% - 48px, 1280px);
+    margin-inline: auto;
+  }
+
+  .santa-rita-tour-related__heading {
+    margin: 0 0 32px;
+    color: #21000f;
+    font-family: var(--font-heading--family);
+    font-size: clamp(24px, 2.4vw, 32px);
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  .santa-rita-tour-related__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .santa-rita-tour-related__card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #fdf8f1;
+    box-shadow: 0 10px 10px 0 #8c1a3e0d;
+    min-width: 0;
+  }
+
+  .santa-rita-tour-related__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 1.5 / 1;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .santa-rita-tour-related__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 180ms ease;
+  }
+
+  .santa-rita-tour-related__image--placeholder {
+    background: #eadfd5;
+    fill: rgba(140, 26, 62, 0.22);
+  }
+
+  .santa-rita-tour-related__card:hover .santa-rita-tour-related__image {
+    transform: scale(1.035);
+  }
+
+  .santa-rita-tour-related__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 16px 16px;
+  }
+
+  .santa-rita-tour-related__body h3 {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-size: 19px;
+    line-height: 1.2;
+    letter-spacing: 0;
+    font-weight: 600;
+  }
+
+  .santa-rita-tour-related__body h3 a {
+    color: #1e0812;
+    text-decoration: none;
+  }
+
+  .santa-rita-tour-related__body h3 a:hover {
+    color: #8c1a3e;
+  }
+
+  .santa-rita-tour-related__body p {
+    margin: 0;
+    color: #1e0812;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .santa-rita-tour-related__footer {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  .santa-rita-tour-related__footer strong,
+  .santa-rita-tour-related__footer small {
+    display: block;
+  }
+
+  .santa-rita-tour-related__footer strong {
+    font-size: 18px;
+    line-height: 1.1;
+    color: #2b1e1e;
+  }
+
+  .santa-rita-tour-related__footer small {
+    margin-top: 4px;
+    color: #6e5a61;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .santa-rita-tour-related__footer small svg {
+    flex: 0 0 15px;
+    width: 15px;
+    height: 15px;
+  }
+
+  .santa-rita-tour-related__card-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background: #8c1a3e;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    padding: 9px 12px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+  }
+
+  .santa-rita-tour-related__card-button:hover {
+    background: #751634;
+  }
+
+  .santa-rita-tour-related__actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 36px;
+  }
+
+  .santa-rita-tour-related__all-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 28px;
+    border: 1px solid #8c1a3e;
+    border-radius: 6px;
+    background: #8c1a3e;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .santa-rita-tour-related__all-button:hover {
+    background: #ffffff;
+    color: #8c1a3e;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .santa-rita-tour-related__image {
+      transition: none;
+    }
+
+    .santa-rita-tour-related__card:hover .santa-rita-tour-related__image {
+      transform: none;
+    }
+  }
+
+  @media screen and (max-width: 1023px) {
+    .santa-rita-tour-related__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media screen and (max-width: 639px) {
+    .santa-rita-tour-related {
+      padding-block: 40px 56px;
+    }
+
+    .santa-rita-tour-related__inner {
+      width: min(100% - 32px, 1280px);
+    }
+
+    .santa-rita-tour-related__heading {
+      margin-bottom: 24px;
+    }
+
+    .santa-rita-tour-related__grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .santa-rita-tour-related__actions {
+      margin-top: 28px;
+    }
+
+    .santa-rita-tour-related__all-button {
+      width: 100%;
+    }
+  }
 </style>
 
 {% schema %}
@@ -2186,6 +2540,34 @@ box-shadow: 0px 2px 2px 0px #8C1A3E0D;
       "id": "reserve_note",
       "label": "Nota reserva",
       "default": "La reserva queda sujeta a confirmacion de disponibilidad."
+    },
+    {
+      "type": "header",
+      "content": "Tours relacionados"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_related_tours",
+      "label": "Mostrar tours relacionados",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "related_tours_heading",
+      "label": "Titulo tours relacionados",
+      "default": "Otros tours que te pueden interesar"
+    },
+    {
+      "type": "text",
+      "id": "related_tours_button_label",
+      "label": "Texto boton card tour",
+      "default": "Ver más"
+    },
+    {
+      "type": "text",
+      "id": "all_tours_button_label",
+      "label": "Texto boton todos los tours",
+      "default": "Ir a la página principal de tours"
     }
   ],
   "presets": [

@@ -1,0 +1,107 @@
+{%- doc -%}
+  Renders positive merchandise savings for the cart page and drawer using cart,
+  customer and theme currency settings. Shopify allocations include both line and
+  cart discounts, so they are subtracted once from original_line_price. Shipping
+  discounts and customer tariff reductions are not presented as savings.
+
+  @example
+  {% render 'cart-savings' %}
+{%- enddoc -%}
+
+{%- assign total_savings = 0 -%}
+{%- for item in cart.items -%}
+  {%- capture reference_price -%}
+    {%- render 'cart-line-reference-price', item: item -%}
+  {%- endcapture -%}
+  {%- liquid
+    assign reference_total = reference_price | strip | plus: 0 | times: item.quantity
+    assign allocated_discount = 0
+    for allocation in item.discount_allocations
+      assign allocated_discount = allocated_discount | plus: allocation.amount
+    endfor
+    assign paid_total = item.original_line_price | minus: allocated_discount | at_least: 0
+    assign line_savings = reference_total | minus: paid_total | at_least: 0
+    assign total_savings = total_savings | plus: line_savings
+  -%}
+{%- endfor -%}
+
+{%- if total_savings > 0 -%}
+  {%- capture savings_amount -%}
+    <span class="cart-totals__savings-value" data-testid="cart-savings-value">
+      {%- if settings.currency_code_enabled_cart_total -%}
+        {{- total_savings | money_with_currency -}}
+      {%- else -%}
+        {{- total_savings | money -}}
+      {%- endif -%}
+    </span>
+  {%- endcapture -%}
+  <div class="cart-totals__savings" data-testid="cart-savings">
+    <span class="cart-totals__savings-icon" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M9.8 2.5H4.5C3.4 2.5 2.5 3.4 2.5 4.5V9.8C2.5 10.33 2.71 10.84 3.09 11.21L9.79 17.91C10.57 18.69 11.84 18.69 12.62 17.91L17.91 12.62C18.69 11.84 18.69 10.57 17.91 9.79L11.21 3.09C10.84 2.71 10.33 2.5 9.8 2.5ZM6.25 7.5A1.25 1.25 0 1 1 6.25 5A1.25 1.25 0 1 1 6.25 7.5Z"
+          fill="currentColor"
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+        />
+      </svg>
+    </span>
+    <span class="cart-totals__savings-text cart-primary-typography">
+      {{ 'content.cart_savings_message_html' | t: amount: savings_amount }}
+    </span>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .cart-totals__savings {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    width: 100%;
+    padding: 0.55rem var(--padding-sm);
+    border: 1px solid rgb(140 26 62 / 55%);
+    border-radius: 8px;
+    background-color: #fcf5f6;
+    font-size: var(--font-size--sm);
+    line-height: 1.3;
+    color: #8c1a3e;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .cart-totals__savings-icon {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: inherit;
+  }
+
+  .cart-totals__savings-icon svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .cart-totals__savings .cart-totals__savings-text {
+    min-width: 0;
+    font-weight: 400;
+    color: inherit;
+  }
+
+  .cart-totals__savings .cart-totals__savings-text strong {
+    font-weight: 700;
+  }
+
+  .cart-totals__savings .cart-totals__savings-value {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cart-page__summary .cart-totals__savings {
+    align-items: flex-start;
+  }
+
+  .cart-page__summary .cart-totals__savings .cart-totals__savings-text {
+    text-align: start;
+    font-size: 12px;
+  }
+{% endstylesheet %}

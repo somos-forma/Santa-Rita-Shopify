@@ -129,6 +129,7 @@
     "quantity": "Antall",
     "product_total": "Sum for produkt",
     "cart_estimated_total": "Estimert totalsum",
+    "cart_total_saved": "Totalt spart",
     "seller_note": "Spesielle instruksjoner",
     "cart_subtotal": "Delsum",
     "discounts": "Rabatter",

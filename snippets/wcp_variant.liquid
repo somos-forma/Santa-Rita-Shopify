@@ -1,3 +1,17 @@
+{% doc %}
+  Resolves WCP variant pricing using the existing customer and product rules.
+  The reference-only mode returns the customer's tariff before the retail-price cap
+  and before volume/cart discounts. It does not change the normal pricing output.
+
+  @param {variant} [wcp_variant] - Variant to price; inherited by legacy include callers.
+  @param {number} [wcp_discount_value] - Customer multiplier; inherited by legacy include callers.
+  @param {string[]} [set_prices_array] - Product-specific customer tariffs.
+  @param {string} [v_discount_tag] - Applicable individual-price customer tag.
+  @param {string} [wpd_is_render] - Use 'yes' for the existing pipe-separated output.
+  @param {boolean} [reference_price_only] - Output only the regular customer tariff.
+  @example
+  {% render 'wcp_variant', wcp_variant: item.variant, wcp_discount_value: 0.8, reference_price_only: true %}
+{% enddoc %}
 {% if shop.metafields.wcp_status.wcp_status != 'disabled' and customer %}
 {% assign v_active_discounts = shop.metafields.wcp_active_discounts.wcp_active_discounts %}
 {% assign v_active_discounts_array = v_active_discounts | split: ',' %}
@@ -22,6 +36,7 @@
   {% endif %}
   {% assign  wcp_discount_value = wcp_discount_value | minus: 0 %}
   {% assign wcp_v_price = wcp_v_compare_at_price | times: wcp_discount_value %}
+  {% assign wcp_reference_price = wcp_v_price %}
   {% if wcp_v_price > wcp_variant.price  %}
     {% assign wcp_v_price = wcp_variant.price %}
   {% endif %}
@@ -68,23 +83,29 @@
   {% endif %}
   {% if ivp_price != 99999999999999999999999999999 %}
     {% assign wcp_v_price = ivp_price %}
+    {% assign wcp_reference_price = ivp_price %}
   {% endif %}
   {% if wcp_discount_value == 1 and set_v_price == null %}
     {% assign wcp_v_compare_at_price = wcp_variant.compare_at_price %}
     {% assign wcp_v_price = wcp_variant.price %}
+    {% assign wcp_reference_price = wcp_variant.price %}
   {% endif %}
   {% assign wcp_v_price = wcp_v_price | floor %}
   {% if wcp_v_price > wcp_variant.price  %}
     {% assign wcp_v_price = wcp_variant.price %}
   {% endif %}
-  {% if wpd_is_render == 'yes' %}
+  {% if reference_price_only %}
+    {{- wcp_reference_price | floor -}}
+  {% elsif wpd_is_render == 'yes' %}
     {%- assign PriceVariables = wcp_v_price | append:"|" | append:wcp_v_compare_at_price  -%}
     {{- PriceVariables -}}
   {% endif %}
 {% else %}
   {% assign wcp_v_compare_at_price = wcp_variant.compare_at_price %}
   {% assign wcp_v_price = wcp_variant.price %}
-  {% if wpd_is_render == 'yes' %}
+  {% if reference_price_only %}
+    {{- wcp_variant.price -}}
+  {% elsif wpd_is_render == 'yes' %}
     {%- assign PriceVariables = wcp_v_price | append:"|" | append:wcp_v_compare_at_price  -%}
     {{- PriceVariables -}}
   {% endif %}

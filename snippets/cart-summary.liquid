@@ -56,6 +56,8 @@
     {%- endif -%}
   </div>
 
+  {% render 'cart-savings' %}
+
   {% if settings.show_cart_note or settings.show_add_discount_code %}
     <div class="cart-actions">
       {% if settings.show_cart_note %}
@@ -242,22 +244,23 @@
   -%}
 
   <div class="cart-totals__container{% if settings.show_installments %} cart-totals__container--has-installments{% endif %}">
-    <span
-      class="cart-totals__item cart-totals__total"
-      role="status"
-    >
-      <span class="cart-totals__total-label cart-primary-typography">{{ cart_estimated_total_label }}</span>
-      <text-component
-        ref="cartTotal"
-        value="{{ total_price | strip_html }}"
-        class="cart-totals__total-value cart-secondary-typography"
-        {% comment %} Used by payment_terms web component {% endcomment %}
-        data-testid="cart-total-value"
-        data-cart-subtotal
+    <div class="cart-totals__status" role="status" aria-atomic="true">
+      <span
+        class="cart-totals__item cart-totals__total"
       >
-        <span class="wcp-original-cart-total"><span data-wpd-cart-total>{{ total_price }}</span></span><span class="wcp-cart-total"></span>
-      </text-component>
-    </span>
+        <span class="cart-totals__total-label cart-primary-typography">{{ cart_estimated_total_label }}</span>
+        <text-component
+          ref="cartTotal"
+          value="{{ total_price | strip_html }}"
+          class="cart-totals__total-value cart-secondary-typography"
+          {% comment %} Used by payment_terms web component {% endcomment %}
+          data-testid="cart-total-value"
+          data-cart-subtotal
+        >
+          <span class="wcp-original-cart-total"><span data-wpd-cart-total>{{ total_price }}</span></span><span class="wcp-cart-total"></span>
+        </text-component>
+      </span>
+    </div>
 <div class="additional-notes">
 <span class="wcp-minimums-note"></span>
 <span class="wcp-extra-note "></span>
@@ -369,6 +372,12 @@
     width: var(--icon-size-sm);
     height: var(--icon-size-sm);
     display: inline-block;
+  }
+
+  .cart-totals__status {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-2xs);
   }
 
   .cart-totals__original-container,

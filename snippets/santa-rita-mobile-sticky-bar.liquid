@@ -1,0 +1,735 @@
+{%- doc -%}
+  Renders a mobile-only sticky bottom CTA bar for the product page with
+  presentation switcher (e.g. Unidad / Caja x6), product thumbnail, title,
+  price, quantity selector, and add-to-cart button synchronized with the
+  main product hero form.
+
+  @param {object} product - The product object.
+  @param {object} variant - The currently selected or first available variant.
+  @param {object} [image] - The featured image for the product/variant.
+  @param {string} section_id - The parent section ID.
+  @param {string} [wpd_product_collection_ids] - Comma-separated collection IDs for WPD pricing attributes.
+
+  @example
+  {% render 'santa-rita-mobile-sticky-bar',
+    product: product,
+    variant: variant,
+    image: image,
+    section_id: section.id,
+    wpd_product_collection_ids: wpd_product_collection_ids
+  %}
+{%- enddoc -%}
+
+{% liquid
+  assign sticky_can_add = variant.available
+  assign sticky_add_label = 'Agregar'
+  unless sticky_can_add
+    assign sticky_add_label = 'products.product.sold_out' | t
+  endunless
+  assign has_multiple_variants = false
+  if product.variants.size > 1
+    assign has_multiple_variants = true
+  endif
+%}
+
+<santa-rita-mobile-sticky-bar
+  class="santa-rita-sticky-bar"
+  data-section-id="{{ section_id }}"
+  data-product-id="{{ product.id }}"
+  aria-hidden="true"
+  hidden
+>
+  <div class="santa-rita-sticky-bar__inner">
+    {% if has_multiple_variants %}
+      <div class="santa-rita-sticky-bar__presentations" role="radiogroup" aria-label="Presentación">
+        {% for presentation_variant in product.variants %}
+          {% liquid
+            assign presentation_units_metafield = presentation_variant.metafields.custom.unidades_por_caja
+            assign presentation_units_value = presentation_units_metafield.value | default: presentation_units_metafield
+            assign presentation_units = presentation_units_value | default: 1 | plus: 0
+            if presentation_units < 1
+              assign presentation_units = 1
+            endif
+
+            assign presentation_title_metafield = presentation_variant.metafields.custom.titulo_presentacion
+            assign presentation_title = presentation_title_metafield.value | default: presentation_title_metafield
+
+            if presentation_units <= 1
+              assign sticky_presentation_label = 'Unidad'
+            else
+              assign sticky_presentation_label = 'Caja x' | append: presentation_units
+            endif
+
+            if presentation_title != blank
+              assign sticky_presentation_label = presentation_title
+            endif
+
+            assign sticky_discount_percent = 0
+            if presentation_variant.compare_at_price > presentation_variant.price
+              assign sticky_discount_value = presentation_variant.compare_at_price | minus: presentation_variant.price
+              assign sticky_discount_percent = sticky_discount_value | times: 100 | divided_by: presentation_variant.compare_at_price | round
+            endif
+          %}
+
+          {% if presentation_units <= 1 %}
+            <button
+              type="button"
+              class="santa-rita-sticky-bar__tab{% if presentation_variant.id == variant.id %} is-active{% endif %}"
+              role="radio"
+              aria-checked="{% if presentation_variant.id == variant.id %}true{% else %}false{% endif %}"
+              data-sticky-variant-id="{{ presentation_variant.id }}"
+              {% unless presentation_variant.available %}
+                disabled
+              {% endunless %}
+            >
+              <span class="santa-rita-sticky-bar__tab-label">{{ sticky_presentation_label }}</span>
+              {% if sticky_discount_percent > 0 %}
+                <span class="santa-rita-sticky-bar__tab-badge">-{{ sticky_discount_percent }}%</span>
+              {% endif %}
+            </button>
+          {% endif %}
+        {% endfor %}
+
+        {% for presentation_variant in product.variants %}
+          {% liquid
+            assign presentation_units_metafield = presentation_variant.metafields.custom.unidades_por_caja
+            assign presentation_units_value = presentation_units_metafield.value | default: presentation_units_metafield
+            assign presentation_units = presentation_units_value | default: 1 | plus: 0
+            if presentation_units < 1
+              assign presentation_units = 1
+            endif
+
+            assign presentation_title_metafield = presentation_variant.metafields.custom.titulo_presentacion
+            assign presentation_title = presentation_title_metafield.value | default: presentation_title_metafield
+            assign sticky_presentation_label = 'Caja x' | append: presentation_units
+
+            if presentation_title != blank
+              assign sticky_presentation_label = presentation_title
+            endif
+
+            assign sticky_discount_percent = 0
+            if presentation_variant.compare_at_price > presentation_variant.price
+              assign sticky_discount_value = presentation_variant.compare_at_price | minus: presentation_variant.price
+              assign sticky_discount_percent = sticky_discount_value | times: 100 | divided_by: presentation_variant.compare_at_price | round
+            endif
+          %}
+
+          {% if presentation_units > 1 %}
+            <button
+              type="button"
+              class="santa-rita-sticky-bar__tab{% if presentation_variant.id == variant.id %} is-active{% endif %}"
+              role="radio"
+              aria-checked="{% if presentation_variant.id == variant.id %}true{% else %}false{% endif %}"
+              data-sticky-variant-id="{{ presentation_variant.id }}"
+              {% unless presentation_variant.available %}
+                disabled
+              {% endunless %}
+            >
+              <span class="santa-rita-sticky-bar__tab-label">{{ sticky_presentation_label }}</span>
+              {% if sticky_discount_percent > 0 %}
+                <span class="santa-rita-sticky-bar__tab-badge">-{{ sticky_discount_percent }}%</span>
+              {% endif %}
+            </button>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="santa-rita-sticky-bar__row">
+      <div class="santa-rita-sticky-bar__product">
+        {% if image != blank %}
+          <div class="santa-rita-sticky-bar__thumb">
+            {{
+              image
+              | image_url: width: 96
+              | image_tag:
+                widths: '48, 72, 96',
+                sizes: '36px',
+                loading: 'lazy',
+                alt: product.title,
+                class: 'santa-rita-sticky-bar__image'
+            }}
+          </div>
+        {% endif %}
+
+        <div class="santa-rita-sticky-bar__info">
+          <p class="santa-rita-sticky-bar__title">{{ product.title | escape }}</p>
+
+          <div class="santa-rita-sticky-bar__prices" data-sticky-prices>
+            {% for presentation_variant in product.variants %}
+              <div
+                class="santa-rita-sticky-bar__price-panel"
+                data-sticky-price-panel="{{ presentation_variant.id }}"
+                data-wsh-product-id="{{ product.id }}"
+                data-wsh-variant-id="{{ presentation_variant.id }}"
+                {% unless presentation_variant.id == variant.id %}
+                  hidden
+                {% endunless %}
+              >
+                <strong
+                  class="sr-wsh-price price"
+                  data-wpd-product-handle="{{ product.handle }}"
+                  data-wpd-variant-id="{{ presentation_variant.id }}"
+                  data-wpd-variant-price="{{ presentation_variant.price }}"
+                  data-wpd-variant-compare-at-price="{{ presentation_variant.compare_at_price }}"
+                  data-wpd-product-collection-ids="{{ wpd_product_collection_ids }}"
+                  data-wpd-product-id="{{ product.id }}"
+                >
+                  {{- presentation_variant.price | money -}}
+                </strong>
+                {% if presentation_variant.compare_at_price > presentation_variant.price %}
+                  <s class="sr-wsh-compare-price compare-at-price data-wpd-hide">
+                    {{- presentation_variant.compare_at_price | money -}}
+                  </s>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="santa-rita-sticky-bar__controls">
+        <div class="santa-rita-sticky-bar__quantity">
+          <button
+            type="button"
+            class="santa-rita-sticky-bar__qty-btn"
+            data-sticky-qty-change="-1"
+            aria-label="Disminuir cantidad"
+            {% unless sticky_can_add %}
+              disabled
+            {% endunless %}
+          >
+            &minus;
+          </button>
+          <input
+            type="number"
+            class="santa-rita-sticky-bar__qty-input"
+            data-sticky-qty-input
+            value="{{ variant.quantity_rule.min | default: 1 }}"
+            min="{{ variant.quantity_rule.min | default: 1 }}"
+            {% if variant.quantity_rule.max != blank %}
+              max="{{ variant.quantity_rule.max }}"
+            {% endif %}
+            step="{{ variant.quantity_rule.increment | default: 1 }}"
+            inputmode="numeric"
+            aria-label="Cantidad"
+            {% unless sticky_can_add %}
+              disabled
+            {% endunless %}
+          >
+          <button
+            type="button"
+            class="santa-rita-sticky-bar__qty-btn"
+            data-sticky-qty-change="1"
+            aria-label="Aumentar cantidad"
+            {% unless sticky_can_add %}
+              disabled
+            {% endunless %}
+          >
+            +
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="santa-rita-sticky-bar__add"
+          data-sticky-add
+          aria-label="{{ sticky_add_label | escape }} {{ product.title | escape }}"
+          {% unless sticky_can_add %}
+            disabled
+          {% endunless %}
+        >
+          <span class="santa-rita-sticky-bar__add-icon" aria-hidden="true">
+            {{- 'icon-add-to-cart.svg' | inline_asset_content -}}
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</santa-rita-mobile-sticky-bar>
+
+<script>
+  if (!customElements.get('santa-rita-mobile-sticky-bar')) {
+    customElements.define(
+      'santa-rita-mobile-sticky-bar',
+      class SantaRitaMobileStickyBar extends HTMLElement {
+        connectedCallback() {
+          this.abortController = new AbortController();
+          const { signal } = this.abortController;
+
+          this.hero =
+            (this.previousElementSibling?.matches('.santa-rita-product-hero') ? this.previousElementSibling : null) ||
+            document.querySelector('.santa-rita-product-hero');
+          this.heroForm = this.hero?.querySelector('form[data-type="add-to-cart-form"]');
+          this.heroActions = this.hero?.querySelector('.santa-rita-product-hero__actions');
+          this.heroAddButton = this.heroForm?.querySelector('[ref="addToCartButton"]');
+          this.heroQtyInput = this.heroForm?.querySelector('input[name="quantity"]');
+
+          this.qtyInput = this.querySelector('[data-sticky-qty-input]');
+          this.qtyMinus = this.querySelector('[data-sticky-qty-change="-1"]');
+          this.qtyPlus = this.querySelector('[data-sticky-qty-change="1"]');
+          this.addButton = this.querySelector('[data-sticky-add]');
+          this.tabs = Array.from(this.querySelectorAll('[data-sticky-variant-id]'));
+          this.pricePanels = Array.from(this.querySelectorAll('[data-sticky-price-panel]'));
+
+          this.mobileQuery = window.matchMedia('(max-width: 749px)');
+          this.isHeroPassed = false;
+
+          this.tabs.forEach((tab) => {
+            tab.addEventListener('click', () => this.selectVariant(tab.dataset.stickyVariantId), { signal });
+          });
+
+          this.qtyMinus?.addEventListener('click', () => this.stepQuantity(-1), { signal });
+          this.qtyPlus?.addEventListener('click', () => this.stepQuantity(1), { signal });
+          this.qtyInput?.addEventListener('change', () => this.commitQuantity(Number(this.qtyInput.value)), { signal });
+          this.addButton?.addEventListener('click', () => this.triggerAddToCart(), { signal });
+
+          this.heroForm?.addEventListener('change', (event) => {
+            const target = event.target;
+            if (!(target instanceof HTMLInputElement)) return;
+            if (target.matches('[data-sr-product-variant-id]')) {
+              this.syncFromHeroVariant(target);
+            } else if (target.name === 'quantity') {
+              this.syncQuantityFromHero();
+            }
+          }, { signal });
+
+          this.heroQtyInput?.addEventListener('input', () => this.syncQuantityFromHero(), { signal });
+
+          if (this.heroAddButton) {
+            this.buttonObserver = new MutationObserver(() => this.syncAddButtonState());
+            this.buttonObserver.observe(this.heroAddButton, {
+              attributes: true,
+              attributeFilter: ['disabled', 'aria-disabled', 'data-added'],
+            });
+          }
+
+          if (this.heroActions) {
+            this.visibilityObserver = new IntersectionObserver(
+              (entries) => {
+                const entry = entries[0];
+                if (!entry) return;
+                this.isHeroPassed = !entry.isIntersecting && entry.boundingClientRect.bottom < 0;
+                this.updateVisibility();
+              },
+              { threshold: 0 }
+            );
+            this.visibilityObserver.observe(this.heroActions);
+          }
+
+          this.handleMediaChange = () => this.updateVisibility();
+          this.mobileQuery.addEventListener('change', this.handleMediaChange, { signal });
+
+          this.syncQuantityFromHero();
+          this.syncAddButtonState();
+          this.updateVisibility();
+        }
+
+        disconnectedCallback() {
+          this.abortController?.abort();
+          this.visibilityObserver?.disconnect();
+          this.buttonObserver?.disconnect();
+        }
+
+        updateVisibility() {
+          const shouldShow = this.mobileQuery?.matches && this.isHeroPassed;
+          this.inert = !shouldShow;
+          if (shouldShow) {
+            this.hidden = false;
+            this.setAttribute('aria-hidden', 'false');
+            requestAnimationFrame(() => this.classList.add('is-visible'));
+          } else {
+            this.classList.remove('is-visible');
+            this.setAttribute('aria-hidden', 'true');
+            if (!this.mobileQuery?.matches) {
+              this.hidden = true;
+            }
+          }
+        }
+
+        selectVariant(variantId) {
+          if (!variantId || !this.heroForm) return;
+          const radio = this.heroForm.querySelector(`input[data-sr-product-variant-id="${variantId}"]`);
+          if (radio instanceof HTMLInputElement && !radio.disabled) {
+            radio.checked = true;
+            radio.dispatchEvent(new Event('change', { bubbles: true }));
+            this.syncFromHeroVariant(radio);
+          }
+        }
+
+        syncFromHeroVariant(radio) {
+          const variantId = radio.dataset.srProductVariantId;
+          const isAvailable = radio.dataset.srProductVariantAvailable === 'true';
+
+          this.tabs.forEach((tab) => {
+            const active = tab.dataset.stickyVariantId === variantId;
+            tab.classList.toggle('is-active', active);
+            tab.setAttribute('aria-checked', String(active));
+          });
+
+          this.pricePanels.forEach((panel) => {
+            panel.hidden = panel.dataset.stickyPricePanel !== variantId;
+          });
+
+          if (this.qtyInput) {
+            this.qtyInput.min = radio.dataset.quantityMin || '1';
+            if (radio.dataset.quantityMax) {
+              this.qtyInput.max = radio.dataset.quantityMax;
+            } else {
+              this.qtyInput.removeAttribute('max');
+            }
+            this.qtyInput.step = radio.dataset.quantityStep || '1';
+            this.qtyInput.disabled = !isAvailable;
+          }
+
+          this.syncQuantityFromHero();
+          this.syncAddButtonState();
+        }
+
+        getQuantityBounds() {
+          const min = Math.max(1, Number(this.qtyInput?.min) || 1);
+          const maxAttr = this.qtyInput?.getAttribute('max');
+          const max = maxAttr ? Number(maxAttr) : Infinity;
+          const step = Math.max(1, Number(this.qtyInput?.step) || 1);
+          return { min, max, step };
+        }
+
+        stepQuantity(direction) {
+          if (!this.qtyInput || this.qtyInput.disabled) return;
+          const { min, max, step } = this.getQuantityBounds();
+          const current = Number(this.qtyInput.value) || min;
+          const next = Math.min(max, Math.max(min, current + direction * step));
+          this.commitQuantity(next);
+        }
+
+        commitQuantity(rawValue) {
+          if (!this.qtyInput) return;
+          const { min, max } = this.getQuantityBounds();
+          const value = Number.isFinite(rawValue) ? Math.min(max, Math.max(min, Math.round(rawValue))) : min;
+          this.qtyInput.value = String(value);
+          this.updateQtyButtons();
+
+          if (this.heroQtyInput instanceof HTMLInputElement && this.heroQtyInput.value !== String(value)) {
+            this.heroQtyInput.value = String(value);
+            this.heroQtyInput.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        }
+
+        syncQuantityFromHero() {
+          if (!this.qtyInput) return;
+          const heroValue = this.heroQtyInput instanceof HTMLInputElement ? Number(this.heroQtyInput.value) : 1;
+          const { min, max } = this.getQuantityBounds();
+          const value = Number.isFinite(heroValue) && heroValue > 0 ? Math.min(max, Math.max(min, heroValue)) : min;
+          this.qtyInput.value = String(value);
+          this.updateQtyButtons();
+        }
+
+        updateQtyButtons() {
+          if (!this.qtyInput) return;
+          const { min, max } = this.getQuantityBounds();
+          const current = Number(this.qtyInput.value) || min;
+          const disabled = this.qtyInput.disabled;
+          if (this.qtyMinus) this.qtyMinus.disabled = disabled || current <= min;
+          if (this.qtyPlus) this.qtyPlus.disabled = disabled || current >= max;
+        }
+
+        syncAddButtonState() {
+          if (!this.addButton || !this.heroAddButton) return;
+          const isDisabled =
+            this.heroAddButton.disabled || this.heroAddButton.getAttribute('aria-disabled') === 'true';
+          this.addButton.disabled = isDisabled;
+        }
+
+        triggerAddToCart() {
+          if (!this.heroAddButton || this.addButton?.disabled) return;
+          this.commitQuantity(Number(this.qtyInput?.value));
+          this.heroAddButton.click();
+        }
+      }
+    );
+  }
+</script>
+
+{% stylesheet %}
+  .santa-rita-sticky-bar {
+    display: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    .santa-rita-sticky-bar {
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 25;
+      display: block;
+      background: #ffffff;
+      border-top: 1px solid #efe5df;
+      box-shadow: 0 -6px 24px rgba(33, 0, 15, 0.12);
+      transform: translateY(105%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+    }
+
+    .santa-rita-sticky-bar[hidden] {
+      display: none;
+    }
+
+    .santa-rita-sticky-bar.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .santa-rita-sticky-bar__inner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .santa-rita-sticky-bar__presentations {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      padding: 3px;
+      border-radius: 10px;
+      background: #f5f1ed;
+    }
+
+    .santa-rita-sticky-bar__tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 4px 8px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #4a3a40;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.1;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .santa-rita-sticky-bar__tab.is-active {
+      background: #ffffff;
+      color: #3a1220;
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(33, 0, 15, 0.08);
+    }
+
+    .santa-rita-sticky-bar__tab:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .santa-rita-sticky-bar__tab-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .santa-rita-sticky-bar__tab-badge {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #8c1a3e;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .santa-rita-sticky-bar__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .santa-rita-sticky-bar__product {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .santa-rita-sticky-bar__thumb {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .santa-rita-sticky-bar__image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .santa-rita-sticky-bar__info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .santa-rita-sticky-bar__title {
+      margin: 0;
+      color: #21000f;
+      font-family: var(--font-heading--family);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.2;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .santa-rita-sticky-bar__price-panel {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 5px;
+      line-height: 1.15;
+    }
+
+    .santa-rita-sticky-bar__price-panel[hidden] {
+      display: none;
+    }
+
+    .santa-rita-sticky-bar__price-panel strong {
+      color: #21000f;
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .santa-rita-sticky-bar__price-panel s {
+      color: #8c7b80;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .santa-rita-sticky-bar__controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .santa-rita-sticky-bar__quantity {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 88px;
+      height: 44px;
+      border: 1px solid #e5ded9;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .santa-rita-sticky-bar__qty-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #4a3a40;
+      font: inherit;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .santa-rita-sticky-bar__qty-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .santa-rita-sticky-bar__qty-input {
+      width: 30px;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #21000f;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      appearance: textfield;
+      -moz-appearance: textfield;
+    }
+
+    .santa-rita-sticky-bar__qty-input::-webkit-inner-spin-button,
+    .santa-rita-sticky-bar__qty-input::-webkit-outer-spin-button {
+      margin: 0;
+      -webkit-appearance: none;
+    }
+
+    .santa-rita-sticky-bar__add {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 10px;
+      background: #8c1a3e;
+      color: #ffffff;
+      cursor: pointer;
+      transition: background-color 160ms ease, opacity 160ms ease;
+    }
+
+    .santa-rita-sticky-bar__add:active {
+      background: #751634;
+    }
+
+    .santa-rita-sticky-bar__add:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .santa-rita-sticky-bar__add-icon {
+      display: inline-flex;
+      width: 22px;
+      height: 22px;
+      --icon-stroke-width: 1.5px;
+    }
+
+    .santa-rita-sticky-bar__add-icon svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    body:has(.santa-rita-sticky-bar) {
+      padding-bottom: 120px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .santa-rita-sticky-bar,
+    .santa-rita-sticky-bar__tab,
+    .santa-rita-sticky-bar__add {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
