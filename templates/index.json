@@ -30,6 +30,7 @@
         "slide_intro": {
           "type": "slide",
           "name": "test black",
+          "disabled": true,
           "settings": {
             "media_type": "video",
             "video": "shopify://files/videos/vino-escudo-amaranta-medalla.mp4",
