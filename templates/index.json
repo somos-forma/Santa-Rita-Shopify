@@ -15,8 +15,8 @@
         "slide_FATm4t": {
           "type": "slide",
           "settings": {
-            "media_type": "image",
-            "video": "shopify://files/videos/Copia de Video Black Home desktop (1).mp4",
+            "media_type": "video",
+            "video": "shopify://files/videos/Copia de Video Black Home desktop (1)_cd1c1b78-150e-4617-88c1-e9bd0db64ebd.mp4",
             "video_mobile": "shopify://files/videos/Copia de La magia comienza en los pequeños detalles.mp4",
             "video_asset_name": "",
             "heading": "",
