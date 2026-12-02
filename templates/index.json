@@ -164,7 +164,7 @@
         "height_mobile": 460,
         "navigation": "both",
         "dots_position": "right",
-        "autoplay": true,
+        "autoplay": false,
         "autoplay_speed": 12,
         "content_position": "left",
         "content_max_width": 640,
