@@ -18,8 +18,8 @@
           "type": "_announcement",
           "name": "t:names.announcement",
           "settings": {
-            "text": "&nbsp;ENVÍO GRATIS - Sobre $50.000 en pedidos &nbsp;",
-            "span": "&nbsp;SOLO RM",
+            "text": "",
+            "span": "",
             "link": "",
             "font": "var(--font-subheading--family)",
             "font_size": "0.75rem",
@@ -63,7 +63,6 @@
         },
         "announcement_BxgCk9": {
           "type": "_announcement",
-          "disabled": true,
           "settings": {
             "text": "#1 MEJOR VIÑA DEL MUNDO",
             "span": "GUÍA FORBES",
