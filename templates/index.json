@@ -223,63 +223,65 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/pack-medalla-real.webp",
+            "image": "shopify://shop_images/pack-medalla-real_66509277-bb0c-4baa-9bce-545683fb77b6.webp",
             "video_asset_name": "",
             "title": "Bipack",
             "subtitle": "Medalla Real Reserva",
             "link": "shopify://products/bipack-santa-rita-medalla-real-reserva-carmenere-cabernet-sauvignon"
           }
         },
-        "slide_DrRdit": {
-          "type": "slide",
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/whisky-navidad-regalo.webp",
-            "video_asset_name": "",
-            "title": "Whisky",
-            "subtitle": "Glenfiddich 12 Años",
-            "link": "shopify://products/whisky-glenfiddich-12-anos-750-cc"
-          }
-        },
         "slide_JV3HVJ": {
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/espumante-carmen-frida-kahlo.webp",
+            "image": "shopify://shop_images/espumante-carmen-frida-kahlo_156cdfcb-271a-464b-a6f9-4cb05df7fa35.webp",
             "video_asset_name": "",
             "title": "Espumante",
             "subtitle": "Carmen Gran Cuvee",
             "link": "shopify://collections/espumantes"
           }
         },
+        "slide_DrRdit": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/whisky-navidad-regalo_c7860aff-c2af-443c-8131-0b82912e0922.webp",
+            "video_asset_name": "",
+            "title": "Whisky",
+            "subtitle": "Glenfiddich 12 Años",
+            "link": "shopify://products/whisky-glenfiddich-12-anos-750-cc"
+          }
+        },
         "slide_9tWBQY": {
           "type": "slide",
           "settings": {
             "media_type": "image",
+            "image": "shopify://shop_images/descorchador-de-vino.webp",
             "video_asset_name": "",
-            "title": "",
-            "subtitle": "",
-            "link": "shopify://collections/ready-to-drink"
+            "title": "Pack",
+            "subtitle": "Descorchador + Aireador",
+            "link": "shopify://products/pack-descorchador-y-aireador"
           }
         },
         "slide_Tajw4Y": {
           "type": "slide",
           "settings": {
-            "media_type": "video",
+            "media_type": "image",
+            "image": "shopify://shop_images/vino-triple-c.webp",
             "video_asset_name": "",
-            "title": "",
-            "subtitle": "",
-            "link": "shopify://collections/ready-to-drink"
+            "title": "Vino",
+            "subtitle": "Triple C",
+            "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend"
           }
         },
         "slide_Gz9Eyw": {
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/120_Aperitivo_Rosato.webp",
+            "image": "shopify://shop_images/latas-de-espumante.webp",
             "video_asset_name": "",
-            "title": "",
-            "subtitle": "",
+            "title": "Latas",
+            "subtitle": "Cócteles",
             "link": "shopify://collections/ready-to-drink"
           }
         },
@@ -287,22 +289,22 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/120_Tinot_de_Verano.webp",
+            "image": "shopify://shop_images/vino-carmen-frida-kahlo.webp",
             "video_asset_name": "",
-            "title": "",
-            "subtitle": "",
-            "link": "shopify://collections/ready-to-drink"
+            "title": "Vino",
+            "subtitle": "Carmen Gran Reserva",
+            "link": "shopify://collections/vinos-carmen-gran-reserva"
           }
         },
         "slide_aAcw7m": {
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/120_Blanco_Tropical.webp",
+            "image": "shopify://shop_images/escudo-de-casa-real.webp",
             "video_asset_name": "",
-            "title": "",
-            "subtitle": "",
-            "link": "shopify://collections/ready-to-drink"
+            "title": "Vino",
+            "subtitle": "Escudo de Casa Real",
+            "link": "shopify://collections/vinos-escudo-de-casa-real"
           }
         },
         "slide_NCxhnx": {
@@ -343,8 +345,8 @@
       },
       "block_order": [
         "slide_RtRQtm",
-        "slide_DrRdit",
         "slide_JV3HVJ",
+        "slide_DrRdit",
         "slide_9tWBQY",
         "slide_Tajw4Y",
         "slide_Gz9Eyw",
