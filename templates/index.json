@@ -222,8 +222,8 @@
         "slide_RtRQtm": {
           "type": "slide",
           "settings": {
-            "media_type": "video",
-            "video": "shopify://files/videos/120-sabores-latas-spritz.mp4",
+            "media_type": "image",
+            "image": "shopify://shop_images/pack-medalla-real.webp",
             "video_asset_name": "",
             "title": "",
             "subtitle": "",
@@ -234,7 +234,6 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/120-latas-sprtiz-sabores.webp",
             "video_asset_name": "",
             "title": "",
             "subtitle": "",
@@ -245,7 +244,6 @@
           "type": "slide",
           "settings": {
             "media_type": "video",
-            "video": "shopify://files/videos/lata-120-spritz.mp4",
             "video_asset_name": "",
             "title": "",
             "subtitle": "",
