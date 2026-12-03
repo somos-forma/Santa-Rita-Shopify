@@ -27,6 +27,21 @@
             "banner_link_label": "Ver más"
           }
         },
+        "slide_Erk8hq": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/calendario-de-adviento.png",
+            "image_mobile": "shopify://shop_images/calendario-de-adviento_1.png",
+            "video_asset_name": "",
+            "heading": "",
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "banner_link": "",
+            "banner_link_label": "Ver más"
+          }
+        },
         "slide_intro": {
           "type": "slide",
           "name": "test black",
@@ -146,6 +161,7 @@
       },
       "block_order": [
         "slide_FATm4t",
+        "slide_Erk8hq",
         "slide_intro",
         "slide_C9bfHe",
         "slide_rrczQR",
