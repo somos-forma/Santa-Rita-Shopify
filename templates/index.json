@@ -241,28 +241,6 @@
             "link": "shopify://collections/espumantes"
           }
         },
-        "slide_DrRdit": {
-          "type": "slide",
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/whisky-navidad-regalo_c7860aff-c2af-443c-8131-0b82912e0922.webp",
-            "video_asset_name": "",
-            "title": "Whisky",
-            "subtitle": "Glenfiddich 12 Años",
-            "link": "shopify://products/whisky-glenfiddich-12-anos-750-cc"
-          }
-        },
-        "slide_9tWBQY": {
-          "type": "slide",
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/descorchador-de-vino.webp",
-            "video_asset_name": "",
-            "title": "Pack",
-            "subtitle": "Descorchador + Aireador",
-            "link": "shopify://products/pack-descorchador-y-aireador"
-          }
-        },
         "slide_Tajw4Y": {
           "type": "slide",
           "settings": {
@@ -285,17 +263,6 @@
             "link": "shopify://collections/ready-to-drink"
           }
         },
-        "slide_waPgL4": {
-          "type": "slide",
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/vino-carmen-frida-kahlo.webp",
-            "video_asset_name": "",
-            "title": "Vino",
-            "subtitle": "Carmen Gran Reserva",
-            "link": "shopify://collections/vinos-carmen-gran-reserva"
-          }
-        },
         "slide_aAcw7m": {
           "type": "slide",
           "settings": {
@@ -305,6 +272,39 @@
             "title": "Vino",
             "subtitle": "Escudo de Casa Real",
             "link": "shopify://collections/vinos-escudo-de-casa-real"
+          }
+        },
+        "slide_DrRdit": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/whisky-navidad-regalo_c7860aff-c2af-443c-8131-0b82912e0922.webp",
+            "video_asset_name": "",
+            "title": "Whisky",
+            "subtitle": "Glenfiddich 12 Años",
+            "link": "shopify://products/whisky-glenfiddich-12-anos-750-cc"
+          }
+        },
+        "slide_9tWBQY": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/descorchador-de-vino.webp",
+            "video_asset_name": "",
+            "title": "Pack",
+            "subtitle": "Descorchador + Aireador",
+            "link": "shopify://products/pack-descorchador-y-aireador"
+          }
+        },
+        "slide_waPgL4": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/vino-carmen-frida-kahlo.webp",
+            "video_asset_name": "",
+            "title": "Vino",
+            "subtitle": "Carmen Gran Reserva",
+            "link": "shopify://collections/vinos-carmen-gran-reserva"
           }
         },
         "slide_NCxhnx": {
@@ -346,12 +346,12 @@
       "block_order": [
         "slide_RtRQtm",
         "slide_JV3HVJ",
-        "slide_DrRdit",
-        "slide_9tWBQY",
         "slide_Tajw4Y",
         "slide_Gz9Eyw",
-        "slide_waPgL4",
         "slide_aAcw7m",
+        "slide_DrRdit",
+        "slide_9tWBQY",
+        "slide_waPgL4",
         "slide_NCxhnx",
         "slide_AdpFiK",
         "slide_tr4zW8"
