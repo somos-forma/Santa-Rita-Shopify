@@ -3,8 +3,9 @@
   Calendario de adviento: banner superior (imagen desktop/mobile), franja con titulo
   y boton "Ver ahora", y grilla de dias. Cada bloque "Dia" muestra su numero hasta
   que se le carga una imagen; desde ese momento la casilla muestra la imagen y
-  enlaza al producto o coleccion. "Ver ahora" y ?dyhoy=1 llevan a la ultima
-  casilla con imagen (la sorpresa vigente).
+  enlaza al producto o coleccion. La ultima casilla con imagen es la del dia (pestana
+  "Hoy"); las anteriores se cierran (imagen difuminada, check, sin enlace) y la
+  siguiente muestra un candado. "Ver ahora" y ?dyhoy=1 llevan a la casilla del dia.
   @example
   <!-- Plantilla page.calendario-adviento: un bloque Dia por fecha -->
 {% endcomment %}
@@ -20,6 +21,7 @@
       assign last_revealed = forloop.index
     endif
   endfor
+  assign next_index = last_revealed | plus: 1
 %}
 
 <style>
@@ -127,15 +129,42 @@
             if section.settings.mark_today and forloop.index == last_revealed
               assign is_today = true
             endif
+
+            # Terminada: marcada a mano, o (cierre automatico) cualquier casilla con imagen anterior a la del dia
+            assign ended = false
+            if revealed
+              if block.settings.sold_out
+                assign ended = true
+              elsif section.settings.auto_close and forloop.index < last_revealed
+                assign ended = true
+              endif
+            endif
+
+            assign is_next = false
+            if section.settings.show_next_lock and revealed == false and forloop.index == next_index
+              assign is_next = true
+            endif
           %}
           <li
-            class="sr-advent__item"
+            class="sr-advent__item{% if ended %} is-ended{% elsif is_today %} is-today{% endif %}"
             id="sr-advent-{{ sid }}-day-{{ forloop.index }}"
             data-index="{{ forloop.index }}"
             {{ block.shopify_attributes }}
           >
+            {% if ended %}
+              <span class="sr-advent__tab" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/><path d="M12 15v2"/></svg>
+              </span>
+            {% elsif is_today %}
+              <span class="sr-advent__tab" aria-hidden="true">{{ section.settings.today_label | escape }}</span>
+            {% elsif is_next %}
+              <span class="sr-advent__tab" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v2"/></svg>
+              </span>
+            {% endif %}
+
             {% if revealed %}
-              {% capture tile_inner %}
+              {% capture tile_img %}
                 {{
                   block.settings.image
                   | image_url: width: 1000
@@ -146,28 +175,32 @@
                     loading: 'lazy',
                     alt: ''
                 }}
-                {% if block.settings.sold_out %}
-                  <span class="sr-advent__soldout">{{ block.settings.sold_out_label | escape }}</span>
-                {% endif %}
-                {% if is_today and block.settings.sold_out == false %}
-                  <span class="sr-advent__today">{{ section.settings.today_label | escape }}</span>
-                {% endif %}
               {% endcapture %}
               {% capture tile_label -%}
-                {{ section.settings.day_word | escape }} {{ day_label }}: {{ block.settings.image_alt | default: block.settings.image.alt | escape }}{% if block.settings.sold_out %} ({{ block.settings.sold_out_label | escape }}){% endif %}
+                {{ section.settings.day_word | escape }} {{ day_label }}: {{ block.settings.image_alt | default: block.settings.image.alt | escape }}
               {%- endcapture %}
-              {% if block.settings.link != blank %}
+              {% if ended %}
+                <div
+                  class="sr-advent__tile sr-advent__tile--revealed sr-advent__tile--ended"
+                  role="img"
+                  aria-label="{{ tile_label | strip }} ({{ block.settings.sold_out_label | default: 'oferta terminada' | escape }})"
+                >
+                  {{ tile_img }}
+                  <span class="sr-advent__veil" aria-hidden="true"></span>
+                  <svg class="sr-advent__check" aria-hidden="true" focusable="false" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="44"/><path d="M30 51l13 13 27-28"/></svg>
+                </div>
+              {% elsif block.settings.link != blank %}
                 <a
                   href="{{ block.settings.link }}"
-                  class="sr-advent__tile sr-advent__tile--revealed{% if block.settings.sold_out %} is-sold-out{% endif %}{% if is_today %} is-today{% endif %}"
-                  aria-label="{{ tile_label | strip }}"
-                >{{ tile_inner }}</a>
+                  class="sr-advent__tile sr-advent__tile--revealed"
+                  aria-label="{{ tile_label | strip }}{% if is_today %} ({{ section.settings.today_label | escape }}){% endif %}"
+                >{{ tile_img }}</a>
               {% else %}
                 <div
-                  class="sr-advent__tile sr-advent__tile--revealed{% if block.settings.sold_out %} is-sold-out{% endif %}{% if is_today %} is-today{% endif %}"
+                  class="sr-advent__tile sr-advent__tile--revealed"
                   role="img"
-                  aria-label="{{ tile_label | strip }}"
-                >{{ tile_inner }}</div>
+                  aria-label="{{ tile_label | strip }}{% if is_today %} ({{ section.settings.today_label | escape }}){% endif %}"
+                >{{ tile_img }}</div>
               {% endif %}
             {% else %}
               <div
@@ -328,14 +361,15 @@
   .sr-advent__grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--sr-adv-gap);
+    gap: calc(var(--sr-adv-gap) + 14px) var(--sr-adv-gap);
     max-width: 1380px;
     margin: 0 auto;
-    padding: 0;
+    padding: 16px 0 0;
     list-style: none;
   }
 
   .sr-advent__item {
+    position: relative;
     min-width: 0;
     scroll-margin-top: 120px;
   }
@@ -393,14 +427,13 @@
 
   .sr-advent__tile--revealed {
     background: #ffffff;
-    border-color: transparent;
-    box-shadow: 0 10px 28px rgb(0 0 0 / 0.22);
+    box-shadow: 0 10px 28px rgb(33 0 15 / 0.2);
     transition: transform 220ms ease, box-shadow 220ms ease;
   }
 
   a.sr-advent__tile--revealed:hover {
     transform: translateY(-3px);
-    box-shadow: 0 16px 36px rgb(0 0 0 / 0.3);
+    box-shadow: 0 16px 36px rgb(33 0 15 / 0.28);
   }
 
   .sr-advent__img {
@@ -411,43 +444,54 @@
     object-fit: var(--sr-adv-fit);
   }
 
-  .sr-advent__tile--revealed.is-sold-out .sr-advent__img {
-    filter: grayscale(0.5);
-    opacity: 0.75;
-  }
-
-  .sr-advent__soldout {
+  /* Pestaña sobre la casilla: Hoy / candado abierto (terminada) / candado cerrado (proxima) */
+  .sr-advent__tab {
     position: absolute;
-    top: 50%;
-    right: 5%;
-    left: 5%;
-    padding: 8px 12px;
-    border-radius: 4px;
-    background: var(--sr-adv-accent);
-    color: var(--sr-adv-accent-text);
-    font-size: clamp(16px, 2vw, 28px);
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-align: center;
-    text-transform: uppercase;
-    transform: translateY(-50%);
-  }
-
-  .sr-advent__today {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    padding: 4px 10px;
+    top: 0;
+    left: 50%;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 54px;
+    min-height: 30px;
+    padding: 4px 14px;
     border-radius: 999px;
     background: var(--sr-adv-accent);
     color: var(--sr-adv-accent-text);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
   }
 
-  .sr-advent__tile--revealed.is-today {
-    outline: 3px solid var(--sr-adv-accent);
-    outline-offset: 4px;
+  /* Dia terminado: imagen difuminada, velo burdeo y check, sin enlace */
+  .sr-advent__tile--ended {
+    cursor: default;
+    outline: 2px solid var(--sr-adv-tile-border);
+    outline-offset: 3px;
+  }
+
+  .sr-advent__tile--ended .sr-advent__img {
+    filter: blur(4px) saturate(0.85);
+    transform: scale(1.08);
+  }
+
+  .sr-advent__veil {
+    position: absolute;
+    inset: 0;
+    background: var(--sr-adv-tile-1);
+    opacity: 0.55;
+  }
+
+  .sr-advent__check {
+    position: relative;
+    width: 52%;
+    height: auto;
+    color: #ffffff;
+    filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.25));
   }
 
   .sr-advent__footnote {
@@ -496,6 +540,13 @@
 
     .sr-advent__item {
       scroll-margin-top: 90px;
+    }
+
+    .sr-advent__tab {
+      min-width: 44px;
+      min-height: 26px;
+      padding: 3px 10px;
+      font-size: 13px;
     }
   }
 
@@ -628,6 +679,19 @@
       "visible_if": "{{ section.settings.mark_today }}"
     },
     {
+      "type": "checkbox",
+      "id": "auto_close",
+      "label": "Cerrar automáticamente los días anteriores",
+      "info": "Las casillas con imagen anteriores a la del día se difuminan, muestran un check y dejan de enlazar.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_next_lock",
+      "label": "Mostrar candado en la próxima casilla",
+      "default": true
+    },
+    {
       "type": "select",
       "id": "image_fit",
       "label": "Ajuste de la imagen",
@@ -651,9 +715,9 @@
     { "type": "header", "content": "Colores" },
     { "type": "color", "id": "band_bg", "label": "Fondo del calendario", "default": "#FFFBF6" },
     { "type": "color", "id": "band_text", "label": "Título y textos del calendario", "default": "#621C2E" },
-    { "type": "color", "id": "accent_color", "label": "Botón, etiqueta «Hoy» y «Agotado»", "default": "#621C2E" },
+    { "type": "color", "id": "accent_color", "label": "Botón, pestañas y velo de días terminados", "default": "#621C2E" },
     { "type": "color", "id": "accent_text", "label": "Texto del botón y etiquetas", "default": "#FFFFFF" },
-    { "type": "color", "id": "tile_color_1", "label": "Casilla oscura (color 1)", "info": "En modo automático, las casillas alternan color 1 y color 3 en damero.", "default": "#621C2E" },
+    { "type": "color", "id": "tile_color_1", "label": "Casilla oscura (color 1)", "info": "En modo automático, las casillas alternan color 1 y color 3 en damero. También es el velo de los días terminados.", "default": "#621C2E" },
     { "type": "color", "id": "tile_color_2", "label": "Casilla color 2 (manual)", "default": "#8C1A3E" },
     { "type": "color", "id": "tile_color_3", "label": "Casilla clara (color 3)", "default": "#F7F8F5" },
     { "type": "color", "id": "tile_color_4", "label": "Casilla color 4 (manual, clara)", "default": "#F6EDD9" },
@@ -684,8 +748,14 @@
           "label": "Descripción de la oferta",
           "info": "Para lectores de pantalla y SEO. Ej.: Escudo de Casa Real Carmenere 40% dcto."
         },
-        { "type": "checkbox", "id": "sold_out", "label": "Marcar como agotado", "default": false },
-        { "type": "text", "id": "sold_out_label", "label": "Texto de agotado", "default": "Agotado" },
+        {
+          "type": "checkbox",
+          "id": "sold_out",
+          "label": "Marcar como terminada",
+          "info": "Difumina la imagen, muestra el check y quita el enlace. Los días anteriores se cierran solos si está activo «Cerrar automáticamente».",
+          "default": false
+        },
+        { "type": "text", "id": "sold_out_label", "label": "Texto accesible de oferta terminada", "default": "Oferta terminada" },
         {
           "type": "select",
           "id": "style",
