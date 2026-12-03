@@ -1,0 +1,284 @@
+{% comment %}
+  Section contract.
+  Preguntas frecuentes de pagina, editables como bloques: "Grupo" (subtitulo) y
+  "Pregunta" (pregunta + respuesta). Cada grupo agrupa las preguntas que le siguen.
+  Opcionalmente publica el marcado FAQPage (schema.org) con las mismas preguntas.
+  @example
+  <!-- Plantilla page.calendario-adviento: grupos Funcionamiento, Tipos de oferta, Compra y despacho -->
+{% endcomment %}
+
+{% liquid
+  assign sid = section.id
+  assign question_count = 0
+  for block in section.blocks
+    if block.type == 'question' and block.settings.question != blank
+      assign question_count = question_count | plus: 1
+    endif
+  endfor
+%}
+
+<style>
+  #shopify-section-{{ sid }} {
+    --sr-faq-bg: {{ section.settings.background }};
+    --sr-faq-text: {{ section.settings.text_color }};
+    --sr-faq-accent: {{ section.settings.accent_color }};
+  }
+</style>
+
+{% if question_count > 0 or request.design_mode %}
+  <section class="sr-page-faq" aria-labelledby="sr-page-faq-title-{{ sid }}">
+    <div class="sr-page-faq__inner">
+      {% if section.settings.heading != blank %}
+        <h2 id="sr-page-faq-title-{{ sid }}" class="sr-page-faq__title">{{ section.settings.heading | escape }}</h2>
+      {% endif %}
+
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'group' %}
+            {% if block.settings.title != blank %}
+              <h3 class="sr-page-faq__group" {{ block.shopify_attributes }}>
+                <svg class="sr-page-faq__spark" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></svg>
+                <span>{{ block.settings.title | escape }}</span>
+              </h3>
+            {% endif %}
+          {% when 'question' %}
+            {% if block.settings.question != blank %}
+              <details class="sr-page-faq__item" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+                <summary class="sr-page-faq__summary">
+                  <span>{{ block.settings.question | escape }}</span>
+                  <svg class="sr-page-faq__chevron" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </summary>
+                {% if block.settings.answer != blank %}
+                  <div class="sr-page-faq__answer">{{ block.settings.answer }}</div>
+                {% endif %}
+              </details>
+            {% endif %}
+        {% endcase %}
+      {% endfor %}
+
+      {% if question_count == 0 and request.design_mode %}
+        <p class="sr-page-faq__empty">Agrega bloques «Pregunta» para mostrar esta sección en la tienda.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  {% if section.settings.faq_schema and question_count > 0 %}
+    {%- capture faq_entities -%}
+      {%- assign first = true -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'question' and block.settings.question != blank and block.settings.answer != blank -%}
+          {%- unless first -%},{%- endunless -%}
+          {"@type":"Question","name":{{ block.settings.question | json }},"acceptedAnswer":{"@type":"Answer","text":{{ block.settings.answer | strip_html | strip | json }}}}
+          {%- assign first = false -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{ faq_entities }}]}
+    </script>
+  {% endif %}
+{% endif %}
+
+<style>
+  .sr-page-faq {
+    padding: clamp(48px, 6vw, 80px) 16px clamp(56px, 7vw, 96px);
+    background: var(--sr-faq-bg);
+    color: var(--sr-faq-text);
+  }
+
+  .sr-page-faq__inner {
+    max-width: 1060px;
+    margin: 0 auto;
+  }
+
+  .sr-page-faq__title {
+    margin: 0 0 clamp(28px, 4vw, 44px);
+    color: inherit;
+    font-family: var(--font-heading--family);
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .sr-page-faq__group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: clamp(32px, 4vw, 48px) 0 8px;
+    color: inherit;
+    font-family: var(--font-heading--family);
+    font-size: clamp(20px, 2vw, 24px);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .sr-page-faq__title + .sr-page-faq__group {
+    margin-top: 0;
+  }
+
+  .sr-page-faq__spark {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    color: var(--sr-faq-accent);
+  }
+
+  .sr-page-faq__item {
+    border-bottom: 1px solid color-mix(in srgb, var(--sr-faq-text) 35%, transparent);
+  }
+
+  .sr-page-faq__summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 4px 20px 0;
+    font-size: clamp(16px, 1.5vw, 18px);
+    font-weight: 600;
+    line-height: 1.35;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .sr-page-faq__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sr-page-faq__summary:focus-visible {
+    outline: 2px solid var(--sr-faq-text);
+    outline-offset: 4px;
+  }
+
+  .sr-page-faq__chevron {
+    transition: transform 200ms ease;
+  }
+
+  .sr-page-faq__item[open] .sr-page-faq__chevron {
+    transform: rotate(180deg);
+  }
+
+  .sr-page-faq__answer {
+    max-width: 860px;
+    margin: -6px 0 22px;
+    font-size: clamp(15px, 1.3vw, 16px);
+    line-height: 1.6;
+    opacity: 0.92;
+  }
+
+  .sr-page-faq__answer > * {
+    margin: 0 0 10px;
+  }
+
+  .sr-page-faq__answer > *:last-child {
+    margin-bottom: 0;
+  }
+
+  .sr-page-faq__answer a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  .sr-page-faq__empty {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.7;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sr-page-faq__chevron {
+      transition: none;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "SR preguntas frecuentes",
+  "tag": "div",
+  "class": "sr-page-faq-section",
+  "max_blocks": 40,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Preguntas frecuentes"
+    },
+    {
+      "type": "checkbox",
+      "id": "faq_schema",
+      "label": "Publicar datos estructurados FAQ (SEO)",
+      "info": "Agrega el marcado FAQPage de schema.org con las preguntas y respuestas de esta sección. Úsalo en una sola sección por página.",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Fondo",
+      "default": "#1E0812"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Texto",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Ícono de los grupos",
+      "default": "#C9A24B"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Grupo",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Subtítulo del grupo",
+          "default": "Funcionamiento"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Pregunta",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Pregunta",
+          "default": "¿Cómo funciona?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Respuesta",
+          "default": "<p>Escribe aquí la respuesta.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Mostrar abierta",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SR preguntas frecuentes",
+      "blocks": [
+        { "type": "group" },
+        { "type": "question" },
+        { "type": "question" }
+      ]
+    }
+  ]
+}
+{% endschema %}
