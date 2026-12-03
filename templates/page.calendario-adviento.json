@@ -11,34 +11,248 @@
   "sections": {
     "calendario": {
       "type": "santa-rita-advent-calendar",
-      "name": "Calendario de adviento",
       "blocks": {
-        "dia_07": { "type": "day", "settings": { "number": 7 } },
-        "dia_08": { "type": "day", "settings": { "number": 8 } },
-        "dia_09": { "type": "day", "settings": { "number": 9 } },
-        "dia_10": { "type": "day", "settings": { "number": 10 } },
-        "dia_11": { "type": "day", "settings": { "number": 11 } },
-        "dia_12": { "type": "day", "settings": { "number": 12 } },
-        "dia_13": { "type": "day", "settings": { "number": 13 } },
-        "dia_14": { "type": "day", "settings": { "number": 14 } },
-        "dia_15": { "type": "day", "settings": { "number": 15 } },
-        "dia_16": { "type": "day", "settings": { "number": 16 } },
-        "dia_17": { "type": "day", "settings": { "number": 17 } },
-        "dia_18": { "type": "day", "settings": { "number": 18 } },
-        "dia_19": { "type": "day", "settings": { "number": 19 } },
-        "dia_20": { "type": "day", "settings": { "number": 20 } },
-        "dia_21": { "type": "day", "settings": { "number": 21 } },
-        "dia_22": { "type": "day", "settings": { "number": 22 } },
-        "dia_23": { "type": "day", "settings": { "number": 23 } },
-        "dia_24": { "type": "day", "settings": { "number": 24 } },
-        "dia_25": { "type": "day", "settings": { "number": 25 } }
+        "dia_07": {
+          "type": "day",
+          "settings": {
+            "number": 7,
+            "image": "shopify://shop_images/vino-floresta.webp",
+            "link": "shopify://collections/vinos-floresta",
+            "image_alt": "",
+            "sold_out": false,
+            "sold_out_label": "Agotado",
+            "style": "auto"
+          }
+        },
+        "dia_08": {
+          "type": "day",
+          "settings": {
+            "number": 8,
+            "link": "",
+            "image_alt": "",
+            "sold_out": false,
+            "sold_out_label": "Agotado",
+            "style": "auto"
+          }
+        },
+        "dia_09": {
+          "type": "day",
+          "settings": {
+            "number": 9,
+            "link": "",
+            "image_alt": "",
+            "sold_out": false,
+            "sold_out_label": "Agotado",
+            "style": "auto"
+          }
+        },
+        "dia_10": {
+          "type": "day",
+          "settings": {
+            "number": 10,
+            "link": "",
+            "image_alt": "",
+            "sold_out": false,
+            "sold_out_label": "Agotado",
+            "style": "auto"
+          }
+        },
+        "dia_11": {
+          "type": "day",
+          "settings": {
+            "number": 11,
+            "link": "",
+            "image_alt": "",
+            "sold_out": false,
+            "sold_out_label": "Agotado",
+            "style": "auto"
+          }
+        },
+        "dia_12": {
+          "type": "day",
+          "settings": {
+            "number": 12,
+            "link": "",
+            "image_alt": "",
+            "sold_out": false,
+            "sold_out_label": "Agotado",
+            "style": "auto"
+          }
+        },
+        "dia_13": {
+          "type": "day",
+          "settings": {
+            "number": 13,
+            "link": "",
+            "image_alt": "",
+            "sold_out": false,
+            "sold_out_label": "Agotado",
+            "style": "auto"
+          }
+        },
+        "dia_14": {
+          "type": "day",
+          "settings": {
+            "number": 14,
+            "link": "",
+            "image_alt": "",
+            "sold_out": false,
+            "sold_out_label": "Agotado",
+            "style": "auto"
+          }
+        },
+        "dia_15": {
+          "type": "day",
+          "settings": {
+            "number": 15,
+            "link": "",
+            "image_alt": "",
+            "sold_out": false,
+            "sold_out_label": "Agotado",
+            "style": "auto"
+          }
+        },
+        "dia_16": {
+          "type": "day",
+          "settings": {
+            "number": 16,
+            "link": "",
+            "image_alt": "",
+            "sold_out": false,
+            "sold_out_label": "Agotado",
+            "style": "auto"
+          }
+        },
+        "dia_17": {
+          "type": "day",
+          "settings": {
+            "number": 17,
+            "link": "",
+            "image_alt": "",
+            "sold_out": false,
+            "sold_out_label": "Agotado",
+            "style": "auto"
+          }
+        },
+        "dia_18": {
+          "type": "day",
+          "settings": {
+            "number": 18,
+            "link": "",
+            "image_alt": "",
+            "sold_out": false,
+            "sold_out_label": "Agotado",
+            "style": "auto"
+          }
+        },
+        "dia_19": {
+          "type": "day",
+          "settings": {
+            "number": 19,
+            "link": "",
+            "image_alt": "",
+            "sold_out": false,
+            "sold_out_label": "Agotado",
+            "style": "auto"
+          }
+        },
+        "dia_20": {
+          "type": "day",
+          "settings": {
+            "number": 20,
+            "link": "",
+            "image_alt": "",
+            "sold_out": false,
+            "sold_out_label": "Agotado",
+            "style": "auto"
+          }
+        },
+        "dia_21": {
+          "type": "day",
+          "settings": {
+            "number": 21,
+            "link": "",
+            "image_alt": "",
+            "sold_out": false,
+            "sold_out_label": "Agotado",
+            "style": "auto"
+          }
+        },
+        "dia_22": {
+          "type": "day",
+          "settings": {
+            "number": 22,
+            "link": "",
+            "image_alt": "",
+            "sold_out": false,
+            "sold_out_label": "Agotado",
+            "style": "auto"
+          }
+        },
+        "dia_23": {
+          "type": "day",
+          "settings": {
+            "number": 23,
+            "link": "",
+            "image_alt": "",
+            "sold_out": false,
+            "sold_out_label": "Agotado",
+            "style": "auto"
+          }
+        },
+        "dia_24": {
+          "type": "day",
+          "settings": {
+            "number": 24,
+            "link": "",
+            "image_alt": "",
+            "sold_out": false,
+            "sold_out_label": "Agotado",
+            "style": "auto"
+          }
+        },
+        "dia_25": {
+          "type": "day",
+          "settings": {
+            "number": 25,
+            "link": "",
+            "image_alt": "",
+            "sold_out": false,
+            "sold_out_label": "Agotado",
+            "style": "auto"
+          }
+        }
       },
-      "block_order": ["dia_07", "dia_08", "dia_09", "dia_10", "dia_11", "dia_12", "dia_13", "dia_14", "dia_15", "dia_16", "dia_17", "dia_18", "dia_19", "dia_20", "dia_21", "dia_22", "dia_23", "dia_24", "dia_25"],
+      "block_order": [
+        "dia_07",
+        "dia_08",
+        "dia_09",
+        "dia_10",
+        "dia_11",
+        "dia_12",
+        "dia_13",
+        "dia_14",
+        "dia_15",
+        "dia_16",
+        "dia_17",
+        "dia_18",
+        "dia_19",
+        "dia_20",
+        "dia_21",
+        "dia_22",
+        "dia_23",
+        "dia_24",
+        "dia_25"
+      ],
+      "name": "Calendario de adviento",
       "settings": {
+        "banner_desktop": "shopify://shop_images/calendario-adviento.webp",
         "banner_alt": "Calendario de Adviento Santa Rita Online",
+        "banner_link": "",
         "hero_heading": "Calendario de Adviento",
         "hero_text": "<p>Del 7 al 25 de diciembre tenemos <strong>19 sorpresas</strong> para ti: descubre una nueva cada día.</p>",
         "band_heading": "¡Descubre la sorpresa del día!",
+        "band_text_content": "",
         "button_label": "Ver ahora",
         "footnote": "<p>Ofertas válidas por el día indicado o hasta agotar stock. Venta solo a mayores de 18 años.</p>",
         "day_word": "Día",
@@ -47,20 +261,24 @@
         "today_label": "Hoy",
         "image_fit": "cover",
         "tile_radius": 6,
-        "band_bg": "#8C1A3E",
-        "band_text": "#FFFFFF",
-        "tile_color_1": "#6E1430",
-        "tile_color_2": "#A8284F",
-        "tile_color_3": "#F6EDD9",
-        "tile_color_4": "#FFFBF6",
-        "tile_dark_text": "#8C1A3E"
+        "band_bg": "#8c1a3e",
+        "band_text": "#ffffff",
+        "tile_color_1": "#6e1430",
+        "tile_color_2": "#a8284f",
+        "tile_color_3": "#f6edd9",
+        "tile_color_4": "#fffbf6",
+        "tile_dark_text": "#8c1a3e"
       }
     },
     "preguntas": {
       "type": "santa-rita-page-faq",
-      "name": "Preguntas frecuentes",
       "blocks": {
-        "g_funcionamiento": { "type": "group", "settings": { "title": "Funcionamiento" } },
+        "g_funcionamiento": {
+          "type": "group",
+          "settings": {
+            "title": "Funcionamiento"
+          }
+        },
         "q_que_es": {
           "type": "question",
           "settings": {
@@ -101,7 +319,12 @@
             "open": false
           }
         },
-        "g_ofertas": { "type": "group", "settings": { "title": "Tipos de oferta" } },
+        "g_ofertas": {
+          "type": "group",
+          "settings": {
+            "title": "Tipos de oferta"
+          }
+        },
         "q_tipos": {
           "type": "question",
           "settings": {
@@ -126,7 +349,12 @@
             "open": false
           }
         },
-        "g_compra": { "type": "group", "settings": { "title": "Compra y despacho" } },
+        "g_compra": {
+          "type": "group",
+          "settings": {
+            "title": "Compra y despacho"
+          }
+        },
         "q_navidad": {
           "type": "question",
           "settings": {
@@ -145,18 +373,32 @@
         }
       },
       "block_order": [
-        "g_funcionamiento", "q_que_es", "q_como_funciona", "q_hora", "q_ayer", "q_adelantado",
-        "g_ofertas", "q_tipos", "q_stock", "q_cupones",
-        "g_compra", "q_navidad", "q_edad"
+        "g_funcionamiento",
+        "q_que_es",
+        "q_como_funciona",
+        "q_hora",
+        "q_ayer",
+        "q_adelantado",
+        "g_ofertas",
+        "q_tipos",
+        "q_stock",
+        "q_cupones",
+        "g_compra",
+        "q_navidad",
+        "q_edad"
       ],
+      "name": "Preguntas frecuentes",
       "settings": {
         "heading": "Preguntas frecuentes del Calendario de Adviento",
         "faq_schema": true,
-        "background": "#1E0812",
-        "text_color": "#FFFFFF",
-        "accent_color": "#C9A24B"
+        "background": "#1e0812",
+        "text_color": "#ffffff",
+        "accent_color": "#c9a24b"
       }
     }
   },
-  "order": ["calendario", "preguntas"]
+  "order": [
+    "calendario",
+    "preguntas"
+  ]
 }
