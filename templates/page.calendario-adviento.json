@@ -246,7 +246,7 @@
       ],
       "name": "Calendario de adviento",
       "settings": {
-        "banner_desktop": "shopify://shop_images/calendario-de-adviento.webp",
+        "banner_desktop": "shopify://shop_images/calendario-de-adviento_2.webp",
         "banner_alt": "Calendario de Adviento Santa Rita Online",
         "banner_link": "",
         "hero_heading": "Calendario de Adviento",
@@ -259,18 +259,20 @@
         "locked_label": "se revela pronto",
         "mark_today": true,
         "today_label": "Hoy",
+        "auto_close": true,
+        "show_next_lock": true,
         "image_fit": "cover",
         "tile_radius": 6,
         "band_bg": "#fffbf6",
         "band_text": "#621c2e",
+        "accent_color": "#621c2e",
+        "accent_text": "#ffffff",
         "tile_color_1": "#621c2e",
         "tile_color_2": "#8c1a3e",
         "tile_color_3": "#f7f8f5",
         "tile_color_4": "#f6edd9",
         "tile_dark_text": "#621c2e",
-        "tile_border": "#621c2e",
-        "accent_color": "#621c2e",
-        "accent_text": "#ffffff"
+        "tile_border": "#621c2e"
       }
     },
     "preguntas": {
