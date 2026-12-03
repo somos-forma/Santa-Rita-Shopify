@@ -261,13 +261,16 @@
         "today_label": "Hoy",
         "image_fit": "cover",
         "tile_radius": 6,
-        "band_bg": "#8c1a3e",
-        "band_text": "#ffffff",
-        "tile_color_1": "#6e1430",
-        "tile_color_2": "#a8284f",
-        "tile_color_3": "#f6edd9",
-        "tile_color_4": "#fffbf6",
-        "tile_dark_text": "#8c1a3e"
+        "band_bg": "#fffbf6",
+        "band_text": "#621c2e",
+        "tile_color_1": "#621c2e",
+        "tile_color_2": "#8c1a3e",
+        "tile_color_3": "#f7f8f5",
+        "tile_color_4": "#f6edd9",
+        "tile_dark_text": "#621c2e",
+        "tile_border": "#621c2e",
+        "accent_color": "#621c2e",
+        "accent_text": "#ffffff"
       }
     },
     "preguntas": {
