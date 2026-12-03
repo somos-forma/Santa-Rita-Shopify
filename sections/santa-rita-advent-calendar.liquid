@@ -6,7 +6,7 @@
   enlaza al producto o coleccion. "Ver ahora" y ?dyhoy=1 llevan a la ultima
   casilla con imagen (la sorpresa vigente).
   @example
-  <!-- Plantilla page.calendario-adviento: 24 bloques Dia, uno por fecha -->
+  <!-- Plantilla page.calendario-adviento: un bloque Dia por fecha -->
 {% endcomment %}
 
 {% liquid
@@ -31,6 +31,9 @@
     --sr-adv-tile-3: {{ section.settings.tile_color_3 }};
     --sr-adv-tile-4: {{ section.settings.tile_color_4 }};
     --sr-adv-tile-dark-text: {{ section.settings.tile_dark_text }};
+    --sr-adv-tile-border: {{ section.settings.tile_border }};
+    --sr-adv-accent: {{ section.settings.accent_color }};
+    --sr-adv-accent-text: {{ section.settings.accent_text }};
     --sr-adv-radius: {{ section.settings.tile_radius }}px;
     --sr-adv-fit: {{ section.settings.image_fit }};
   }
@@ -113,11 +116,7 @@
               assign day_label = day_number | append: ''
             endif
 
-            assign variant = block.settings.style
-            if variant == 'auto'
-              assign variant_index = forloop.index0 | modulo: 4 | plus: 1
-              assign variant = 'c' | append: variant_index
-            endif
+            assign variant = block.settings.style | default: 'auto'
 
             assign icon_index = forloop.index0 | modulo: 6
             assign revealed = false
@@ -306,8 +305,8 @@
     padding: 10px 26px;
     border: 0;
     border-radius: 999px;
-    background: #ffffff;
-    color: #21000f;
+    background: var(--sr-adv-accent);
+    color: var(--sr-adv-accent-text);
     font: inherit;
     font-size: 16px;
     font-weight: 600;
@@ -322,7 +321,7 @@
 
   .sr-advent__cta:focus-visible,
   .sr-advent__tile:focus-visible {
-    outline: 3px solid #ffffff;
+    outline: 3px solid var(--sr-adv-accent);
     outline-offset: 3px;
   }
 
@@ -347,8 +346,9 @@
     place-items: center;
     overflow: hidden;
     aspect-ratio: 1 / 1;
-    border: 1px solid rgb(255 255 255 / 0.22);
+    border: 2px solid var(--sr-adv-tile-border);
     border-radius: var(--sr-adv-radius);
+    box-shadow: 0 6px 16px rgb(33 0 15 / 0.14);
     color: #ffffff;
     text-decoration: none;
   }
@@ -357,6 +357,17 @@
   .sr-advent__tile--c2 { background: var(--sr-adv-tile-2); }
   .sr-advent__tile--c3 { background: var(--sr-adv-tile-3); color: var(--sr-adv-tile-dark-text); }
   .sr-advent__tile--c4 { background: var(--sr-adv-tile-4); color: var(--sr-adv-tile-dark-text); }
+
+  /* Automatico: damero oscuro/claro segun columnas (4, 3 o 2) */
+  .sr-advent__tile--auto {
+    background: var(--sr-adv-tile-3);
+    color: var(--sr-adv-tile-dark-text);
+  }
+
+  .sr-advent__item:is(:nth-child(8n+1), :nth-child(8n+3), :nth-child(8n+6), :nth-child(8n+8)) .sr-advent__tile--auto {
+    background: var(--sr-adv-tile-1);
+    color: #ffffff;
+  }
 
   .sr-advent__icon {
     position: absolute;
@@ -412,8 +423,8 @@
     left: 5%;
     padding: 8px 12px;
     border-radius: 4px;
-    background: var(--sr-adv-band-bg);
-    color: var(--sr-adv-band-text);
+    background: var(--sr-adv-accent);
+    color: var(--sr-adv-accent-text);
     font-size: clamp(16px, 2vw, 28px);
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -428,14 +439,14 @@
     left: 10px;
     padding: 4px 10px;
     border-radius: 999px;
-    background: var(--sr-adv-band-bg);
-    color: var(--sr-adv-band-text);
+    background: var(--sr-adv-accent);
+    color: var(--sr-adv-accent-text);
     font-size: 13px;
     font-weight: 600;
   }
 
   .sr-advent__tile--revealed.is-today {
-    outline: 3px solid #ffffff;
+    outline: 3px solid var(--sr-adv-accent);
     outline-offset: 4px;
   }
 
@@ -456,11 +467,31 @@
     .sr-advent__grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+
+    .sr-advent__item:is(:nth-child(8n+1), :nth-child(8n+3), :nth-child(8n+6), :nth-child(8n+8)) .sr-advent__tile--auto {
+      background: var(--sr-adv-tile-3);
+      color: var(--sr-adv-tile-dark-text);
+    }
+
+    .sr-advent__item:nth-child(odd) .sr-advent__tile--auto {
+      background: var(--sr-adv-tile-1);
+      color: #ffffff;
+    }
   }
 
   @media screen and (max-width: 599px) {
     .sr-advent__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sr-advent__item:nth-child(odd) .sr-advent__tile--auto {
+      background: var(--sr-adv-tile-3);
+      color: var(--sr-adv-tile-dark-text);
+    }
+
+    .sr-advent__item:is(:nth-child(4n+1), :nth-child(4n+4)) .sr-advent__tile--auto {
+      background: var(--sr-adv-tile-1);
+      color: #ffffff;
     }
 
     .sr-advent__item {
@@ -557,7 +588,7 @@
       "type": "richtext",
       "id": "hero_text",
       "label": "Texto sin banner",
-      "default": "<p>Tenemos <strong>24 sorpresas</strong> para ti: descubre una nueva cada día.</p>"
+      "default": "<p>Tenemos <strong>sorpresas</strong> para ti: descubre una nueva cada día.</p>"
     },
     { "type": "header", "content": "Franja del calendario" },
     {
@@ -618,13 +649,16 @@
       "default": 6
     },
     { "type": "header", "content": "Colores" },
-    { "type": "color", "id": "band_bg", "label": "Fondo de la franja", "default": "#8C1A3E" },
-    { "type": "color", "id": "band_text", "label": "Texto de la franja", "default": "#FFFFFF" },
-    { "type": "color", "id": "tile_color_1", "label": "Casilla color 1", "default": "#6E1430" },
-    { "type": "color", "id": "tile_color_2", "label": "Casilla color 2", "default": "#A8284F" },
-    { "type": "color", "id": "tile_color_3", "label": "Casilla color 3 (clara)", "default": "#F6EDD9" },
-    { "type": "color", "id": "tile_color_4", "label": "Casilla color 4 (clara)", "default": "#FFFBF6" },
-    { "type": "color", "id": "tile_dark_text", "label": "Número en casillas claras", "default": "#8C1A3E" }
+    { "type": "color", "id": "band_bg", "label": "Fondo del calendario", "default": "#FFFBF6" },
+    { "type": "color", "id": "band_text", "label": "Título y textos del calendario", "default": "#621C2E" },
+    { "type": "color", "id": "accent_color", "label": "Botón, etiqueta «Hoy» y «Agotado»", "default": "#621C2E" },
+    { "type": "color", "id": "accent_text", "label": "Texto del botón y etiquetas", "default": "#FFFFFF" },
+    { "type": "color", "id": "tile_color_1", "label": "Casilla oscura (color 1)", "info": "En modo automático, las casillas alternan color 1 y color 3 en damero.", "default": "#621C2E" },
+    { "type": "color", "id": "tile_color_2", "label": "Casilla color 2 (manual)", "default": "#8C1A3E" },
+    { "type": "color", "id": "tile_color_3", "label": "Casilla clara (color 3)", "default": "#F7F8F5" },
+    { "type": "color", "id": "tile_color_4", "label": "Casilla color 4 (manual, clara)", "default": "#F6EDD9" },
+    { "type": "color", "id": "tile_dark_text", "label": "Número en casillas claras", "default": "#621C2E" },
+    { "type": "color", "id": "tile_border", "label": "Borde de las casillas", "default": "#621C2E" }
   ],
   "blocks": [
     {
@@ -657,7 +691,7 @@
           "id": "style",
           "label": "Color de la casilla cerrada",
           "options": [
-            { "value": "auto", "label": "Automático (alterna)" },
+            { "value": "auto", "label": "Automático (damero oscuro/claro)" },
             { "value": "c1", "label": "Color 1" },
             { "value": "c2", "label": "Color 2" },
             { "value": "c3", "label": "Color 3" },
