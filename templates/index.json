@@ -244,11 +244,12 @@
         "slide_JV3HVJ": {
           "type": "slide",
           "settings": {
-            "media_type": "video",
+            "media_type": "image",
+            "image": "shopify://shop_images/espumante-carmen-frida-kahlo.webp",
             "video_asset_name": "",
-            "title": "",
-            "subtitle": "",
-            "link": "shopify://collections/ready-to-drink"
+            "title": "Espumante",
+            "subtitle": "Carmen Gran Cuvee",
+            "link": "shopify://collections/espumantes"
           }
         },
         "slide_9tWBQY": {
@@ -265,7 +266,6 @@
           "type": "slide",
           "settings": {
             "media_type": "video",
-            "video": "shopify://files/videos/120-spritz-latas-sabores.mp4",
             "video_asset_name": "",
             "title": "",
             "subtitle": "",
