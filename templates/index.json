@@ -374,6 +374,164 @@
         "text_color": "#ffffff"
       }
     },
+    "santa_rita_awards_slider_McAkJG": {
+      "type": "santa-rita-awards-slider",
+      "blocks": {
+        "slide_mM4U7m": {
+          "type": "slide",
+          "settings": {
+            "media_type": "video",
+            "video": "shopify://files/videos/120-sabores-latas-spritz.mp4",
+            "video_asset_name": "",
+            "title": "",
+            "subtitle": "",
+            "link": "shopify://collections/ready-to-drink"
+          }
+        },
+        "slide_6HmFUU": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/120-latas-sprtiz-sabores.webp",
+            "video_asset_name": "",
+            "title": "",
+            "subtitle": "",
+            "link": "shopify://collections/ready-to-drink"
+          }
+        },
+        "slide_CqGrbc": {
+          "type": "slide",
+          "settings": {
+            "media_type": "video",
+            "video": "shopify://files/videos/lata-120-spritz.mp4",
+            "video_asset_name": "",
+            "title": "",
+            "subtitle": "",
+            "link": "shopify://collections/ready-to-drink"
+          }
+        },
+        "slide_aPGfij": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/120_Latas_Spritz_1.webp",
+            "video_asset_name": "",
+            "title": "",
+            "subtitle": "",
+            "link": "shopify://collections/ready-to-drink"
+          }
+        },
+        "slide_b8NG6y": {
+          "type": "slide",
+          "settings": {
+            "media_type": "video",
+            "video": "shopify://files/videos/120-spritz-latas-sabores.mp4",
+            "video_asset_name": "",
+            "title": "",
+            "subtitle": "",
+            "link": "shopify://collections/ready-to-drink"
+          }
+        },
+        "slide_frAdVp": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/120_Aperitivo_Rosato.webp",
+            "video_asset_name": "",
+            "title": "",
+            "subtitle": "",
+            "link": "shopify://collections/ready-to-drink"
+          }
+        },
+        "slide_7zn7bY": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/120_Tinot_de_Verano.webp",
+            "video_asset_name": "",
+            "title": "",
+            "subtitle": "",
+            "link": "shopify://collections/ready-to-drink"
+          }
+        },
+        "slide_ixe4U8": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/120_Blanco_Tropical.webp",
+            "video_asset_name": "",
+            "title": "",
+            "subtitle": "",
+            "link": "shopify://collections/ready-to-drink"
+          }
+        },
+        "slide_ghVeKJ": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "media_type": "video",
+            "video_asset_name": "",
+            "title": "Escudo de Casa Real",
+            "subtitle": "Chardonnay",
+            "link": "shopify://collections/vinos-escudo-de-casa-real"
+          }
+        },
+        "slide_Vm7e7f": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/vinos_premiados_mundialmente_1.png",
+            "video_asset_name": "",
+            "title": "Casa Real",
+            "subtitle": "Cabernet Sauvignon",
+            "link": "shopify://products/vino-tinto-casa-real-reserva-especial-cabernet-sauvignon"
+          }
+        },
+        "slide_8GTPhn": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/vinos_premiados_mundialmente_27c15c39-432e-4a4b-a017-8d8ae648a9e1.png",
+            "video_asset_name": "",
+            "title": "Triple C",
+            "subtitle": "Red Blend",
+            "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend"
+          }
+        }
+      },
+      "block_order": [
+        "slide_mM4U7m",
+        "slide_6HmFUU",
+        "slide_CqGrbc",
+        "slide_aPGfij",
+        "slide_b8NG6y",
+        "slide_frAdVp",
+        "slide_7zn7bY",
+        "slide_ixe4U8",
+        "slide_ghVeKJ",
+        "slide_Vm7e7f",
+        "slide_8GTPhn"
+      ],
+      "name": "120 Latas slider",
+      "settings": {
+        "autoplay_desktop": false,
+        "autoplay_mobile": false,
+        "show_stars": false,
+        "heading": "Nuevo 120 Spritz",
+        "text": "Tres variedades, refrescantes, prácticas y listas para disfrutar en cualquier ocasión. ¡Encuentra tu favorita y disfruta lo nuevo!",
+        "button_label": "Comprar Ahora",
+        "button_link": "shopify://collections/ready-to-drink",
+        "button_background": "#ffffff",
+        "button_text_color": "#1e0812",
+        "enable_lightbox": true,
+        "lightbox_link_label": "Comprar ahora",
+        "card_width": 250,
+        "background": "#1e0812",
+        "text_color": "#ffffff"
+      }
+    },
     "santa_rita_awards_slider_VhkKe9": {
       "type": "santa-rita-awards-slider",
       "blocks": {
@@ -1202,13 +1360,14 @@
     "santa_rita_awards_slider_dPzpD7",
     "santa_rita_awards_slider_VhkKe9",
     "santa_rita_best_sellers_nR6Laz",
+    "santa_rita_awards_slider_McAkJG",
+    "santa_rita_best_sellers_YK89FB",
     "santa_rita_awards_slider_MeCk4X",
     "santa_rita_best_sellers_4gPU99",
     "santa_rita_promo_slider_bDxef6",
-    "santa_rita_best_sellers_YK89FB",
+    "santa_rita_best_sellers_DVUeHy",
     "santa_rita_awards_slider_8mHN6K",
     "santa_rita_awards_slider",
-    "santa_rita_best_sellers_DVUeHy",
     "179450795757a06cd7",
     "santa_rita_blog_slider"
   ]
