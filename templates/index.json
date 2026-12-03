@@ -234,9 +234,10 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
+            "image": "shopify://shop_images/whisky-navidad-regalo.webp",
             "video_asset_name": "",
-            "title": "",
-            "subtitle": "",
+            "title": "Whisky",
+            "subtitle": "Glenfiddich 12 Años",
             "link": "shopify://collections/ready-to-drink"
           }
         },
