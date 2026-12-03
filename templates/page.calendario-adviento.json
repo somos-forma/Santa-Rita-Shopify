@@ -1,0 +1,162 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "calendario": {
+      "type": "santa-rita-advent-calendar",
+      "name": "Calendario de adviento",
+      "blocks": {
+        "dia_07": { "type": "day", "settings": { "number": 7 } },
+        "dia_08": { "type": "day", "settings": { "number": 8 } },
+        "dia_09": { "type": "day", "settings": { "number": 9 } },
+        "dia_10": { "type": "day", "settings": { "number": 10 } },
+        "dia_11": { "type": "day", "settings": { "number": 11 } },
+        "dia_12": { "type": "day", "settings": { "number": 12 } },
+        "dia_13": { "type": "day", "settings": { "number": 13 } },
+        "dia_14": { "type": "day", "settings": { "number": 14 } },
+        "dia_15": { "type": "day", "settings": { "number": 15 } },
+        "dia_16": { "type": "day", "settings": { "number": 16 } },
+        "dia_17": { "type": "day", "settings": { "number": 17 } },
+        "dia_18": { "type": "day", "settings": { "number": 18 } },
+        "dia_19": { "type": "day", "settings": { "number": 19 } },
+        "dia_20": { "type": "day", "settings": { "number": 20 } },
+        "dia_21": { "type": "day", "settings": { "number": 21 } },
+        "dia_22": { "type": "day", "settings": { "number": 22 } },
+        "dia_23": { "type": "day", "settings": { "number": 23 } },
+        "dia_24": { "type": "day", "settings": { "number": 24 } },
+        "dia_25": { "type": "day", "settings": { "number": 25 } }
+      },
+      "block_order": ["dia_07", "dia_08", "dia_09", "dia_10", "dia_11", "dia_12", "dia_13", "dia_14", "dia_15", "dia_16", "dia_17", "dia_18", "dia_19", "dia_20", "dia_21", "dia_22", "dia_23", "dia_24", "dia_25"],
+      "settings": {
+        "banner_alt": "Calendario de Adviento Santa Rita Online",
+        "hero_heading": "Calendario de Adviento",
+        "hero_text": "<p>Del 7 al 25 de diciembre tenemos <strong>19 sorpresas</strong> para ti: descubre una nueva cada día.</p>",
+        "band_heading": "¡Descubre la sorpresa del día!",
+        "button_label": "Ver ahora",
+        "footnote": "<p>Ofertas válidas por el día indicado o hasta agotar stock. Venta solo a mayores de 18 años.</p>",
+        "day_word": "Día",
+        "locked_label": "se revela pronto",
+        "mark_today": true,
+        "today_label": "Hoy",
+        "image_fit": "cover",
+        "tile_radius": 6,
+        "band_bg": "#8C1A3E",
+        "band_text": "#FFFFFF",
+        "tile_color_1": "#6E1430",
+        "tile_color_2": "#A8284F",
+        "tile_color_3": "#F6EDD9",
+        "tile_color_4": "#FFFBF6",
+        "tile_dark_text": "#8C1A3E"
+      }
+    },
+    "preguntas": {
+      "type": "santa-rita-page-faq",
+      "name": "Preguntas frecuentes",
+      "blocks": {
+        "g_funcionamiento": { "type": "group", "settings": { "title": "Funcionamiento" } },
+        "q_que_es": {
+          "type": "question",
+          "settings": {
+            "question": "¿Qué es el Calendario de Adviento de Santa Rita Online?",
+            "answer": "<p>Es la promoción de Navidad de santaritaonline.com. Del 7 al 25 de diciembre, cada día se abre una casilla con una oferta distinta: un vino, un pack o una colección a precio especial.</p>",
+            "open": false
+          }
+        },
+        "q_como_funciona": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cómo funciona el calendario?",
+            "answer": "<p>Entra a esta página cada día y busca la casilla de la fecha. Cuando la oferta está disponible, la casilla muestra el producto: haz clic en ella para ir a comprarlo.</p>",
+            "open": false
+          }
+        },
+        "q_hora": {
+          "type": "question",
+          "settings": {
+            "question": "¿A qué hora se abre la oferta de cada día?",
+            "answer": "<p>Cada oferta se abre a las 00:00 y está disponible hasta las 23:59 del mismo día, o hasta agotar stock.</p>",
+            "open": false
+          }
+        },
+        "q_ayer": {
+          "type": "question",
+          "settings": {
+            "question": "¿Qué pasa si no alcancé a comprar la oferta de un día anterior?",
+            "answer": "<p>Cada oferta dura solo el día de su casilla. Cuando termina, el producto vuelve a su precio normal. Las casillas de días anteriores quedan visibles como referencia.</p>",
+            "open": false
+          }
+        },
+        "q_adelantado": {
+          "type": "question",
+          "settings": {
+            "question": "¿Puedo ver las ofertas de los próximos días por adelantado?",
+            "answer": "<p>No. Cada sorpresa se revela el día que corresponde. Vuelve cada día o síguenos en Instagram (@santaritaonline_cl) para enterarte.</p>",
+            "open": false
+          }
+        },
+        "g_ofertas": { "type": "group", "settings": { "title": "Tipos de oferta" } },
+        "q_tipos": {
+          "type": "question",
+          "settings": {
+            "question": "¿Qué tipos de ofertas trae el calendario?",
+            "answer": "<p>Vinos, espumantes y packs de nuestras viñas a precio especial por un día. El precio, el formato y el descuento de cada oferta aparecen en la ficha del producto.</p>",
+            "open": false
+          }
+        },
+        "q_stock": {
+          "type": "question",
+          "settings": {
+            "question": "¿Las ofertas tienen stock limitado?",
+            "answer": "<p>Sí. Cada oferta es válida hasta agotar el stock disponible para ese día. Cuando se agota, la casilla lo indica.</p>",
+            "open": false
+          }
+        },
+        "q_cupones": {
+          "type": "question",
+          "settings": {
+            "question": "¿Puedo usar un cupón de descuento sobre la oferta del día?",
+            "answer": "<p>Los precios del calendario no son acumulables con otros cupones o promociones, salvo que la oferta indique lo contrario.</p>",
+            "open": false
+          }
+        },
+        "g_compra": { "type": "group", "settings": { "title": "Compra y despacho" } },
+        "q_navidad": {
+          "type": "question",
+          "settings": {
+            "question": "¿Mi pedido llega antes de Navidad?",
+            "answer": "<p>Depende de la comuna y de la fecha de compra. Revisa las fechas de corte en <a href=\"/pages/plazos-y-costos-de-despacho\">Plazos y costos de despacho</a>.</p>",
+            "open": false
+          }
+        },
+        "q_edad": {
+          "type": "question",
+          "settings": {
+            "question": "¿Quién puede comprar?",
+            "answer": "<p>La venta de bebidas alcohólicas es solo para mayores de 18 años.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "g_funcionamiento", "q_que_es", "q_como_funciona", "q_hora", "q_ayer", "q_adelantado",
+        "g_ofertas", "q_tipos", "q_stock", "q_cupones",
+        "g_compra", "q_navidad", "q_edad"
+      ],
+      "settings": {
+        "heading": "Preguntas frecuentes del Calendario de Adviento",
+        "faq_schema": true,
+        "background": "#1E0812",
+        "text_color": "#FFFFFF",
+        "accent_color": "#C9A24B"
+      }
+    }
+  },
+  "order": ["calendario", "preguntas"]
+}
