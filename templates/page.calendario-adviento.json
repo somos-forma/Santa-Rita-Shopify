@@ -14,10 +14,11 @@
       "blocks": {
         "dia_07": {
           "type": "day",
+          "name": "Día 7",
           "settings": {
             "number": 7,
-            "image": "shopify://shop_images/vino-floresta.webp",
-            "link": "shopify://collections/vinos-floresta",
+            "image": "shopify://shop_images/escudo-de-casa-real_1.webp",
+            "link": "shopify://collections/vinos-escudo-de-casa-real",
             "image_alt": "",
             "sold_out": false,
             "sold_out_label": "Agotado",
@@ -26,6 +27,7 @@
         },
         "dia_08": {
           "type": "day",
+          "name": "Día 8 ",
           "settings": {
             "number": 8,
             "link": "",
@@ -37,6 +39,7 @@
         },
         "dia_09": {
           "type": "day",
+          "name": "Día 9",
           "settings": {
             "number": 9,
             "link": "",
@@ -48,6 +51,7 @@
         },
         "dia_10": {
           "type": "day",
+          "name": "Día 10",
           "settings": {
             "number": 10,
             "link": "",
@@ -71,7 +75,7 @@
         "dia_12": {
           "type": "day",
           "settings": {
-            "number": 12,
+            "number": 14,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -82,7 +86,7 @@
         "dia_13": {
           "type": "day",
           "settings": {
-            "number": 13,
+            "number": 15,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -93,7 +97,7 @@
         "dia_14": {
           "type": "day",
           "settings": {
-            "number": 14,
+            "number": 16,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -104,7 +108,7 @@
         "dia_15": {
           "type": "day",
           "settings": {
-            "number": 15,
+            "number": 17,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -115,7 +119,7 @@
         "dia_16": {
           "type": "day",
           "settings": {
-            "number": 16,
+            "number": 18,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -126,7 +130,7 @@
         "dia_17": {
           "type": "day",
           "settings": {
-            "number": 17,
+            "number": 21,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -137,7 +141,7 @@
         "dia_18": {
           "type": "day",
           "settings": {
-            "number": 18,
+            "number": 22,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -148,7 +152,7 @@
         "dia_19": {
           "type": "day",
           "settings": {
-            "number": 19,
+            "number": 23,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -159,50 +163,6 @@
         "dia_20": {
           "type": "day",
           "settings": {
-            "number": 20,
-            "link": "",
-            "image_alt": "",
-            "sold_out": false,
-            "sold_out_label": "Agotado",
-            "style": "auto"
-          }
-        },
-        "dia_21": {
-          "type": "day",
-          "settings": {
-            "number": 21,
-            "link": "",
-            "image_alt": "",
-            "sold_out": false,
-            "sold_out_label": "Agotado",
-            "style": "auto"
-          }
-        },
-        "dia_22": {
-          "type": "day",
-          "settings": {
-            "number": 22,
-            "link": "",
-            "image_alt": "",
-            "sold_out": false,
-            "sold_out_label": "Agotado",
-            "style": "auto"
-          }
-        },
-        "dia_23": {
-          "type": "day",
-          "settings": {
-            "number": 23,
-            "link": "",
-            "image_alt": "",
-            "sold_out": false,
-            "sold_out_label": "Agotado",
-            "style": "auto"
-          }
-        },
-        "dia_24": {
-          "type": "day",
-          "settings": {
             "number": 24,
             "link": "",
             "image_alt": "",
@@ -211,7 +171,7 @@
             "style": "auto"
           }
         },
-        "dia_25": {
+        "dia_21": {
           "type": "day",
           "settings": {
             "number": 25,
@@ -238,11 +198,7 @@
         "dia_18",
         "dia_19",
         "dia_20",
-        "dia_21",
-        "dia_22",
-        "dia_23",
-        "dia_24",
-        "dia_25"
+        "dia_21"
       ],
       "name": "Calendario de adviento",
       "settings": {
