@@ -30,7 +30,8 @@
           "name": "Día 8 ",
           "settings": {
             "number": 8,
-            "link": "",
+            "image": "shopify://shop_images/martes-de-saldos.webp",
+            "link": "shopify://collections/saldos-de-exportacion",
             "image_alt": "",
             "sold_out": false,
             "sold_out_label": "Agotado",
