@@ -87,7 +87,7 @@
               endif
 
               # Boton visible bajo la tarjeta: la tarjeta deja de ser un <a> (no se anidan enlaces)
-              assign card_button_label = block_settings.button_label | default: section.settings.card_button_label
+              assign card_button_label = block_settings.button_label | default: section.settings.card_button_label | default: section.settings.lightbox_link_label
               assign show_card_button = false
               if section.settings.show_card_buttons and block_settings.link != blank and card_button_label != blank
                 assign show_card_button = true
@@ -1258,7 +1258,7 @@
       "type": "text",
       "id": "card_button_label",
       "label": "Texto del botón de las tarjetas",
-      "default": "Comprar Ahora"
+      "info": "Si queda vacío, usa el mismo texto del botón de la vista ampliada."
     },
     {
       "type": "header",
