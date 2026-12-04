@@ -20,7 +20,7 @@
           "settings": {
             "text": "Descubre nuestro",
             "span": "<em><strong>Calendario de Adviento</strong></em>",
-            "link": "",
+            "link": "shopify://pages/calendario-de-adviento",
             "font": "var(--font-subheading--family)",
             "font_size": "0.75rem",
             "weight": "",
