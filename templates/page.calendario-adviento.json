@@ -30,7 +30,6 @@
           "name": "Día 8 ",
           "settings": {
             "number": 8,
-            "image": "shopify://shop_images/martes-de-saldos.webp",
             "link": "shopify://collections/saldos-de-exportacion",
             "image_alt": "",
             "sold_out": false,
@@ -209,7 +208,7 @@
         "banner_link": "",
         "hero_heading": "",
         "hero_text": "<p>Del 7 al 25 de diciembre tenemos <strong>19 sorpresas</strong> para ti: descubre una nueva cada día.</p>",
-        "band_heading": "",
+        "band_heading": "¡Tu sorpresa de hoy!",
         "band_text_content": "",
         "button_label": "",
         "footnote": "<p>Ofertas válidas por el día indicado o hasta agotar stock.&nbsp;</p><p></p>",
