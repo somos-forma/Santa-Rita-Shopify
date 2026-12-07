@@ -18,6 +18,7 @@
           "settings": {
             "number": 7,
             "image": "shopify://shop_images/escudo-de-casa-real_1.webp",
+            "reveal": true,
             "link": "shopify://collections/vinos-escudo-de-casa-real",
             "image_alt": "",
             "sold_out": false,
