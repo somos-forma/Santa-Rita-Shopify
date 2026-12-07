@@ -18,6 +18,7 @@
           "settings": {
             "number": 7,
             "image": "shopify://shop_images/escudo-de-casa-real_1.webp",
+            "reveal": true,
             "link": "shopify://collections/vinos-escudo-de-casa-real",
             "image_alt": "",
             "sold_out": false,
@@ -30,6 +31,8 @@
           "name": "Día 8 ",
           "settings": {
             "number": 8,
+            "image": "shopify://shop_images/martes-de-saldos.webp",
+            "reveal": false,
             "link": "shopify://collections/saldos-de-exportacion",
             "image_alt": "",
             "sold_out": false,
@@ -42,6 +45,7 @@
           "name": "Día 9",
           "settings": {
             "number": 9,
+            "reveal": false,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -54,6 +58,7 @@
           "name": "Día 10",
           "settings": {
             "number": 10,
+            "reveal": false,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -65,6 +70,7 @@
           "type": "day",
           "settings": {
             "number": 11,
+            "reveal": false,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -76,6 +82,7 @@
           "type": "day",
           "settings": {
             "number": 14,
+            "reveal": false,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -87,6 +94,7 @@
           "type": "day",
           "settings": {
             "number": 15,
+            "reveal": false,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -98,6 +106,7 @@
           "type": "day",
           "settings": {
             "number": 16,
+            "reveal": false,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -109,6 +118,7 @@
           "type": "day",
           "settings": {
             "number": 17,
+            "reveal": false,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -120,6 +130,7 @@
           "type": "day",
           "settings": {
             "number": 18,
+            "reveal": false,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -131,6 +142,7 @@
           "type": "day",
           "settings": {
             "number": 21,
+            "reveal": false,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -142,6 +154,7 @@
           "type": "day",
           "settings": {
             "number": 22,
+            "reveal": false,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -153,6 +166,7 @@
           "type": "day",
           "settings": {
             "number": 23,
+            "reveal": false,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -164,6 +178,7 @@
           "type": "day",
           "settings": {
             "number": 24,
+            "reveal": false,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -175,6 +190,7 @@
           "type": "day",
           "settings": {
             "number": 25,
+            "reveal": false,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -216,6 +232,7 @@
         "locked_label": "se revela pronto",
         "mark_today": true,
         "today_label": "Hoy",
+        "preload_badge": "Precargada · oculta en la tienda",
         "auto_close": true,
         "show_next_lock": true,
         "image_fit": "cover",
