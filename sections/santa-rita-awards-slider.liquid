@@ -4,6 +4,7 @@
   Optional: section button and a lightbox that opens images/videos complete, in their own ratio
   (1080x1920 media opens as a full vertical frame). Linked slides keep their link in the caption
   and in a button inside the lightbox.
+  Optional: visible button under each linked card (show_card_buttons), so the purchase link does not depend on the lightbox.
   Init waits for DOMContentLoaded: later instances connect before the parser adds their children.
   @example
   Add award slides and enable autoplay for the desired viewport in the editor.
@@ -84,6 +85,18 @@
               elsif block_settings.link != blank
                 assign tag_name = 'a'
               endif
+
+              # Boton visible bajo la tarjeta: la tarjeta deja de ser un <a> (no se anidan enlaces)
+              assign card_button_label = block_settings.button_label | default: section.settings.card_button_label | default: section.settings.lightbox_link_label
+              assign show_card_button = false
+              if section.settings.show_card_buttons and block_settings.link != blank and card_button_label != blank
+                assign show_card_button = true
+                assign tag_name = 'div'
+              endif
+              assign media_link = false
+              if show_card_button and zoomable == false
+                assign media_link = true
+              endif
             %}
 
             <{{ tag_name }}
@@ -94,6 +107,7 @@
               data-awards-slide
               {{ block.shopify_attributes }}
             >
+              {% if media_link %}<a class="santa-rita-awards-slide__media-link" href="{{ block_settings.link }}" tabindex="-1" aria-hidden="true">{% endif %}
               <div
                 class="santa-rita-awards-slide__media"
                 {% if zoomable %}
@@ -162,24 +176,44 @@
                   </span>
                 {% endif %}
               </div>
+              {% if media_link %}</a>{% endif %}
 
-              {% if block_settings.media_type == 'image' %}
-                {% if block_settings.title != blank or block_settings.subtitle != blank %}
-                  <div class="santa-rita-awards-slide__caption">
-                    {% if zoomable and block_settings.link != blank %}
-                      <a class="santa-rita-awards-slide__caption-link" href="{{ block_settings.link }}">
-                    {% endif %}
-                    {% if block_settings.title != blank %}
-                      <h3>{{ block_settings.title }}</h3>
-                    {% endif %}
-                    {% if block_settings.subtitle != blank %}
-                      <p>{{ block_settings.subtitle }}</p>
-                    {% endif %}
-                    {% if zoomable and block_settings.link != blank %}
-                      </a>
-                    {% endif %}
-                  </div>
-                {% endif %}
+              {% liquid
+                assign show_caption_text = false
+                if block_settings.title != blank or block_settings.subtitle != blank
+                  if block_settings.media_type == 'image' or show_card_button
+                    assign show_caption_text = true
+                  endif
+                endif
+              %}
+              {% if show_caption_text or show_card_button %}
+                <div class="santa-rita-awards-slide__caption">
+                  {% if show_caption_text %}
+                    <div class="santa-rita-awards-slide__text">
+                      {% if zoomable and block_settings.link != blank and show_card_button == false %}
+                        <a class="santa-rita-awards-slide__caption-link" href="{{ block_settings.link }}">
+                      {% endif %}
+                      {% if block_settings.title != blank %}
+                        <h3>{{ block_settings.title }}</h3>
+                      {% endif %}
+                      {% if block_settings.subtitle != blank %}
+                        <p>{{ block_settings.subtitle }}</p>
+                      {% endif %}
+                      {% if zoomable and block_settings.link != blank and show_card_button == false %}
+                        </a>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                  {% if show_card_button %}
+                    <a
+                      class="santa-rita-awards-slide__button"
+                      href="{{ block_settings.link }}"
+                      {% if block_settings.title != blank %}aria-label="{{ card_button_label | escape }}: {{ block_settings.title | escape }}{% if block_settings.subtitle != blank %} {{ block_settings.subtitle | escape }}{% endif %}"{% endif %}
+                    >
+                      {{- card_button_label | escape -}}
+                    </a>
+                  {% endif %}
+                </div>
               {% endif %}
             </{{ tag_name }}>
           {% endfor %}
@@ -759,6 +793,62 @@
     line-height: 1.25;
   }
 
+  /* Boton visible bajo cada tarjeta (alineado entre tarjetas aunque cambie el largo del texto) */
+  .santa-rita-awards-slider__track {
+    align-items: stretch;
+  }
+
+  .santa-rita-awards-slide {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .santa-rita-awards-slide__media-link {
+    display: block;
+    color: inherit;
+  }
+
+  .santa-rita-awards-slide__caption {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .santa-rita-awards-slide__text {
+    width: 100%;
+    margin-bottom: 14px;
+  }
+
+  .santa-rita-awards-slide__button,
+  .santa-rita-awards-slide__button:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    margin-top: auto;
+    padding: 8px 16px;
+    border-radius: 4px;
+    background: var(--awards-button-background);
+    color: var(--awards-button-text);
+    font-family: var(--font-body--family);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.1;
+    text-decoration: none;
+    transition: opacity 180ms ease;
+  }
+
+  .santa-rita-awards-slide__button:hover {
+    color: var(--awards-button-text);
+    opacity: 0.88;
+  }
+
+  .santa-rita-awards-slide__button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
+
   .santa-rita-awards-slider__footer-container{
     width: 100%;
     max-width: 1440px;
@@ -1045,6 +1135,12 @@
       font-size: 14px;
     }
 
+    .santa-rita-awards-slide__button {
+      min-height: 36px;
+      padding: 7px 12px;
+      font-size: 15px;
+    }
+
     .santa-rita-awards-lightbox__close {
       top: 12px;
       right: 12px;
@@ -1149,6 +1245,23 @@
     },
     {
       "type": "header",
+      "content": "Botón en cada tarjeta"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_card_buttons",
+      "label": "Mostrar botón bajo cada tarjeta",
+      "info": "Aparece en las tarjetas que tienen enlace, sin tener que abrir la vista ampliada. Usa los colores del botón de la sección.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "card_button_label",
+      "label": "Texto del botón de las tarjetas",
+      "info": "Si queda vacío, usa el mismo texto del botón de la vista ampliada."
+    },
+    {
+      "type": "header",
       "content": "Estilo"
     },
     {
@@ -1227,6 +1340,12 @@
           "type": "url",
           "id": "link",
           "label": "Enlace"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Texto del botón (opcional)",
+          "info": "Si queda vacío, usa el texto de la sección. Solo aparece si el slide tiene enlace."
         }
       ]
     }

@@ -12,9 +12,40 @@
     "santa_rita_banner_slider": {
       "type": "santa-rita-banner-slider",
       "blocks": {
+        "slide_FATm4t": {
+          "type": "slide",
+          "settings": {
+            "media_type": "video",
+            "video": "shopify://files/videos/Navidad-home-desktop (1).mp4",
+            "video_mobile": "shopify://files/videos/vinos-navidad (1).mp4",
+            "video_asset_name": "",
+            "heading": "",
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "banner_link": "shopify://collections/ganadores-sro",
+            "banner_link_label": "Ver más"
+          }
+        },
+        "slide_Erk8hq": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/calendario-de-adviento_2_10e1a7eb-3302-493a-bb2a-d241e58494f1.webp",
+            "image_mobile": "shopify://shop_images/calendario-de-adviento_1_bbde0ca7-4b68-4be9-8484-bd2a28969ddd.webp",
+            "video_asset_name": "",
+            "heading": "",
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "banner_link": "shopify://pages/calendario-de-adviento",
+            "banner_link_label": "Ver más"
+          }
+        },
         "slide_intro": {
           "type": "slide",
           "name": "test black",
+          "disabled": true,
           "settings": {
             "media_type": "video",
             "video": "shopify://files/videos/vino-escudo-amaranta-medalla.mp4",
@@ -129,6 +160,8 @@
         }
       },
       "block_order": [
+        "slide_FATm4t",
+        "slide_Erk8hq",
         "slide_intro",
         "slide_C9bfHe",
         "slide_rrczQR",
@@ -148,11 +181,11 @@
         "height_mobile": 460,
         "navigation": "both",
         "dots_position": "right",
-        "autoplay": true,
+        "autoplay": false,
         "autoplay_speed": 12,
         "content_position": "left",
         "content_max_width": 640,
-        "overlay_opacity": 5,
+        "overlay_opacity": 0,
         "text_color": "#ffffff",
         "button_background": "#9b173f",
         "button_text_color": "#ffffff"
@@ -163,7 +196,7 @@
       "name": "Black week productos",
       "settings": {
         "product_card_image_scale": 100,
-        "heading": "Ofertas Black Friday",
+        "heading": "Especial Navidad",
         "text": "Es el momento perfecto para llevar tus favoritos a precios especiales.",
         "products": [],
         "collection": "ganadores-sro",
@@ -189,77 +222,44 @@
         "slide_RtRQtm": {
           "type": "slide",
           "settings": {
-            "media_type": "video",
-            "video": "shopify://files/videos/120-sabores-latas-spritz.mp4",
-            "video_asset_name": "",
-            "title": "",
-            "subtitle": "",
-            "link": "shopify://collections/ready-to-drink"
-          }
-        },
-        "slide_DrRdit": {
-          "type": "slide",
-          "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/120-latas-sprtiz-sabores.webp",
+            "image": "shopify://shop_images/pack-medalla-real_66509277-bb0c-4baa-9bce-545683fb77b6.webp",
             "video_asset_name": "",
-            "title": "",
-            "subtitle": "",
-            "link": "shopify://collections/ready-to-drink"
+            "title": "Bipack",
+            "subtitle": "Medalla Real Reserva",
+            "link": "shopify://products/bipack-santa-rita-medalla-real-reserva-carmenere-cabernet-sauvignon"
           }
         },
         "slide_JV3HVJ": {
           "type": "slide",
           "settings": {
-            "media_type": "video",
-            "video": "shopify://files/videos/lata-120-spritz.mp4",
-            "video_asset_name": "",
-            "title": "",
-            "subtitle": "",
-            "link": "shopify://collections/ready-to-drink"
-          }
-        },
-        "slide_9tWBQY": {
-          "type": "slide",
-          "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/120_Latas_Spritz_1.webp",
+            "image": "shopify://shop_images/espumante-carmen-frida-kahlo_156cdfcb-271a-464b-a6f9-4cb05df7fa35.webp",
             "video_asset_name": "",
-            "title": "",
-            "subtitle": "",
-            "link": "shopify://collections/ready-to-drink"
+            "title": "Espumante",
+            "subtitle": "Carmen Gran Cuvee",
+            "link": "shopify://collections/espumantes"
           }
         },
         "slide_Tajw4Y": {
           "type": "slide",
           "settings": {
-            "media_type": "video",
-            "video": "shopify://files/videos/120-spritz-latas-sabores.mp4",
+            "media_type": "image",
+            "image": "shopify://shop_images/vino-triple-c.webp",
             "video_asset_name": "",
-            "title": "",
-            "subtitle": "",
-            "link": "shopify://collections/ready-to-drink"
+            "title": "Vino",
+            "subtitle": "Triple C",
+            "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend"
           }
         },
         "slide_Gz9Eyw": {
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/120_Aperitivo_Rosato.webp",
+            "image": "shopify://shop_images/latas-de-espumante.webp",
             "video_asset_name": "",
-            "title": "",
-            "subtitle": "",
-            "link": "shopify://collections/ready-to-drink"
-          }
-        },
-        "slide_waPgL4": {
-          "type": "slide",
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/120_Tinot_de_Verano.webp",
-            "video_asset_name": "",
-            "title": "",
-            "subtitle": "",
+            "title": "Latas",
+            "subtitle": "Cócteles",
             "link": "shopify://collections/ready-to-drink"
           }
         },
@@ -267,11 +267,44 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/120_Blanco_Tropical.webp",
+            "image": "shopify://shop_images/escudo-de-casa-real.webp",
             "video_asset_name": "",
-            "title": "",
-            "subtitle": "",
-            "link": "shopify://collections/ready-to-drink"
+            "title": "Vino",
+            "subtitle": "Escudo de Casa Real",
+            "link": "shopify://collections/vinos-escudo-de-casa-real"
+          }
+        },
+        "slide_DrRdit": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/whisky-navidad-regalo_c7860aff-c2af-443c-8131-0b82912e0922.webp",
+            "video_asset_name": "",
+            "title": "Whisky",
+            "subtitle": "Glenfiddich 12 Años",
+            "link": "shopify://products/whisky-glenfiddich-12-anos-750-cc"
+          }
+        },
+        "slide_9tWBQY": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/descorchador-de-vino.webp",
+            "video_asset_name": "",
+            "title": "Pack",
+            "subtitle": "Descorchador + Aireador",
+            "link": "shopify://products/pack-descorchador-y-aireador"
+          }
+        },
+        "slide_waPgL4": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/vino-carmen-frida-kahlo.webp",
+            "video_asset_name": "",
+            "title": "Vino",
+            "subtitle": "Carmen Gran Reserva",
+            "link": "shopify://collections/vinos-carmen-gran-reserva"
           }
         },
         "slide_NCxhnx": {
@@ -312,13 +345,13 @@
       },
       "block_order": [
         "slide_RtRQtm",
-        "slide_DrRdit",
         "slide_JV3HVJ",
-        "slide_9tWBQY",
         "slide_Tajw4Y",
         "slide_Gz9Eyw",
-        "slide_waPgL4",
         "slide_aAcw7m",
+        "slide_DrRdit",
+        "slide_9tWBQY",
+        "slide_waPgL4",
         "slide_NCxhnx",
         "slide_AdpFiK",
         "slide_tr4zW8"
@@ -328,10 +361,10 @@
         "autoplay_desktop": false,
         "autoplay_mobile": false,
         "show_stars": false,
-        "heading": "Nuevo 120 Spritz",
-        "text": "Tres variedades, refrescantes, prácticas y listas para disfrutar en cualquier ocasión. ¡Encuentra tu favorita y disfruta lo nuevo!",
-        "button_label": "Comprar Ahora",
-        "button_link": "shopify://collections/ready-to-drink",
+        "heading": "Especial Navidad",
+        "text": "Encuentra el regalo perfecto para compartir y el vino o espumante que no puede faltar en tu mesa esta Navidad.",
+        "button_label": "",
+        "button_link": "",
         "button_background": "#ffffff",
         "button_text_color": "#1e0812",
         "enable_lightbox": true,
@@ -461,6 +494,189 @@
         "padding_top": 64,
         "padding_bottom": 64,
         "padding_top_mobile": 24,
+        "padding_bottom_mobile": 48,
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "infinite_loop": true,
+        "pack_label": "x12 un.",
+        "unit_price_label": "$2.970",
+        "liter_price_label": "$3.960",
+        "rating_count": "134",
+        "excluded_collections": [],
+        "excluded_tags": ""
+      }
+    },
+    "santa_rita_awards_slider_McAkJG": {
+      "type": "santa-rita-awards-slider",
+      "blocks": {
+        "slide_mM4U7m": {
+          "type": "slide",
+          "settings": {
+            "media_type": "video",
+            "video": "shopify://files/videos/120-sabores-latas-spritz.mp4",
+            "video_asset_name": "",
+            "title": "",
+            "subtitle": "",
+            "link": "shopify://collections/ready-to-drink"
+          }
+        },
+        "slide_6HmFUU": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/120-latas-sprtiz-sabores.webp",
+            "video_asset_name": "",
+            "title": "",
+            "subtitle": "",
+            "link": "shopify://collections/ready-to-drink"
+          }
+        },
+        "slide_CqGrbc": {
+          "type": "slide",
+          "settings": {
+            "media_type": "video",
+            "video": "shopify://files/videos/lata-120-spritz.mp4",
+            "video_asset_name": "",
+            "title": "",
+            "subtitle": "",
+            "link": "shopify://collections/ready-to-drink"
+          }
+        },
+        "slide_aPGfij": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/120_Latas_Spritz_1.webp",
+            "video_asset_name": "",
+            "title": "",
+            "subtitle": "",
+            "link": "shopify://collections/ready-to-drink"
+          }
+        },
+        "slide_b8NG6y": {
+          "type": "slide",
+          "settings": {
+            "media_type": "video",
+            "video": "shopify://files/videos/120-spritz-latas-sabores.mp4",
+            "video_asset_name": "",
+            "title": "",
+            "subtitle": "",
+            "link": "shopify://collections/ready-to-drink"
+          }
+        },
+        "slide_frAdVp": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/120_Aperitivo_Rosato.webp",
+            "video_asset_name": "",
+            "title": "",
+            "subtitle": "",
+            "link": "shopify://collections/ready-to-drink"
+          }
+        },
+        "slide_7zn7bY": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/120_Tinot_de_Verano.webp",
+            "video_asset_name": "",
+            "title": "",
+            "subtitle": "",
+            "link": "shopify://collections/ready-to-drink"
+          }
+        },
+        "slide_ixe4U8": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/120_Blanco_Tropical.webp",
+            "video_asset_name": "",
+            "title": "",
+            "subtitle": "",
+            "link": "shopify://collections/ready-to-drink"
+          }
+        },
+        "slide_ghVeKJ": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "media_type": "video",
+            "video_asset_name": "",
+            "title": "Escudo de Casa Real",
+            "subtitle": "Chardonnay",
+            "link": "shopify://collections/vinos-escudo-de-casa-real"
+          }
+        },
+        "slide_Vm7e7f": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/vinos_premiados_mundialmente_1.png",
+            "video_asset_name": "",
+            "title": "Casa Real",
+            "subtitle": "Cabernet Sauvignon",
+            "link": "shopify://products/vino-tinto-casa-real-reserva-especial-cabernet-sauvignon"
+          }
+        },
+        "slide_8GTPhn": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/vinos_premiados_mundialmente_27c15c39-432e-4a4b-a017-8d8ae648a9e1.png",
+            "video_asset_name": "",
+            "title": "Triple C",
+            "subtitle": "Red Blend",
+            "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend"
+          }
+        }
+      },
+      "block_order": [
+        "slide_mM4U7m",
+        "slide_6HmFUU",
+        "slide_CqGrbc",
+        "slide_aPGfij",
+        "slide_b8NG6y",
+        "slide_frAdVp",
+        "slide_7zn7bY",
+        "slide_ixe4U8",
+        "slide_ghVeKJ",
+        "slide_Vm7e7f",
+        "slide_8GTPhn"
+      ],
+      "name": "120 Latas slider",
+      "settings": {
+        "autoplay_desktop": false,
+        "autoplay_mobile": false,
+        "show_stars": false,
+        "heading": "Nuevo 120 Spritz",
+        "text": "Tres variedades, refrescantes, prácticas y listas para disfrutar en cualquier ocasión. ¡Encuentra tu favorita y disfruta lo nuevo!",
+        "button_label": "Comprar Ahora",
+        "button_link": "shopify://collections/ready-to-drink",
+        "button_background": "#ffffff",
+        "button_text_color": "#1e0812",
+        "enable_lightbox": true,
+        "lightbox_link_label": "Comprar ahora",
+        "card_width": 250,
+        "background": "#1e0812",
+        "text_color": "#ffffff"
+      }
+    },
+    "santa_rita_best_sellers_YK89FB": {
+      "type": "santa-rita-best-sellers",
+      "name": "productos",
+      "settings": {
+        "product_card_image_scale": 100,
+        "heading": "Más vendidos",
+        "text": "Los vinos más elegidos en Santa Rita",
+        "products": [],
+        "collection": "vinos-mas-vendidos",
+        "max_products": 12,
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "padding_top_mobile": 42,
         "padding_bottom_mobile": 48,
         "autoplay": true,
         "autoplay_speed": 5,
@@ -852,15 +1068,28 @@
         "padding_bottom": 48
       }
     },
-    "santa_rita_best_sellers_YK89FB": {
+    "santa_rita_best_sellers_DVUeHy": {
       "type": "santa-rita-best-sellers",
-      "name": "productos",
+      "name": "Carrusel Ultra Premium",
       "settings": {
         "product_card_image_scale": 100,
-        "heading": "Más vendidos",
-        "text": "Los vinos más elegidos en Santa Rita",
-        "products": [],
-        "collection": "vinos-mas-vendidos",
+        "heading": "Vinos Ultra Premium",
+        "text": "Descubre etiquetas que reflejan excelencia, carácter y distinción.",
+        "products": [
+          "vino-tinto-pewen-de-apalta-carmenere",
+          "vino-tinto-floresta-cabernet-franc",
+          "vino-tinto-floresta-cabernet-sauvignon",
+          "vino-blanco-floresta-chardonnay",
+          "vino-blanco-floresta-field-blend",
+          "vino-blanco-floresta-sauvignon-blanc",
+          "vino-tinto-carmen-triple-c-red-blend",
+          "vino-tinto-carmen-delanz-cabernet-sauvignon-alto-jahuel",
+          "vino-carmen-delanz-carmenere-apalta-2024-750cc",
+          "vino-blanco-carmen-delanz-chardonnay",
+          "vino-tinto-carmen-do-matorral-chileno-red-blend",
+          "vino-blanco-carmen-do-semillon-quijada"
+        ],
+        "collection": "alta-gama",
         "max_products": 12,
         "padding_top": 64,
         "padding_bottom": 64,
@@ -1068,44 +1297,6 @@
         "text_color": "#ffffff"
       }
     },
-    "santa_rita_best_sellers_DVUeHy": {
-      "type": "santa-rita-best-sellers",
-      "name": "Carrusel Ultra Premium",
-      "settings": {
-        "product_card_image_scale": 100,
-        "heading": "Vinos Ultra Premium",
-        "text": "Descubre etiquetas que reflejan excelencia, carácter y distinción.",
-        "products": [
-          "vino-tinto-pewen-de-apalta-carmenere",
-          "vino-tinto-floresta-cabernet-franc",
-          "vino-tinto-floresta-cabernet-sauvignon",
-          "vino-blanco-floresta-chardonnay",
-          "vino-blanco-floresta-field-blend",
-          "vino-blanco-floresta-sauvignon-blanc",
-          "vino-tinto-carmen-triple-c-red-blend",
-          "vino-tinto-carmen-delanz-cabernet-sauvignon-alto-jahuel",
-          "vino-carmen-delanz-carmenere-apalta-2024-750cc",
-          "vino-blanco-carmen-delanz-chardonnay",
-          "vino-tinto-carmen-do-matorral-chileno-red-blend",
-          "vino-blanco-carmen-do-semillon-quijada"
-        ],
-        "collection": "alta-gama",
-        "max_products": 12,
-        "padding_top": 64,
-        "padding_bottom": 64,
-        "padding_top_mobile": 42,
-        "padding_bottom_mobile": 48,
-        "autoplay": true,
-        "autoplay_speed": 5,
-        "infinite_loop": true,
-        "pack_label": "x12 un.",
-        "unit_price_label": "$2.970",
-        "liter_price_label": "$3.960",
-        "rating_count": "134",
-        "excluded_collections": [],
-        "excluded_tags": ""
-      }
-    },
     "179450795757a06cd7": {
       "type": "_blocks",
       "blocks": {
@@ -1169,13 +1360,14 @@
     "santa_rita_awards_slider_dPzpD7",
     "santa_rita_awards_slider_VhkKe9",
     "santa_rita_best_sellers_nR6Laz",
+    "santa_rita_awards_slider_McAkJG",
+    "santa_rita_best_sellers_YK89FB",
     "santa_rita_awards_slider_MeCk4X",
     "santa_rita_best_sellers_4gPU99",
     "santa_rita_promo_slider_bDxef6",
-    "santa_rita_best_sellers_YK89FB",
+    "santa_rita_best_sellers_DVUeHy",
     "santa_rita_awards_slider_8mHN6K",
     "santa_rita_awards_slider",
-    "santa_rita_best_sellers_DVUeHy",
     "179450795757a06cd7",
     "santa_rita_blog_slider"
   ]
