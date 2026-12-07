@@ -14,6 +14,7 @@
       "blocks": {
         "slide_FATm4t": {
           "type": "slide",
+          "name": "Video navidad",
           "settings": {
             "media_type": "video",
             "video": "shopify://files/videos/Navidad-home-desktop (1).mp4",
@@ -27,8 +28,23 @@
             "banner_link_label": "Ver más"
           }
         },
+        "slide_mdFL9p": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/venta-de-bodega..webp",
+            "video_asset_name": "",
+            "heading": "",
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "banner_link": "",
+            "banner_link_label": "Ver más"
+          }
+        },
         "slide_Erk8hq": {
           "type": "slide",
+          "name": "Calendario",
           "settings": {
             "media_type": "image",
             "image": "shopify://shop_images/calendario-de-adviento_2_10e1a7eb-3302-493a-bb2a-d241e58494f1.webp",
@@ -161,6 +177,7 @@
       },
       "block_order": [
         "slide_FATm4t",
+        "slide_mdFL9p",
         "slide_Erk8hq",
         "slide_intro",
         "slide_C9bfHe",
@@ -170,6 +187,7 @@
         "slide_JzbzGd",
         "slide_CTczBP"
       ],
+      "name": "Bodega",
       "settings": {
         "height_mode": "custom",
         "ratio_width": 1920,
@@ -193,7 +211,7 @@
     },
     "santa_rita_best_sellers": {
       "type": "santa-rita-best-sellers",
-      "name": "Black week productos",
+      "name": "Video navidad",
       "settings": {
         "product_card_image_scale": 100,
         "heading": "Especial Navidad",
@@ -227,7 +245,8 @@
             "video_asset_name": "",
             "title": "Bipack",
             "subtitle": "Medalla Real Reserva",
-            "link": "shopify://products/bipack-santa-rita-medalla-real-reserva-carmenere-cabernet-sauvignon"
+            "link": "shopify://products/bipack-santa-rita-medalla-real-reserva-carmenere-cabernet-sauvignon",
+            "button_label": ""
           }
         },
         "slide_JV3HVJ": {
@@ -238,7 +257,8 @@
             "video_asset_name": "",
             "title": "Espumante",
             "subtitle": "Carmen Gran Cuvee",
-            "link": "shopify://collections/espumantes"
+            "link": "shopify://collections/espumantes",
+            "button_label": ""
           }
         },
         "slide_Tajw4Y": {
@@ -249,7 +269,8 @@
             "video_asset_name": "",
             "title": "Vino",
             "subtitle": "Triple C",
-            "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend"
+            "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend",
+            "button_label": ""
           }
         },
         "slide_Gz9Eyw": {
@@ -260,7 +281,8 @@
             "video_asset_name": "",
             "title": "Latas",
             "subtitle": "Cócteles",
-            "link": "shopify://collections/ready-to-drink"
+            "link": "shopify://collections/ready-to-drink",
+            "button_label": ""
           }
         },
         "slide_aAcw7m": {
@@ -271,7 +293,8 @@
             "video_asset_name": "",
             "title": "Vino",
             "subtitle": "Escudo de Casa Real",
-            "link": "shopify://collections/vinos-escudo-de-casa-real"
+            "link": "shopify://collections/vinos-escudo-de-casa-real",
+            "button_label": ""
           }
         },
         "slide_DrRdit": {
@@ -282,7 +305,8 @@
             "video_asset_name": "",
             "title": "Whisky",
             "subtitle": "Glenfiddich 12 Años",
-            "link": "shopify://products/whisky-glenfiddich-12-anos-750-cc"
+            "link": "shopify://products/whisky-glenfiddich-12-anos-750-cc",
+            "button_label": ""
           }
         },
         "slide_9tWBQY": {
@@ -293,7 +317,8 @@
             "video_asset_name": "",
             "title": "Pack",
             "subtitle": "Descorchador + Aireador",
-            "link": "shopify://products/pack-descorchador-y-aireador"
+            "link": "shopify://products/pack-descorchador-y-aireador",
+            "button_label": ""
           }
         },
         "slide_waPgL4": {
@@ -304,7 +329,8 @@
             "video_asset_name": "",
             "title": "Vino",
             "subtitle": "Carmen Gran Reserva",
-            "link": "shopify://collections/vinos-carmen-gran-reserva"
+            "link": "shopify://collections/vinos-carmen-gran-reserva",
+            "button_label": ""
           }
         },
         "slide_NCxhnx": {
@@ -315,7 +341,8 @@
             "video_asset_name": "",
             "title": "Escudo de Casa Real",
             "subtitle": "Chardonnay",
-            "link": "shopify://collections/vinos-escudo-de-casa-real"
+            "link": "shopify://collections/vinos-escudo-de-casa-real",
+            "button_label": ""
           }
         },
         "slide_AdpFiK": {
@@ -327,7 +354,8 @@
             "video_asset_name": "",
             "title": "Casa Real",
             "subtitle": "Cabernet Sauvignon",
-            "link": "shopify://products/vino-tinto-casa-real-reserva-especial-cabernet-sauvignon"
+            "link": "shopify://products/vino-tinto-casa-real-reserva-especial-cabernet-sauvignon",
+            "button_label": ""
           }
         },
         "slide_tr4zW8": {
@@ -339,7 +367,8 @@
             "video_asset_name": "",
             "title": "Triple C",
             "subtitle": "Red Blend",
-            "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend"
+            "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend",
+            "button_label": ""
           }
         }
       },
@@ -369,6 +398,8 @@
         "button_text_color": "#1e0812",
         "enable_lightbox": true,
         "lightbox_link_label": "Comprar ahora",
+        "show_card_buttons": true,
+        "card_button_label": "",
         "card_width": 250,
         "background": "#1e0812",
         "text_color": "#ffffff"
@@ -385,7 +416,8 @@
             "video_asset_name": "",
             "title": "Santa Rita",
             "subtitle": "Forbes",
-            "link": ""
+            "link": "",
+            "button_label": ""
           }
         },
         "slide_aTYEyK": {
@@ -396,7 +428,8 @@
             "video_asset_name": "",
             "title": "Floresta",
             "subtitle": "",
-            "link": "shopify://collections/vinos-floresta"
+            "link": "shopify://collections/vinos-floresta",
+            "button_label": ""
           }
         },
         "slide_MtWpfe": {
@@ -407,7 +440,8 @@
             "video_asset_name": "",
             "title": "Pewen de Apalta",
             "subtitle": "Carmenere",
-            "link": "shopify://products/vino-tinto-pewen-de-apalta-carmenere"
+            "link": "shopify://products/vino-tinto-pewen-de-apalta-carmenere",
+            "button_label": ""
           }
         },
         "slide_44PywN": {
@@ -418,7 +452,8 @@
             "video_asset_name": "",
             "title": "Escudo de Casa Real",
             "subtitle": "Chardonnay",
-            "link": "shopify://collections/vinos-escudo-de-casa-real"
+            "link": "shopify://collections/vinos-escudo-de-casa-real",
+            "button_label": ""
           }
         },
         "slide_dHgQQp": {
@@ -429,7 +464,8 @@
             "video_asset_name": "",
             "title": "Casa Real",
             "subtitle": "Cabernet Sauvignon",
-            "link": "shopify://products/vino-tinto-casa-real-reserva-especial-cabernet-sauvignon"
+            "link": "shopify://products/vino-tinto-casa-real-reserva-especial-cabernet-sauvignon",
+            "button_label": ""
           }
         },
         "slide_kRfXnQ": {
@@ -440,7 +476,8 @@
             "video_asset_name": "",
             "title": "Triple C",
             "subtitle": "Red Blend",
-            "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend"
+            "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend",
+            "button_label": ""
           }
         }
       },
@@ -465,6 +502,8 @@
         "button_text_color": "#1e0812",
         "enable_lightbox": false,
         "lightbox_link_label": "Ver más",
+        "show_card_buttons": true,
+        "card_button_label": "",
         "card_width": 250,
         "background": "#1e0812",
         "text_color": "#ffffff"
@@ -517,7 +556,8 @@
             "video_asset_name": "",
             "title": "",
             "subtitle": "",
-            "link": "shopify://collections/ready-to-drink"
+            "link": "shopify://collections/ready-to-drink",
+            "button_label": ""
           }
         },
         "slide_6HmFUU": {
@@ -528,7 +568,8 @@
             "video_asset_name": "",
             "title": "",
             "subtitle": "",
-            "link": "shopify://collections/ready-to-drink"
+            "link": "shopify://collections/ready-to-drink",
+            "button_label": ""
           }
         },
         "slide_CqGrbc": {
@@ -539,7 +580,8 @@
             "video_asset_name": "",
             "title": "",
             "subtitle": "",
-            "link": "shopify://collections/ready-to-drink"
+            "link": "shopify://collections/ready-to-drink",
+            "button_label": ""
           }
         },
         "slide_aPGfij": {
@@ -550,7 +592,8 @@
             "video_asset_name": "",
             "title": "",
             "subtitle": "",
-            "link": "shopify://collections/ready-to-drink"
+            "link": "shopify://collections/ready-to-drink",
+            "button_label": ""
           }
         },
         "slide_b8NG6y": {
@@ -561,7 +604,8 @@
             "video_asset_name": "",
             "title": "",
             "subtitle": "",
-            "link": "shopify://collections/ready-to-drink"
+            "link": "shopify://collections/ready-to-drink",
+            "button_label": ""
           }
         },
         "slide_frAdVp": {
@@ -572,7 +616,8 @@
             "video_asset_name": "",
             "title": "",
             "subtitle": "",
-            "link": "shopify://collections/ready-to-drink"
+            "link": "shopify://collections/ready-to-drink",
+            "button_label": ""
           }
         },
         "slide_7zn7bY": {
@@ -583,7 +628,8 @@
             "video_asset_name": "",
             "title": "",
             "subtitle": "",
-            "link": "shopify://collections/ready-to-drink"
+            "link": "shopify://collections/ready-to-drink",
+            "button_label": ""
           }
         },
         "slide_ixe4U8": {
@@ -594,7 +640,8 @@
             "video_asset_name": "",
             "title": "",
             "subtitle": "",
-            "link": "shopify://collections/ready-to-drink"
+            "link": "shopify://collections/ready-to-drink",
+            "button_label": ""
           }
         },
         "slide_ghVeKJ": {
@@ -605,7 +652,8 @@
             "video_asset_name": "",
             "title": "Escudo de Casa Real",
             "subtitle": "Chardonnay",
-            "link": "shopify://collections/vinos-escudo-de-casa-real"
+            "link": "shopify://collections/vinos-escudo-de-casa-real",
+            "button_label": ""
           }
         },
         "slide_Vm7e7f": {
@@ -617,7 +665,8 @@
             "video_asset_name": "",
             "title": "Casa Real",
             "subtitle": "Cabernet Sauvignon",
-            "link": "shopify://products/vino-tinto-casa-real-reserva-especial-cabernet-sauvignon"
+            "link": "shopify://products/vino-tinto-casa-real-reserva-especial-cabernet-sauvignon",
+            "button_label": ""
           }
         },
         "slide_8GTPhn": {
@@ -629,7 +678,8 @@
             "video_asset_name": "",
             "title": "Triple C",
             "subtitle": "Red Blend",
-            "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend"
+            "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend",
+            "button_label": ""
           }
         }
       },
@@ -659,6 +709,8 @@
         "button_text_color": "#1e0812",
         "enable_lightbox": true,
         "lightbox_link_label": "Comprar ahora",
+        "show_card_buttons": true,
+        "card_button_label": "",
         "card_width": 250,
         "background": "#1e0812",
         "text_color": "#ffffff"
@@ -701,7 +753,8 @@
             "video_asset_name": "",
             "title": "",
             "subtitle": "",
-            "link": "shopify://collections/vinos-escudo-de-casa-real"
+            "link": "shopify://collections/vinos-escudo-de-casa-real",
+            "button_label": ""
           }
         },
         "slide_Ece4eN": {
@@ -713,7 +766,8 @@
             "video_asset_name": "",
             "title": "",
             "subtitle": "",
-            "link": "shopify://collections/vinos-medalla-real"
+            "link": "shopify://collections/vinos-medalla-real",
+            "button_label": ""
           }
         },
         "slide_rtMEnB": {
@@ -725,7 +779,8 @@
             "video_asset_name": "",
             "title": "",
             "subtitle": "",
-            "link": "shopify://collections/vinos-carmen"
+            "link": "shopify://collections/vinos-carmen",
+            "button_label": ""
           }
         },
         "slide_b8AP6y": {
@@ -737,7 +792,8 @@
             "video_asset_name": "",
             "title": "",
             "subtitle": "",
-            "link": "shopify://collections/espumantes-amaranta"
+            "link": "shopify://collections/espumantes-amaranta",
+            "button_label": ""
           }
         },
         "slide_WNHEqV": {
@@ -749,7 +805,8 @@
             "video_asset_name": "",
             "title": "",
             "subtitle": "",
-            "link": "shopify://collections/vinos-floresta"
+            "link": "shopify://collections/vinos-floresta",
+            "button_label": ""
           }
         },
         "slide_BYpWkc": {
@@ -761,7 +818,8 @@
             "video_asset_name": "",
             "title": "",
             "subtitle": "",
-            "link": "shopify://collections/vinos-120"
+            "link": "shopify://collections/vinos-120",
+            "button_label": ""
           }
         },
         "slide_UAxDni": {
@@ -774,7 +832,8 @@
             "video_asset_name": "",
             "title": "",
             "subtitle": "",
-            "link": "shopify://collections/vinos-pewen"
+            "link": "shopify://collections/vinos-pewen",
+            "button_label": ""
           }
         },
         "slide_ceJhQ7": {
@@ -786,7 +845,8 @@
             "video_asset_name": "",
             "title": "",
             "subtitle": "",
-            "link": "shopify://collections/vinos-triple-c"
+            "link": "shopify://collections/vinos-triple-c",
+            "button_label": ""
           }
         },
         "slide_YDqRyq": {
@@ -797,7 +857,8 @@
             "video_asset_name": "",
             "title": "Escudo de Casa Real",
             "subtitle": "Chardonnay",
-            "link": "shopify://collections/vinos-escudo-de-casa-real"
+            "link": "shopify://collections/vinos-escudo-de-casa-real",
+            "button_label": ""
           }
         },
         "slide_UABFmq": {
@@ -809,7 +870,8 @@
             "video_asset_name": "",
             "title": "Casa Real",
             "subtitle": "Cabernet Sauvignon",
-            "link": "shopify://products/vino-tinto-casa-real-reserva-especial-cabernet-sauvignon"
+            "link": "shopify://products/vino-tinto-casa-real-reserva-especial-cabernet-sauvignon",
+            "button_label": ""
           }
         },
         "slide_YbWajz": {
@@ -821,7 +883,8 @@
             "video_asset_name": "",
             "title": "Triple C",
             "subtitle": "Red Blend",
-            "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend"
+            "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend",
+            "button_label": ""
           }
         }
       },
@@ -851,6 +914,8 @@
         "button_text_color": "#1e0812",
         "enable_lightbox": true,
         "lightbox_link_label": "Comprar ahora",
+        "show_card_buttons": true,
+        "card_button_label": "",
         "card_width": 250,
         "background": "#1e0812",
         "text_color": "#ffffff"
@@ -1117,7 +1182,8 @@
             "video_asset_name": "",
             "title": "Santa Rita",
             "subtitle": "Forbes",
-            "link": ""
+            "link": "",
+            "button_label": ""
           }
         },
         "slide_f7R8bY": {
@@ -1128,7 +1194,8 @@
             "video_asset_name": "",
             "title": "Floresta",
             "subtitle": "",
-            "link": "shopify://collections/vinos-floresta"
+            "link": "shopify://collections/vinos-floresta",
+            "button_label": ""
           }
         },
         "slide_iL7dU3": {
@@ -1139,7 +1206,8 @@
             "video_asset_name": "",
             "title": "Pewen de Apalta",
             "subtitle": "Carmenere",
-            "link": "shopify://products/vino-tinto-pewen-de-apalta-carmenere"
+            "link": "shopify://products/vino-tinto-pewen-de-apalta-carmenere",
+            "button_label": ""
           }
         },
         "slide_NpKcMm": {
@@ -1150,7 +1218,8 @@
             "video_asset_name": "",
             "title": "Escudo de Casa Real",
             "subtitle": "Chardonnay",
-            "link": "shopify://collections/vinos-escudo-de-casa-real"
+            "link": "shopify://collections/vinos-escudo-de-casa-real",
+            "button_label": ""
           }
         },
         "slide_XheGrC": {
@@ -1161,7 +1230,8 @@
             "video_asset_name": "",
             "title": "Casa Real",
             "subtitle": "Cabernet Sauvignon",
-            "link": "shopify://products/vino-tinto-casa-real-reserva-especial-cabernet-sauvignon"
+            "link": "shopify://products/vino-tinto-casa-real-reserva-especial-cabernet-sauvignon",
+            "button_label": ""
           }
         },
         "slide_bDHXFQ": {
@@ -1172,7 +1242,8 @@
             "video_asset_name": "",
             "title": "Triple C",
             "subtitle": "Red Blend",
-            "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend"
+            "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend",
+            "button_label": ""
           }
         }
       },
@@ -1196,6 +1267,8 @@
         "button_text_color": "#1e0812",
         "enable_lightbox": true,
         "lightbox_link_label": "Ver más",
+        "show_card_buttons": true,
+        "card_button_label": "",
         "card_width": 250,
         "background": "#1e0812",
         "text_color": "#ffffff"
@@ -1212,7 +1285,8 @@
             "video_asset_name": "",
             "title": "Santa Rita",
             "subtitle": "Forbes",
-            "link": ""
+            "link": "",
+            "button_label": ""
           }
         },
         "award_video_1": {
@@ -1223,7 +1297,8 @@
             "video_asset_name": "",
             "title": "Floresta",
             "subtitle": "",
-            "link": "shopify://collections/vinos-floresta"
+            "link": "shopify://collections/vinos-floresta",
+            "button_label": ""
           }
         },
         "slide_iDb8mk": {
@@ -1234,7 +1309,8 @@
             "video_asset_name": "",
             "title": "Pewen de Apalta",
             "subtitle": "Carmenere",
-            "link": "shopify://products/vino-tinto-pewen-de-apalta-carmenere"
+            "link": "shopify://products/vino-tinto-pewen-de-apalta-carmenere",
+            "button_label": ""
           }
         },
         "slide_HwjmB8": {
@@ -1245,7 +1321,8 @@
             "video_asset_name": "",
             "title": "Escudo de Casa Real",
             "subtitle": "Chardonnay",
-            "link": "shopify://collections/vinos-escudo-de-casa-real"
+            "link": "shopify://collections/vinos-escudo-de-casa-real",
+            "button_label": ""
           }
         },
         "award_image_2": {
@@ -1256,7 +1333,8 @@
             "video_asset_name": "",
             "title": "Casa Real",
             "subtitle": "Cabernet Sauvignon",
-            "link": "shopify://products/vino-tinto-casa-real-reserva-especial-cabernet-sauvignon"
+            "link": "shopify://products/vino-tinto-casa-real-reserva-especial-cabernet-sauvignon",
+            "button_label": ""
           }
         },
         "slide_dzCVJE": {
@@ -1267,7 +1345,8 @@
             "video_asset_name": "",
             "title": "Triple C",
             "subtitle": "Red Blend",
-            "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend"
+            "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend",
+            "button_label": ""
           }
         }
       },
@@ -1292,6 +1371,8 @@
         "button_text_color": "#1e0812",
         "enable_lightbox": false,
         "lightbox_link_label": "Ver más",
+        "show_card_buttons": true,
+        "card_button_label": "",
         "card_width": 250,
         "background": "#1e0812",
         "text_color": "#ffffff"
