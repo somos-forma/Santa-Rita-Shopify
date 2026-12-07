@@ -201,7 +201,7 @@
         "navigation": "both",
         "dots_position": "right",
         "autoplay": false,
-        "autoplay_speed": 12,
+        "autoplay_speed": 22,
         "content_position": "left",
         "content_max_width": 640,
         "overlay_opacity": 0,
