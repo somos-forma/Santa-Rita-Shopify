@@ -386,6 +386,12 @@
       "shipping": {
         "shipping_address_title": "Entregar en",
         "title": "Métodos de entrega"
+      },
+      "payment_gateway": {
+        "credit_card_label": "Tarjeta de crédito, débito y prepago  "
+      },
+      "payment": {
+        "title": "Método de pago"
       }
     }
   },
@@ -429,6 +435,12 @@
       "quickviewIconText": "Vista Rápida",
       "filterBy": "Filtrar por:",
       "stepBuilderReady": "Tu kit está listo. ¡Agrégalo al carrito y completa tu pedido ahora!"
+    }
+  },
+  "customer_accounts": {
+    "payment_methods": {
+      "credit_or_debit_card_title": "Tarjeta de crédito, débito y prepago  ",
+      "credit_card_title": "Tarjeta de crédito, débito y prepago  "
     }
   }
 }

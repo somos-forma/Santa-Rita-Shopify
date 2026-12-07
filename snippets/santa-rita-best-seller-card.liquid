@@ -129,7 +129,7 @@
   {% unless has_unit_presentation %}
     <div class="santa-rita-product-card__quantity-option">
       <span class="santa-rita-product-card__quantity-label santa-rita-product-card__quantity-label--disabled">
-        <span class="santa-rita-product-card__quantity-count">1 u.</span>
+        <span class="santa-rita-product-card__quantity-count">1 un.</span>
         <span class="santa-rita-product-card__quantity-unavailable">No disponible</span>
       </span>
     </div>
@@ -151,9 +151,9 @@
       assign presentation_title = presentation_title_metafield.value | default: presentation_title_metafield
 
       if presentation_units <= 1
-        assign presentation_label = '1 u.'
+        assign presentation_label = '1 un.'
       else
-        assign presentation_label = presentation_units | append: 'u.'
+        assign presentation_label = presentation_units | append: ' un.'
       endif
 
       if presentation_title != blank
@@ -230,7 +230,7 @@
       assign presentation_input_id = 'santa-rita-card-variant-' | append: card_uid | append: '-' | append: presentation_variant.id
       assign presentation_title_metafield = presentation_variant.metafields.custom.titulo_presentacion
       assign presentation_title = presentation_title_metafield.value | default: presentation_title_metafield
-      assign presentation_label = presentation_units | append: 'u.'
+      assign presentation_label = presentation_units | append: ' un.'
 
       if presentation_title != blank
         assign presentation_label = presentation_title
@@ -295,7 +295,7 @@
   {% unless has_box_presentation %}
     <div class="santa-rita-product-card__quantity-option">
       <span class="santa-rita-product-card__quantity-label santa-rita-product-card__quantity-label--disabled">
-        <span class="santa-rita-product-card__quantity-count">6u.</span>
+        <span class="santa-rita-product-card__quantity-count">6 un.</span>
         <span class="santa-rita-product-card__quantity-unavailable">No disponible</span>
       </span>
     </div>

@@ -120,6 +120,7 @@
         container.classList.toggle('santa-rita-filters-open', shouldOpen);
         toggle?.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
         syncCollectionNavHeight(container);
+        setupAutoLoadMore(container);
         container.querySelectorAll('[data-sr-price-slider]').forEach((slider) => setupSlider(slider, true));
       });
       syncCollectionNavSticky();
@@ -272,81 +273,124 @@
 
     const getNormalizedSectionId = (sectionId) => sectionId?.replace(/^shopify-section-/, '');
 
-    const setLoadMoreState = (button, state) => {
-      button.dataset.currentPage = String(state.currentPage);
-      button.dataset.mode = state.currentPage >= state.lastPage ? 'collapse' : 'load';
-      button.textContent = state.currentPage >= state.lastPage ? 'Mostrar menos' : 'Cargar más';
-      button.disabled = false;
+    const autoLoadStates = new WeakMap();
+
+    const getBatchSize = (sentinel) => {
+      const desktopBatch = Number(sentinel.dataset.desktopBatch || 52);
+      const mobileBatch = Number(sentinel.dataset.mobileBatch || 24);
+      return isMobileViewport() ? mobileBatch : desktopBatch;
     };
 
-    document.addEventListener('click', async (event) => {
-      const target = event.target instanceof Element ? event.target : null;
-      const button = target?.closest('[data-sr-load-more]');
+    const fetchCollectionPage = async (container, pageNumber) => {
+      const url = new URL(window.location.href);
+      url.searchParams.set('page', String(pageNumber));
+      url.searchParams.set('section_id', getNormalizedSectionId(container.getAttribute('section-id')));
+      url.hash = '';
 
-      if (!(button instanceof HTMLButtonElement)) return;
+      const response = await fetch(url.toString());
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const sectionHTML = await response.text();
+      const parsedSection = new DOMParser().parseFromString(sectionHTML, 'text/html');
+      const nextGrid = parsedSection.querySelector('[ref="grid"]');
+      return Array.from(nextGrid?.querySelectorAll(':scope > [ref="cards[]"]') || []);
+    };
 
-      const container = button.closest('[data-santa-rita-collection]');
-      const grid = container?.querySelector('[ref="grid"]');
+    const loadCollectionBatch = async (container, sentinel, countToAdd) => {
+      const state = autoLoadStates.get(sentinel);
+      const grid = container.querySelector('[ref="grid"]');
+      const loader = sentinel.querySelector('[data-sr-load-more-loader]');
 
-      if (!container || !grid) return;
+      if (!state || !grid || state.isLoading || !sentinel.isConnected) return;
 
-      if (button.dataset.mode === 'collapse') {
-        grid.querySelectorAll('[ref="cards[]"]').forEach((card) => {
-          if (card instanceof HTMLElement && card.dataset.page !== '1') {
-            card.remove();
-          }
-        });
+      let currentPage = Number(sentinel.dataset.currentPage || 1);
+      const lastPage = Number(sentinel.dataset.lastPage || 1);
 
-        const url = new URL(window.location.href);
-        url.searchParams.delete('page');
-        history.pushState('', '', url.toString());
-
-        setLoadMoreState(button, {
-          currentPage: 1,
-          lastPage: Number(button.dataset.lastPage || 1),
-        });
-
-        grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (state.buffer.length === 0 && currentPage >= lastPage) {
+        sentinel.hidden = true;
+        state.observer?.disconnect();
         return;
       }
 
-      const currentPage = Number(button.dataset.currentPage || 1);
-      const lastPage = Number(button.dataset.lastPage || 1);
-      const nextPage = currentPage + 1;
-
-      if (nextPage > lastPage) {
-        setLoadMoreState(button, { currentPage: lastPage, lastPage });
-        return;
-      }
-
-      button.disabled = true;
-      button.textContent = 'Cargando...';
+      state.isLoading = true;
+      if (loader) loader.hidden = false;
 
       try {
-        const url = new URL(window.location.href);
-        url.searchParams.set('page', String(nextPage));
-        url.searchParams.set('section_id', getNormalizedSectionId(container.getAttribute('section-id')));
-        url.hash = '';
+        let added = 0;
 
-        const response = await fetch(url.toString());
-        const sectionHTML = await response.text();
-        const parsedSection = new DOMParser().parseFromString(sectionHTML, 'text/html');
-        const nextGrid = parsedSection.querySelector('[ref="grid"]');
-        const nextCards = nextGrid?.querySelectorAll(':scope > [ref="cards[]"]');
+        while (added < countToAdd && sentinel.isConnected) {
+          if (state.buffer.length > 0) {
+            const needed = countToAdd - added;
+            const chunk = state.buffer.splice(0, needed);
+            grid.append(...chunk);
+            added += chunk.length;
+            continue;
+          }
 
-        if (!nextCards || nextCards.length === 0) {
-          setLoadMoreState(button, { currentPage: lastPage, lastPage });
-          return;
+          if (currentPage >= lastPage) break;
+
+          const nextPage = currentPage + 1;
+          const nextCards = await fetchCollectionPage(container, nextPage);
+          if (!sentinel.isConnected) return;
+
+          currentPage = nextPage;
+          sentinel.dataset.currentPage = String(currentPage);
+
+          if (nextCards.length === 0) {
+            currentPage = lastPage;
+            sentinel.dataset.currentPage = String(lastPage);
+            break;
+          }
+
+          state.buffer.push(...nextCards);
         }
 
-        grid.append(...nextCards);
-
-        setLoadMoreState(button, { currentPage: nextPage, lastPage });
+        if (state.buffer.length === 0 && currentPage >= lastPage) {
+          sentinel.hidden = true;
+          state.observer?.disconnect();
+        }
       } catch (error) {
-        button.disabled = false;
-        button.textContent = 'Cargar más';
+        // Keep sentinel ready to retry on next scroll intersection.
+      } finally {
+        state.isLoading = false;
+        if (loader) loader.hidden = true;
       }
-    });
+    };
+
+    const setupAutoLoadMore = (container) => {
+      const sentinel = container.querySelector('[data-sr-auto-load-more]');
+      const grid = container.querySelector('[ref="grid"]');
+
+      if (!(sentinel instanceof HTMLElement) || !grid || sentinel.dataset.srAutoBound === 'true') return;
+
+      sentinel.dataset.srAutoBound = 'true';
+      const state = { buffer: [], isLoading: false, observer: null };
+      autoLoadStates.set(sentinel, state);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (!entry?.isIntersecting) return;
+          loadCollectionBatch(container, sentinel, getBatchSize(sentinel));
+        },
+        { rootMargin: '250px 0px' }
+      );
+
+      state.observer = observer;
+      observer.observe(sentinel);
+
+      const targetInitial = getBatchSize(sentinel);
+      const currentCards = grid.querySelectorAll(':scope > [ref="cards[]"]').length;
+      const currentPage = Number(sentinel.dataset.currentPage || 1);
+      const lastPage = Number(sentinel.dataset.lastPage || 1);
+
+      if (currentCards < targetInitial && currentPage < lastPage) {
+        loadCollectionBatch(container, sentinel, targetInitial - currentCards);
+      }
+    };
+
+    if (document.readyState !== 'loading') {
+      applyFilterState();
+    }
   }
 {% endjavascript %}
 
@@ -551,7 +595,7 @@
     {% assign collection_enable_infinite_scroll = section.settings.enable_infinite_scroll %}
 
     {% if show_collection_banner %}
-      {% assign products_per_page = 12 %}
+      {% assign products_per_page = 24 %}
       {% assign collection_enable_infinite_scroll = false %}
     {% elsif section.settings.enable_infinite_scroll == false %}
       {% assign products_per_page = section.settings.products_per_page %}
@@ -595,20 +639,34 @@
       %}
 
       {% if show_collection_banner and paginate.pages > 1 %}
-        <div class="santa-rita-collection-load-more">
+        <div
+          class="santa-rita-collection-load-more"
+          data-sr-auto-load-more
+          data-current-page="{{ paginate.current_page }}"
+          data-last-page="{{ paginate.pages }}"
+          data-desktop-batch="52"
+          data-mobile-batch="24"
+        >
+          <div
+            class="santa-rita-collection-load-more__loader"
+            data-sr-load-more-loader
+            role="status"
+            aria-live="polite"
+            hidden
+          >
+            <span class="santa-rita-collection-load-more__spinner" aria-hidden="true"></span>
+            <span class="santa-rita-collection-load-more__text">Cargando más productos...</span>
+          </div>
           <button
             type="button"
             class="santa-rita-collection-load-more__button"
             data-sr-load-more
             data-current-page="{{ paginate.current_page }}"
             data-last-page="{{ paginate.pages }}"
-            data-mode="{% if paginate.current_page >= paginate.pages %}collapse{% else %}load{% endif %}"
+            data-mode="load"
+            hidden
           >
-            {% if paginate.current_page >= paginate.pages %}
-              Mostrar menos
-            {% else %}
-              Cargar más
-            {% endif %}
+            Cargar más
           </button>
         </div>
       {% endif %}
@@ -883,7 +941,49 @@
     grid-column: var(--centered);
     display: flex;
     justify-content: center;
+    align-items: center;
+    min-height: 44px;
     padding: 26px 0 48px;
+  }
+
+  .santa-rita-collection-load-more[hidden] {
+    display: none;
+  }
+
+  .santa-rita-collection-load-more__loader {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #8c1a3e;
+    font-family: var(--font-body--family);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .santa-rita-collection-load-more__loader[hidden] {
+    display: none;
+  }
+
+  .santa-rita-collection-load-more__spinner {
+    width: 24px;
+    height: 24px;
+    border: 2.5px solid rgba(140, 26, 62, 0.2);
+    border-top-color: #8c1a3e;
+    border-radius: 50%;
+    animation: santa-rita-collection-spin 0.75s linear infinite;
+  }
+
+  @keyframes santa-rita-collection-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .santa-rita-collection-load-more__spinner {
+      animation: none;
+    }
   }
 
   @media screen and (min-width: 750px) {
