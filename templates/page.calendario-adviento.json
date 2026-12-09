@@ -35,7 +35,7 @@
             "reveal": false,
             "link": "shopify://collections/saldos-de-exportacion",
             "image_alt": "",
-            "sold_out": false,
+            "sold_out": true,
             "sold_out_label": "Agotado",
             "style": "auto"
           }
