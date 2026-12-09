@@ -48,7 +48,6 @@
         "announcement_KeVUtN": {
           "type": "_announcement",
           "name": "t:names.announcement",
-          "disabled": true,
           "settings": {
             "text": "Despacho gratis desde $50.000&nbsp;",
             "span": "SOLO RM",
