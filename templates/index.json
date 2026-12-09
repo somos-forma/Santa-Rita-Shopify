@@ -1435,11 +1435,26 @@
         "excerpt_length": 50,
         "button_label": "Ver más"
       }
+    },
+    "santa_rita_image_banner_adviento": {
+      "type": "santa-rita-image-banner",
+      "name": "Banner Calendario de Adviento",
+      "settings": {
+        "image_alt": "",
+        "link": "",
+        "radius": 12,
+        "background": "#fbf8f1",
+        "padding_top": 0,
+        "padding_bottom": 64,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 48
+      }
     }
   },
   "order": [
     "santa_rita_banner_slider",
     "santa_rita_best_sellers",
+    "santa_rita_image_banner_adviento",
     "santa_rita_awards_slider_dPzpD7",
     "santa_rita_awards_slider_VhkKe9",
     "santa_rita_best_sellers_nR6Laz",

@@ -1,0 +1,231 @@
+{% comment %}
+  Banner de imagen con el mismo ancho, márgenes y fondo que el carrusel de productos
+  (santa-rita-best-sellers). Imagen de escritorio y de móvil por separado; se muestra
+  completa, sin recortes, con la proporción de la imagen cargada.
+{% endcomment %}
+{% liquid
+  assign desktop_image = section.settings.image
+  assign mobile_image = section.settings.image_mobile | default: desktop_image
+  assign banner_alt = section.settings.image_alt | default: desktop_image.alt
+  assign banner_link = section.settings.link
+%}
+{% if desktop_image != blank or request.design_mode %}
+<div
+  class="santa-rita-image-banner"
+  style="--sr-ib-bg: {{ section.settings.background }}; --sr-ib-radius: {{ section.settings.radius }}px; --sr-ib-pt: {{ section.settings.padding_top }}px; --sr-ib-pb: {{ section.settings.padding_bottom }}px; --sr-ib-pt-mobile: {{ section.settings.padding_top_mobile }}px; --sr-ib-pb-mobile: {{ section.settings.padding_bottom_mobile }}px;"
+>
+  <div class="santa-rita-image-banner__container">
+    {% if desktop_image != blank %}
+      {% if banner_link != blank %}
+        <a class="santa-rita-image-banner__frame" href="{{ banner_link }}">
+      {% else %}
+        <div class="santa-rita-image-banner__frame">
+      {% endif %}
+        <picture>
+          {% if section.settings.image_mobile != blank %}
+            <source
+              media="(max-width: 749px)"
+              srcset="{{ mobile_image | image_url: width: 750 }} 750w, {{ mobile_image | image_url: width: 1100 }} 1100w, {{ mobile_image | image_url: width: 1500 }} 1500w"
+              sizes="calc(100vw - 40px)"
+              width="{{ mobile_image.width }}"
+              height="{{ mobile_image.height }}"
+            >
+          {% endif %}
+          {{
+            desktop_image
+            | image_url: width: 2600
+            | image_tag:
+              widths: '750, 1100, 1500, 2000, 2600',
+              sizes: '(min-width: 1440px) 1250px, (min-width: 750px) 87vw, calc(100vw - 40px)',
+              alt: banner_alt,
+              loading: 'lazy',
+              class: 'santa-rita-image-banner__image'
+          }}
+        </picture>
+      {% if banner_link != blank %}
+        </a>
+      {% else %}
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="santa-rita-image-banner__placeholder">
+        <p>Carga la imagen del banner</p>
+        <p>Escritorio: 2500 × 560 px aprox. · Móvil: 800 × 600 px aprox.</p>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+{% stylesheet %}
+  .santa-rita-image-banner {
+    display: block;
+    background: var(--sr-ib-bg, #fbf8f1);
+  }
+
+  .santa-rita-image-banner__container {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: var(--sr-ib-pt, 0px) clamp(24px, 6.8vw, 120px) var(--sr-ib-pb, 64px);
+  }
+
+  .santa-rita-image-banner__frame {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--sr-ib-radius, 12px);
+  }
+
+  .santa-rita-image-banner__frame:focus-visible {
+    outline: 3px solid #9b173f;
+    outline-offset: 3px;
+  }
+
+  .santa-rita-image-banner__frame picture,
+  .santa-rita-image-banner__image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .santa-rita-image-banner__placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    aspect-ratio: 2500 / 560;
+    padding: 16px;
+    border: 2px dashed #c9b9a6;
+    border-radius: var(--sr-ib-radius, 12px);
+    color: #6b5a4d;
+    text-align: center;
+  }
+
+  .santa-rita-image-banner__placeholder p {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .santa-rita-image-banner__placeholder p:first-child {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  @media screen and (max-width: 749px) {
+    .santa-rita-image-banner__container {
+      padding: var(--sr-ib-pt-mobile, 0px) 20px var(--sr-ib-pb-mobile, 48px);
+    }
+
+    .santa-rita-image-banner__placeholder {
+      aspect-ratio: 4 / 3;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Santa Rita banner imagen",
+  "tag": "section",
+  "class": "section-santa-rita-image-banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Imagen"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagen desktop",
+      "info": "Se muestra completa, al ancho de las fichas de producto. Medida sugerida: 2500 × 560 px (el alto lo decide la imagen)."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Imagen mobile",
+      "info": "Opcional. Si no se carga, se usa la desktop. Medida sugerida: 800 × 600 px."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Descripción de la imagen",
+      "info": "Texto para lectores de pantalla y SEO. Si queda vacío, se usa el texto alternativo de la imagen."
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Enlace del banner"
+    },
+    {
+      "type": "header",
+      "content": "Estilo"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Redondeo de esquinas",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Color de fondo",
+      "default": "#fbf8f1",
+      "info": "#fbf8f1 es el beige de los carruseles de productos."
+    },
+    {
+      "type": "header",
+      "content": "Espaciado"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Espacio superior desktop",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Espacio inferior desktop",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Espacio superior mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Espacio inferior mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Santa Rita banner imagen"
+    }
+  ]
+}
+{% endschema %}
