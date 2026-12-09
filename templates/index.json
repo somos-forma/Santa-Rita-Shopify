@@ -250,6 +250,7 @@
       "name": "Banner Calendario de Adviento",
       "settings": {
         "image": "shopify://shop_images/calendario-de-adviento_2_5c9f0112-8bee-42d9-81eb-a371aaad56a6.webp",
+        "image_mobile": "shopify://shop_images/calendario-de-adviento_3_3bf93f4e-fb32-4843-bcce-52c01f85c6b4.webp",
         "image_alt": "",
         "link": "shopify://pages/calendario-de-adviento",
         "radius": 12,
