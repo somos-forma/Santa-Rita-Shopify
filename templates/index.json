@@ -29,21 +29,6 @@
             "slide_duration": 22
           }
         },
-        "slide_mdFL9p": {
-          "type": "slide",
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/venta-de-bodega_1.webp",
-            "image_mobile": "shopify://shop_images/venta-de-bodega.webp",
-            "video_asset_name": "",
-            "heading": "",
-            "text": "",
-            "button_label": "",
-            "button_link": "",
-            "banner_link": "",
-            "banner_link_label": "Ver más"
-          }
-        },
         "slide_Erk8hq": {
           "type": "slide",
           "name": "Calendario",
@@ -57,7 +42,24 @@
             "button_label": "",
             "button_link": "",
             "banner_link": "shopify://pages/calendario-de-adviento",
-            "banner_link_label": "Ver más"
+            "banner_link_label": "Ver más",
+            "slide_duration": 5
+          }
+        },
+        "slide_mdFL9p": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/venta-de-bodega_1.webp",
+            "image_mobile": "shopify://shop_images/venta-de-bodega.webp",
+            "video_asset_name": "",
+            "heading": "",
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "banner_link": "",
+            "banner_link_label": "Ver más",
+            "slide_duration": 5
           }
         },
         "slide_intro": {
@@ -74,7 +76,8 @@
             "button_label": "",
             "button_link": "shopify://collections/all",
             "banner_link": "shopify://collections/ofertas",
-            "banner_link_label": "Ver más"
+            "banner_link_label": "Ver más",
+            "slide_duration": 0
           }
         },
         "slide_C9bfHe": {
@@ -90,7 +93,8 @@
             "button_label": "",
             "button_link": "",
             "banner_link": "shopify://collections/ready-to-drink",
-            "banner_link_label": "Ver más"
+            "banner_link_label": "Ver más",
+            "slide_duration": 5
           }
         },
         "slide_rrczQR": {
@@ -107,7 +111,8 @@
             "button_label": "",
             "button_link": "",
             "banner_link": "shopify://collections/saldos-de-exportacion",
-            "banner_link_label": "Ver más"
+            "banner_link_label": "Ver más",
+            "slide_duration": 0
           }
         },
         "slide_rkeWwR": {
@@ -124,7 +129,8 @@
             "button_label": "",
             "button_link": "",
             "banner_link": "shopify://collections/vinos-medalla-real",
-            "banner_link_label": "Ver más"
+            "banner_link_label": "Ver más",
+            "slide_duration": 0
           }
         },
         "slide_FKmYi9": {
@@ -141,7 +147,8 @@
             "button_label": "",
             "button_link": "",
             "banner_link": "shopify://collections/ganadores-sro",
-            "banner_link_label": "Ver más"
+            "banner_link_label": "Ver más",
+            "slide_duration": 0
           }
         },
         "slide_JzbzGd": {
@@ -156,7 +163,8 @@
             "button_label": "",
             "button_link": "",
             "banner_link": "shopify://collections/ganadores-sro",
-            "banner_link_label": "Ver más"
+            "banner_link_label": "Ver más",
+            "slide_duration": 0
           }
         },
         "slide_CTczBP": {
@@ -173,14 +181,15 @@
             "button_label": "",
             "button_link": "",
             "banner_link": "shopify://collections/vinos-escudo-de-casa-real",
-            "banner_link_label": "Ver más"
+            "banner_link_label": "Ver más",
+            "slide_duration": 0
           }
         }
       },
       "block_order": [
         "slide_FATm4t",
-        "slide_mdFL9p",
         "slide_Erk8hq",
+        "slide_mdFL9p",
         "slide_intro",
         "slide_C9bfHe",
         "slide_rrczQR",
@@ -189,7 +198,7 @@
         "slide_JzbzGd",
         "slide_CTczBP"
       ],
-      "name": "Bodega",
+      "name": "Banner",
       "settings": {
         "height_mode": "custom",
         "ratio_width": 1920,
@@ -234,6 +243,20 @@
         "rating_count": "134",
         "excluded_collections": [],
         "excluded_tags": ""
+      }
+    },
+    "santa_rita_image_banner_adviento": {
+      "type": "santa-rita-image-banner",
+      "name": "Banner Calendario de Adviento",
+      "settings": {
+        "image_alt": "",
+        "link": "",
+        "radius": 12,
+        "background": "#fbf8f1",
+        "padding_top": 0,
+        "padding_bottom": 64,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 48
       }
     },
     "santa_rita_awards_slider_dPzpD7": {
@@ -1434,20 +1457,6 @@
         "article_limit": 10,
         "excerpt_length": 50,
         "button_label": "Ver más"
-      }
-    },
-    "santa_rita_image_banner_adviento": {
-      "type": "santa-rita-image-banner",
-      "name": "Banner Calendario de Adviento",
-      "settings": {
-        "image_alt": "",
-        "link": "",
-        "radius": 12,
-        "background": "#fbf8f1",
-        "padding_top": 0,
-        "padding_bottom": 64,
-        "padding_top_mobile": 0,
-        "padding_bottom_mobile": 48
       }
     }
   },
