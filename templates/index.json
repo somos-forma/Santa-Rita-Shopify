@@ -251,7 +251,7 @@
       "settings": {
         "image": "shopify://shop_images/calendario-de-adviento_2_5c9f0112-8bee-42d9-81eb-a371aaad56a6.webp",
         "image_alt": "",
-        "link": "",
+        "link": "shopify://pages/calendario-de-adviento",
         "radius": 12,
         "background": "#fbf8f1",
         "padding_top": 0,
