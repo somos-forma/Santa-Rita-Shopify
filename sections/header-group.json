@@ -14,6 +14,21 @@
     "header_announcements_9jGBFp": {
       "type": "header-announcements",
       "blocks": {
+        "announcement_KeVUtN": {
+          "type": "_announcement",
+          "name": "t:names.announcement",
+          "settings": {
+            "text": "Despacho gratis desde $50.000&nbsp;",
+            "span": "SOLO RM",
+            "link": "",
+            "font": "var(--font-heading--family)",
+            "font_size": "0.75rem",
+            "weight": "",
+            "letter_spacing": "normal",
+            "case": "none"
+          },
+          "blocks": {}
+        },
         "announcement_yqja8b": {
           "type": "_announcement",
           "name": "t:names.announcement",
@@ -45,24 +60,9 @@
           },
           "blocks": {}
         },
-        "announcement_KeVUtN": {
-          "type": "_announcement",
-          "name": "t:names.announcement",
-          "disabled": true,
-          "settings": {
-            "text": "Despacho gratis",
-            "span": "SOLO RM",
-            "link": "",
-            "font": "var(--font-heading--family)",
-            "font_size": "0.75rem",
-            "weight": "",
-            "letter_spacing": "normal",
-            "case": "none"
-          },
-          "blocks": {}
-        },
         "announcement_BxgCk9": {
           "type": "_announcement",
+          "disabled": true,
           "settings": {
             "text": "#1 MEJOR VIÑA DEL MUNDO",
             "span": "GUÍA FORBES",
@@ -77,9 +77,9 @@
         }
       },
       "block_order": [
+        "announcement_KeVUtN",
         "announcement_yqja8b",
         "announcement_hChRfC",
-        "announcement_KeVUtN",
         "announcement_BxgCk9"
       ],
       "name": "t:names.announcement_bar",
