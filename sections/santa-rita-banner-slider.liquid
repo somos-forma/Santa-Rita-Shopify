@@ -98,6 +98,7 @@
         class="santa-rita-banner-slider__slide{% if is_active %} is-active{% endif %}"
         data-slide
         data-index="{{ forloop.index0 }}"
+        {% if block_settings.slide_duration > 0 %}data-duration="{{ block_settings.slide_duration | times: 1000 }}"{% endif %}
         aria-hidden="{% if is_active %}false{% else %}true{% endif %}"
         {% unless is_active %}inert{% endunless %}
         {{ block.shopify_attributes }}
@@ -401,13 +402,16 @@
         startAutoplay() {
           if (!this.hasAttribute('autoplay') || this.slides.length < 2 || this.interval) return;
 
-          this.interval = window.setInterval(() => {
+          const delay = Number(this.slides[this.currentIndex]?.dataset.duration) || this.autoplaySpeed;
+          this.interval = window.setTimeout(() => {
+            this.interval = null;
             this.showSlide((this.currentIndex + 1) % this.slides.length);
-          }, this.autoplaySpeed);
+            this.startAutoplay();
+          }, delay);
         }
 
         stopAutoplay() {
-          window.clearInterval(this.interval);
+          window.clearTimeout(this.interval);
           this.interval = null;
         }
 
@@ -1090,6 +1094,17 @@
           "label": "Descripción del enlace del banner",
           "default": "Ver más",
           "info": "Describe el destino para quienes usan lectores de pantalla."
+        },
+        {
+          "type": "range",
+          "id": "slide_duration",
+          "label": "Duración de este slide",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 0,
+          "unit": "s",
+          "info": "Con 0 usa la «Velocidad del slider» de la sección. Solo aplica con «Cambiar slides automáticamente» activo."
         }
       ]
     }
