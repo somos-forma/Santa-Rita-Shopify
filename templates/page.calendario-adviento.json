@@ -32,7 +32,7 @@
           "settings": {
             "number": 8,
             "image": "shopify://shop_images/martes-de-saldos.webp",
-            "reveal": false,
+            "reveal": true,
             "link": "shopify://collections/saldos-de-exportacion",
             "image_alt": "",
             "sold_out": true,
