@@ -249,6 +249,7 @@
       "type": "santa-rita-image-banner",
       "name": "Banner Calendario de Adviento",
       "settings": {
+        "image": "shopify://shop_images/calendario-de-adviento_2_5c9f0112-8bee-42d9-81eb-a371aaad56a6.webp",
         "image_alt": "",
         "link": "",
         "radius": 12,
