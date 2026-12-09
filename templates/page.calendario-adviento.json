@@ -21,7 +21,7 @@
             "reveal": true,
             "link": "shopify://collections/vinos-escudo-de-casa-real",
             "image_alt": "",
-            "sold_out": false,
+            "sold_out": true,
             "sold_out_label": "Agotado",
             "style": "auto"
           }
@@ -35,7 +35,7 @@
             "reveal": false,
             "link": "shopify://collections/saldos-de-exportacion",
             "image_alt": "",
-            "sold_out": false,
+            "sold_out": true,
             "sold_out_label": "Agotado",
             "style": "auto"
           }
@@ -45,7 +45,8 @@
           "name": "Día 9",
           "settings": {
             "number": 9,
-            "reveal": false,
+            "image": "shopify://shop_images/Medalla_real_reserva_8d0675a8-4dad-4419-9f7a-36b7dd703b9e.webp",
+            "reveal": true,
             "link": "",
             "image_alt": "",
             "sold_out": false,
