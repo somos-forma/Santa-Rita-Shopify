@@ -651,7 +651,8 @@
     }
 
     .cart-drawer .cart-items__quantity .quantity-selector {
-      --quantity-selector-width: 96px;
+      --quantity-selector-width: 100px;
+      --minimum-touch-target: 30px;
       width: var(--quantity-selector-width);
       min-height: 38px;
     }
@@ -659,6 +660,16 @@
     .cart-drawer .cart-items__quantity .quantity-selector button {
       width: 30px;
       min-width: 30px;
+      height: 38px;
+    }
+
+    .cart-drawer .cart-items__quantity .quantity-selector input[type='number'] {
+      flex: 1 1 auto;
+      width: 100%;
+      min-width: 32px;
+      max-width: none;
+      padding: 0;
+      text-align: center;
     }
 
     .cart-drawer .cart-items__remove {
