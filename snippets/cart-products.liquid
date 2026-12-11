@@ -286,11 +286,28 @@
                     {%- endif -%}
                   </div>
 
+                  {%- liquid
+                    assign cart_item_units_metafield = item.variant.metafields.custom.unidades_por_caja
+                    assign cart_item_units_value = cart_item_units_metafield.value | default: cart_item_units_metafield
+                    assign cart_item_units = cart_item_units_value | default: 1 | plus: 0
+                    assign cart_item_variant_title_down = item.variant.title | downcase
+                    assign cart_item_price_unit_suffix = blank
+
+                    if drawer_context == 'drawer'
+                      if cart_item_units > 1 or cart_item_variant_title_down contains 'caja'
+                        assign cart_item_price_unit_suffix = 'por caja'
+                      elsif cart_item_variant_title_down contains 'pack'
+                        assign cart_item_price_unit_suffix = 'por pack'
+                      elsif cart_item_units == 1 or cart_item_variant_title_down contains 'unidad' or cart_item_variant_title_down contains 'botella'
+                        assign cart_item_price_unit_suffix = 'por unidad'
+                      endif
+                    endif
+                  -%}
                   <div class="cart-items__unit-price-wrapper">
-                    <div>
+                    <div class="cart-items__unit-price-row">
                       {% if item.original_price != item.final_price %}
                         <span class="visually-hidden">{{ 'content.price_sale' | t }}</span>
-                        <span><span data-wpd-cart-variant-id="{{ item.variant.id }}" data-wpd-cart-item="{{ item.key }}"><span data-wpd-cart-drawer-product-handle="{{ item.product.handle }}" data-wpd-cart-drawer-variant-id="{{ item.variant.id }}" data-wpd-cart-drawer-variant-price="{{ item.variant.price }}" data-wpd-cart-drawer-variant-compare-at-price="{{ item.variant.compare_at_price }}" data-wpd-cart-drawer-product-collection-ids="{% assign wpdProductCollectionIds = item.product.collections | map:'id' %}{{ wpdProductCollectionIds | join:',' }}" data-wpd-cart-drawer-product-id="{{ item.product.id }}" data-wpd-cart-drawer-item="{{ item.key }}" data-wpd-cart-drawer-quantity="{{ item.quantity }}">{{ item.final_price | money }}</span></span></span>
+                        <span class="cart-items__unit-price-current"><span data-wpd-cart-variant-id="{{ item.variant.id }}" data-wpd-cart-item="{{ item.key }}"><span data-wpd-cart-drawer-product-handle="{{ item.product.handle }}" data-wpd-cart-drawer-variant-id="{{ item.variant.id }}" data-wpd-cart-drawer-variant-price="{{ item.variant.price }}" data-wpd-cart-drawer-variant-compare-at-price="{{ item.variant.compare_at_price }}" data-wpd-cart-drawer-product-collection-ids="{% assign wpdProductCollectionIds = item.product.collections | map:'id' %}{{ wpdProductCollectionIds | join:',' }}" data-wpd-cart-drawer-product-id="{{ item.product.id }}" data-wpd-cart-drawer-item="{{ item.key }}" data-wpd-cart-drawer-quantity="{{ item.quantity }}">{{ item.final_price | money }}</span></span>{% if cart_item_price_unit_suffix != blank %} <span class="cart-items__unit-price-suffix">{{ cart_item_price_unit_suffix }}</span>{% endif %}</span>
                         <span class="visually-hidden">{{ 'content.price_regular' | t }}</span>
                         <s class="compare-at-price data-wpd-hide">
                           {% if item.variant.compare_at_price > item.original_price %}
@@ -306,7 +323,7 @@
                           <span class="visually-hidden">{{ 'content.price' | t }}</span>
                         {% endif %}
 
-                        <span><span data-wpd-cart-variant-id="{{ item.variant.id }}" data-wpd-cart-item="{{ item.key }}"><span data-wpd-cart-drawer-product-handle="{{ item.product.handle }}" data-wpd-cart-drawer-variant-id="{{ item.variant.id }}" data-wpd-cart-drawer-variant-price="{{ item.variant.price }}" data-wpd-cart-drawer-variant-compare-at-price="{{ item.variant.compare_at_price }}" data-wpd-cart-drawer-product-collection-ids="{% assign wpdProductCollectionIds = item.product.collections | map:'id' %}{{ wpdProductCollectionIds | join:',' }}" data-wpd-cart-drawer-product-id="{{ item.product.id }}" data-wpd-cart-drawer-item="{{ item.key }}" data-wpd-cart-drawer-quantity="{{ item.quantity }}">{{ item.original_price | money }}</span></span></span>
+                        <span class="cart-items__unit-price-current"><span data-wpd-cart-variant-id="{{ item.variant.id }}" data-wpd-cart-item="{{ item.key }}"><span data-wpd-cart-drawer-product-handle="{{ item.product.handle }}" data-wpd-cart-drawer-variant-id="{{ item.variant.id }}" data-wpd-cart-drawer-variant-price="{{ item.variant.price }}" data-wpd-cart-drawer-variant-compare-at-price="{{ item.variant.compare_at_price }}" data-wpd-cart-drawer-product-collection-ids="{% assign wpdProductCollectionIds = item.product.collections | map:'id' %}{{ wpdProductCollectionIds | join:',' }}" data-wpd-cart-drawer-product-id="{{ item.product.id }}" data-wpd-cart-drawer-item="{{ item.key }}" data-wpd-cart-drawer-quantity="{{ item.quantity }}">{{ item.original_price | money }}</span></span>{% if cart_item_price_unit_suffix != blank %} <span class="cart-items__unit-price-suffix">{{ cart_item_price_unit_suffix }}</span>{% endif %}</span>
 
                         {% if item.variant.compare_at_price > item.original_price %}
                           <span class="visually-hidden">{{ 'content.price_regular' | t }}</span>
@@ -407,7 +424,9 @@
                   role="cell"
                   headers="productTotal"
                 >
-                  {%- if compare_line_price != blank -%}
+                  {%- if drawer_context == 'drawer' -%}
+                    <span class="cart-items__price-label">{{ 'content.product_total' | t }}</span>
+                  {%- elsif compare_line_price != blank -%}
                     <s class="cart-items__price-compare">{{ compare_line_price }}</s>
                   {%- endif -%}
                   <text-component value="{{ price | strip_html }}"><span data-wpd-cart-variant-id="{{ item.variant.id }}" data-wpd-cart-item="{{ item.key }}" data-wpd-cart-line-price><span data-wpd-cart-drawer-product-handle="{{ item.product.handle }}" data-wpd-cart-drawer-variant-id="{{ item.variant.id }}" data-wpd-cart-drawer-variant-price="{{ item.variant.price }}" data-wpd-cart-drawer-variant-compare-at-price="{{ item.variant.compare_at_price }}" data-wpd-cart-drawer-product-collection-ids="{% assign wpdProductCollectionIds = item.product.collections | map:'id' %}{{ wpdProductCollectionIds | join:',' }}" data-wpd-cart-drawer-product-id="{{ item.product.id }}" data-wpd-cart-drawer-item="{{ item.key }}" data-wpd-cart-drawer-quantity="{{ item.quantity }}" data-wpd-cart-drawer-line-price>{{ price }}</span></span></text-component>
@@ -519,6 +538,199 @@
     .cart-items__price {
       min-width: auto;
       width: max-content;
+    }
+  }
+
+  .cart-items__price-label {
+    display: none;
+  }
+
+  /* Container-aware layout for mobile/narrow cart drawer */
+  @container cart-items (max-width: 520px) {
+    .cart-drawer .cart-items__table-row {
+      grid-template-columns: 4.25rem minmax(0, 1fr) auto;
+      grid-template-rows: auto auto auto auto auto;
+      grid-template-areas:
+        'media details details'
+        'media variants variants'
+        'media unit_price unit_price'
+        'quantity quantity price'
+        'error error error';
+      column-gap: 0;
+      row-gap: 0;
+      align-items: start;
+    }
+
+    .cart-drawer .cart-items__details {
+      display: contents;
+    }
+
+    .cart-drawer .cart-items__product-info {
+      grid-area: details;
+      min-width: 0;
+      padding-inline-start: var(--gap-sm);
+    }
+
+    .cart-drawer .cart-items__title {
+      margin-block-start: 0;
+      font-size: var(--font-size--md);
+      font-weight: 600;
+      line-height: 1.25;
+      overflow-wrap: break-word;
+      word-break: normal;
+      hyphens: none;
+    }
+
+    .cart-drawer .cart-items__variants-wrapper {
+      grid-area: variants;
+      min-width: 0;
+      padding-inline-start: var(--gap-sm);
+      margin-block-start: 0.25rem;
+      color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
+      font-size: var(--font-size--xs);
+      line-height: 1.3;
+    }
+
+    .cart-drawer .cart-items__variants-wrapper:empty {
+      display: none;
+    }
+
+    .cart-drawer .cart-items__unit-price-wrapper {
+      grid-area: unit_price;
+      min-width: 0;
+      padding-inline-start: var(--gap-sm);
+      margin-block-start: 0.35rem;
+    }
+
+    .cart-drawer .cart-items__unit-price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.25rem 0.5rem;
+      line-height: 1.3;
+    }
+
+    .cart-drawer .cart-items__unit-price-current {
+      color: var(--color-foreground);
+      font-size: var(--font-size--sm);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cart-drawer .cart-items__unit-price-wrapper .compare-at-price {
+      margin-inline-start: 0;
+      color: #b84231;
+      font-size: var(--font-size--xs);
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cart-drawer .cart-items__media {
+      align-self: start;
+    }
+
+    .cart-drawer .cart-items__media-image {
+      object-fit: contain;
+    }
+
+    .cart-drawer .cart-items__quantity {
+      grid-area: quantity;
+      width: auto;
+      min-width: 0;
+      margin-block-start: var(--margin-md);
+      padding-block-start: var(--padding-sm);
+      border-block-start: 1px solid rgb(var(--color-foreground-rgb) / 0.1);
+      align-self: stretch;
+    }
+
+    .cart-drawer .cart-items__quantity-controls {
+      flex-wrap: nowrap;
+      gap: 6px;
+      width: auto;
+      min-width: 0;
+    }
+
+    .cart-drawer .cart-items__quantity .quantity-selector {
+      --quantity-selector-width: 96px;
+      width: var(--quantity-selector-width);
+      min-height: 38px;
+    }
+
+    .cart-drawer .cart-items__quantity .quantity-selector button {
+      width: 30px;
+      min-width: 30px;
+    }
+
+    .cart-drawer .cart-items__remove {
+      width: 34px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .cart-drawer .cart-items__price {
+      grid-area: price;
+      min-width: 0;
+      width: auto;
+      margin-block-start: var(--margin-md);
+      padding-block-start: var(--padding-sm);
+      padding-inline-start: var(--gap-sm);
+      border-block-start: 1px solid rgb(var(--color-foreground-rgb) / 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0.15rem;
+      text-align: end;
+      align-self: stretch;
+    }
+
+    .cart-drawer .cart-items__price-label {
+      display: block;
+      color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
+      font-size: var(--font-size--2xs);
+      font-weight: 400;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .cart-drawer .cart-items__price text-component {
+      color: var(--color-foreground);
+      font-size: var(--font-size--md);
+      font-weight: 700;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+  }
+
+  @container cart-items (max-width: 15.5rem) {
+    .cart-drawer .cart-items__table-row {
+      grid-template-columns: 3.5rem minmax(0, 1fr);
+      grid-template-rows: auto auto auto auto auto auto;
+      grid-template-areas:
+        'media details'
+        'media variants'
+        'media unit_price'
+        'quantity quantity'
+        'price price'
+        'error error';
+    }
+
+    .cart-drawer .cart-items__quantity-controls {
+      flex-wrap: wrap;
+    }
+
+    .cart-drawer .cart-items__price {
+      margin-block-start: var(--margin-xs);
+      padding-block-start: 0;
+      padding-inline-start: 0;
+      border-block-start: 0;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      text-align: start;
+      gap: var(--gap-xs);
     }
   }
 

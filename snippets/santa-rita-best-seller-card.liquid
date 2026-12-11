@@ -113,9 +113,9 @@
     %}
 
     {% if presentation_discount_percent > 0 %}
-      <span class="santa-rita-product-card__badge santa-rita-product-card__badge--discount santa-rita-product-card__badge--variant-{{ presentation_variant.id }}">-{{ presentation_discount_percent }}%</span>
+      <span class="santa-rita-product-card__badge santa-rita-product-card__badge--discount santa-rita-product-card__badge--variant-{{ presentation_variant.id }}" data-sr-card-discount="{{ presentation_variant.id }}">-{{ presentation_discount_percent }}%</span>
     {% else %}
-      <span class="santa-rita-product-card__badge santa-rita-product-card__badge--blank santa-rita-product-card__badge--variant-{{ presentation_variant.id }}"></span>
+      <span class="santa-rita-product-card__badge santa-rita-product-card__badge--blank santa-rita-product-card__badge--variant-{{ presentation_variant.id }}" data-sr-card-discount="{{ presentation_variant.id }}"></span>
     {% endif %}
 
     {% capture variant_discount_style %}

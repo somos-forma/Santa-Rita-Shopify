@@ -1243,12 +1243,12 @@
 
     #header-component .header__columns,
     #header-component[data-menu-style='drawer'] .header__columns {
-      --header-mobile-bookend: 48px;
+      --header-mobile-bookend: 36px;
       height: 54px;
       min-height: 54px;
-      grid-template-columns: 48px 1fr auto;
+      grid-template-columns: 36px 1fr auto;
       grid-template-areas: 'leftA center rightActions';
-      padding-inline: 22px;
+      padding-inline: 16px;
       border-block-end: 1px solid #e9e2df;
     }
 
@@ -1279,7 +1279,7 @@
     }
 
     #header-component .header-logo__image {
-      width: min(238px, 47vw);
+      width: min(195px, 42vw);
       height: auto;
       max-height: 58px;
     }
@@ -1348,7 +1348,17 @@
     }
 
     #header-component .header-actions__action.account-button {
-      display: none;
+      display: flex;
+    }
+
+    #header-component .account-button [slot='signed-out-avatar'] {
+      width: 25px;
+      height: 25px;
+    }
+
+    #header-component .account-button [slot='signed-out-avatar'] svg {
+      width: 25px;
+      height: 25px;
     }
 
     #header-component .search-action .svg-wrapper,

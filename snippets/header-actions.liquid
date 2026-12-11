@@ -309,9 +309,57 @@
     box-shadow: var(--shadow-drawer);
     background-color: var(--color-background);
 
+    @media screen and (max-width: 749px) {
+      width: min(85vw, 360px);
+      max-width: calc(100vw - 48px);
+      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.24);
+
+      &::backdrop {
+        background: rgb(0 0 0 / 48%);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        cursor: pointer;
+      }
+
+      &[open]::backdrop {
+        animation: cartDrawerBackdropIn var(--animation-speed) var(--animation-easing) forwards;
+      }
+
+      &.dialog-closing::backdrop {
+        animation: cartDrawerBackdropOut var(--animation-speed) var(--animation-easing) forwards;
+      }
+    }
+
     @media screen and (min-width: 750px) {
       width: var(--sidebar-width);
       max-width: 95vw;
+    }
+  }
+
+  @keyframes cartDrawerBackdropIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes cartDrawerBackdropOut {
+    from {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cart-drawer__dialog[open]::backdrop,
+    .cart-drawer__dialog.dialog-closing::backdrop {
+      animation: none;
     }
   }
 
@@ -433,6 +481,7 @@
     display: flex;
     flex-direction: column;
     padding-inline: var(--cart-drawer-padding);
+    padding-block-end: var(--padding-lg);
     overflow-y: auto;
 
     @media screen and (min-width: 750px) {

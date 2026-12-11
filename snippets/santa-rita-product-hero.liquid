@@ -113,17 +113,18 @@
       endif
     %}
 
-    {% if presentation_discount_percent > 0 %}
-      <span
-        class="santa-rita-product-hero__discount"
-        data-sr-product-discount="{{ presentation_variant.id }}"
-        {% unless presentation_variant.id == variant.id %}
-          hidden
-        {% endunless %}
-      >
+    <span
+      class="santa-rita-product-hero__discount"
+      data-sr-product-discount="{{ presentation_variant.id }}"
+      data-sr-discount-empty="{% if presentation_discount_percent > 0 %}false{% else %}true{% endif %}"
+      {% if presentation_discount_percent <= 0 or presentation_variant.id != variant.id %}
+        hidden
+      {% endif %}
+    >
+      {%- if presentation_discount_percent > 0 -%}
         -{{ presentation_discount_percent }}%
-      </span>
-    {% endif %}
+      {%- endif -%}
+    </span>
   {% endfor %}
 {% endcapture %}
 
@@ -649,7 +650,9 @@ resolved subtitle: {{ subtitle }}</pre>
           });
 
           productHero?.querySelectorAll('[data-sr-product-discount]').forEach((discount) => {
-            discount.hidden = discount.getAttribute('data-sr-product-discount') !== variantId;
+            discount.hidden =
+              discount.getAttribute('data-sr-product-discount') !== variantId ||
+              discount.dataset.srDiscountEmpty === 'true';
           });
 
           productHero?.querySelectorAll('[data-sr-product-sku]').forEach((sku) => {
