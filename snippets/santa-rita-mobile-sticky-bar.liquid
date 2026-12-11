@@ -83,9 +83,17 @@
               {% endunless %}
             >
               <span class="santa-rita-sticky-bar__tab-label">{{ sticky_presentation_label }}</span>
-              {% if sticky_discount_percent > 0 %}
-                <span class="santa-rita-sticky-bar__tab-badge">-{{ sticky_discount_percent }}%</span>
-              {% endif %}
+              <span
+                class="santa-rita-sticky-bar__tab-badge"
+                data-sr-sticky-discount="{{ presentation_variant.id }}"
+                {% if sticky_discount_percent <= 0 %}
+                  hidden
+                {% endif %}
+              >
+                {%- if sticky_discount_percent > 0 -%}
+                  -{{ sticky_discount_percent }}%
+                {%- endif -%}
+              </span>
             </button>
           {% endif %}
         {% endfor %}
@@ -126,9 +134,17 @@
               {% endunless %}
             >
               <span class="santa-rita-sticky-bar__tab-label">{{ sticky_presentation_label }}</span>
-              {% if sticky_discount_percent > 0 %}
-                <span class="santa-rita-sticky-bar__tab-badge">-{{ sticky_discount_percent }}%</span>
-              {% endif %}
+              <span
+                class="santa-rita-sticky-bar__tab-badge"
+                data-sr-sticky-discount="{{ presentation_variant.id }}"
+                {% if sticky_discount_percent <= 0 %}
+                  hidden
+                {% endif %}
+              >
+                {%- if sticky_discount_percent > 0 -%}
+                  -{{ sticky_discount_percent }}%
+                {%- endif -%}
+              </span>
             </button>
           {% endif %}
         {% endfor %}
@@ -545,6 +561,10 @@
       font-size: 11px;
       font-weight: 700;
       line-height: 1.1;
+    }
+
+    .santa-rita-sticky-bar__tab-badge[hidden] {
+      display: none;
     }
 
     .santa-rita-sticky-bar__row {

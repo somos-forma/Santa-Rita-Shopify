@@ -101,3 +101,146 @@ document.addEventListener('submit', async (event) => {
     }
   }
 });
+
+// Keep PLP, PDP, and sticky-bar discount badges in sync with live WPD employee prices.
+const parsePriceDigits = (text) => {
+  const digits = String(text || '').replace(/[^\d]/g, '');
+  return digits ? Number(digits) : 0;
+};
+
+const extractLiveDiscountPercent = (priceEl) => {
+  const strikeEl = priceEl.querySelector('s, del, .wcp-original-price, [style*="line-through"]');
+  if (strikeEl) {
+    const comparePrice = parsePriceDigits(strikeEl.textContent);
+    const clone = priceEl.cloneNode(true);
+    if (clone instanceof Element) {
+      clone.querySelectorAll('s, del, .wcp-original-price, [style*="line-through"]').forEach((node) => node.remove());
+      const activePrice = parsePriceDigits(clone.textContent);
+      if (comparePrice > activePrice && activePrice > 0) {
+        return Math.floor(((comparePrice - activePrice) * 100) / comparePrice);
+      }
+    }
+    return 0;
+  }
+
+  // Fallback for standard retail compare-at sibling (when WPD hasn't replaced innerHTML)
+  const container = priceEl.parentElement;
+  const siblingCompare = container?.querySelector('.sr-wsh-compare-price');
+  if (siblingCompare && window.getComputedStyle(siblingCompare).display !== 'none') {
+    const comparePrice = parsePriceDigits(siblingCompare.textContent);
+    const activePrice = parsePriceDigits(priceEl.textContent);
+    if (comparePrice > activePrice && activePrice > 0) {
+      return Math.floor(((comparePrice - activePrice) * 100) / comparePrice);
+    }
+  }
+
+  return 0;
+};
+
+const syncDiscountBadges = () => {
+  // 1. PLP product cards
+  document.querySelectorAll('.santa-rita-product-card').forEach((card) => {
+    card.querySelectorAll('.santa-rita-product-card__quantity-price.sr-wsh-price[data-wpd-variant-id]').forEach((priceEl) => {
+      const variantId = priceEl.getAttribute('data-wpd-variant-id');
+      if (!variantId) return;
+      const badge = card.querySelector(`[data-sr-card-discount="${variantId}"]`);
+      if (!(badge instanceof HTMLElement)) return;
+
+      const percent = extractLiveDiscountPercent(priceEl);
+      if (percent > 0) {
+        const nextText = `-${percent}%`;
+        if (badge.textContent !== nextText) badge.textContent = nextText;
+        badge.classList.add('santa-rita-product-card__badge--discount');
+        badge.classList.remove('santa-rita-product-card__badge--blank');
+      } else {
+        if (badge.textContent !== '') badge.textContent = '';
+        badge.classList.remove('santa-rita-product-card__badge--discount');
+        badge.classList.add('santa-rita-product-card__badge--blank');
+      }
+    });
+  });
+
+  // 2. PDP hero + mobile sticky bar
+  document.querySelectorAll('.santa-rita-product-hero').forEach((hero) => {
+    const selectedVariantId =
+      hero.getAttribute('data-wsh-selected-variant-id') ||
+      hero.querySelector('input[ref="variantId"]')?.getAttribute('value') ||
+      '';
+    const stickyBar =
+      (hero.nextElementSibling?.matches('santa-rita-mobile-sticky-bar') ? hero.nextElementSibling : null) ||
+      document.querySelector('santa-rita-mobile-sticky-bar');
+
+    const presentationPrices = hero.querySelectorAll('.santa-rita-product-hero__presentation-price.sr-wsh-price[data-wpd-variant-id]');
+    const heroPriceElements =
+      presentationPrices.length > 0
+        ? presentationPrices
+        : hero.querySelectorAll('.santa-rita-product-hero__price-panel .sr-wsh-price[data-wpd-variant-id]');
+
+    heroPriceElements.forEach((priceEl) => {
+      const variantId = priceEl.getAttribute('data-wpd-variant-id');
+      if (!variantId) return;
+      const percent = extractLiveDiscountPercent(priceEl);
+
+      const heroBadge = hero.querySelector(`[data-sr-product-discount="${variantId}"]`);
+      if (heroBadge instanceof HTMLElement) {
+        if (percent > 0) {
+          const nextText = `-${percent}%`;
+          if (heroBadge.textContent !== nextText) heroBadge.textContent = nextText;
+          heroBadge.dataset.srDiscountEmpty = 'false';
+          heroBadge.hidden = variantId !== selectedVariantId;
+        } else {
+          if (heroBadge.textContent !== '') heroBadge.textContent = '';
+          heroBadge.dataset.srDiscountEmpty = 'true';
+          heroBadge.hidden = true;
+        }
+      }
+
+      const stickyBadge = stickyBar?.querySelector(`[data-sr-sticky-discount="${variantId}"]`);
+      if (stickyBadge instanceof HTMLElement) {
+        if (percent > 0) {
+          const nextText = `-${percent}%`;
+          if (stickyBadge.textContent !== nextText) stickyBadge.textContent = nextText;
+          stickyBadge.hidden = false;
+        } else {
+          if (stickyBadge.textContent !== '') stickyBadge.textContent = '';
+          stickyBadge.hidden = true;
+        }
+      }
+    });
+  });
+};
+
+let discountSyncScheduled = false;
+const scheduleDiscountSync = () => {
+  if (discountSyncScheduled) return;
+  discountSyncScheduled = true;
+  requestAnimationFrame(() => {
+    discountSyncScheduled = false;
+    syncDiscountBadges();
+  });
+};
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', scheduleDiscountSync, { once: true });
+} else {
+  scheduleDiscountSync();
+}
+
+const discountObserver = new MutationObserver((mutations) => {
+  for (const mutation of mutations) {
+    const target = mutation.target instanceof Element ? mutation.target : mutation.target.parentElement;
+    if (
+      target?.closest('.sr-wsh-price, .santa-rita-product-card, .santa-rita-product-hero') ||
+      mutation.addedNodes.length > 0
+    ) {
+      scheduleDiscountSync();
+      return;
+    }
+  }
+});
+
+discountObserver.observe(document.body, {
+  childList: true,
+  subtree: true,
+  characterData: true,
+});
