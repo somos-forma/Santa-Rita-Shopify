@@ -380,8 +380,10 @@
       },
       "shipping_errors": {
         "shipping_method_not_available_generic": {
-          "one": "El pedido no se puede enviar a la dirección ingresada. Revisa que tu RUT sea válido (ej: 12.345.678-K) y que la dirección y comuna sean correctas para calcular el despacho."
-        }
+          "one": "No pudimos calcular el despacho. El RUT es obligatorio en todas las compras: ingrésalo con guion y dígito verificador (ej.: 12345678-9). Si es una compra de colaborador, ingresa el RUT del colaborador. Si el RUT está correcto, revisa tu dirección e inténtalo de nuevo, o bien selecciona otra."
+        },
+        "shipping_method_not_available_generic_single": "No pudimos calcular el despacho. El RUT es obligatorio en todas las compras: ingrésalo con guion y dígito verificador (ej.: 12345678-9). Si es una compra de colaborador, ingresa el RUT del colaborador. Si el RUT está correcto, revisa tu dirección e inténtalo de nuevo, o bien selecciona otra.",
+        "no_delivery_strategy_available": "No pudimos calcular el despacho. El RUT es obligatorio en todas las compras: ingrésalo con guion y dígito verificador (ej.: 12345678-9). Si es una compra de colaborador, ingresa el RUT del colaborador. Si el RUT está correcto, revisa tu dirección e inténtalo de nuevo, o bien selecciona otra."
       },
       "shipping": {
         "shipping_address_title": "Entregar en",
