@@ -17,8 +17,16 @@
         <dt>Personas</dt>
         <dd data-tour-result-people></dd>
       </div>
+      <div data-tour-result-regular-row hidden>
+        <dt>Precio regular</dt>
+        <dd><s data-tour-result-regular></s></dd>
+      </div>
+      <div class="santa-rita-tour-thank-you__discount" data-tour-result-discount-row hidden>
+        <dt data-tour-result-discount-label>Descuento</dt>
+        <dd data-tour-result-discount></dd>
+      </div>
       <div>
-        <dt>Total</dt>
+        <dt data-tour-result-total-label>Total</dt>
         <dd data-tour-result-total></dd>
       </div>
     </dl>
@@ -49,6 +57,12 @@
           this.dateElement = this.querySelector('[data-tour-result-date]');
           this.peopleElement = this.querySelector('[data-tour-result-people]');
           this.totalElement = this.querySelector('[data-tour-result-total]');
+          this.totalLabelElement = this.querySelector('[data-tour-result-total-label]');
+          this.regularRowElement = this.querySelector('[data-tour-result-regular-row]');
+          this.regularElement = this.querySelector('[data-tour-result-regular]');
+          this.discountRowElement = this.querySelector('[data-tour-result-discount-row]');
+          this.discountLabelElement = this.querySelector('[data-tour-result-discount-label]');
+          this.discountElement = this.querySelector('[data-tour-result-discount]');
           this.actionButton = this.querySelector('[data-tour-result-action]');
           this.secondaryActionButton = this.querySelector('[data-tour-result-secondary-action]');
           this.apiBase = '/apps/santa-rita/tours';
@@ -124,8 +138,39 @@
           this.setText(this.dateElement, this.formatDate(tour.date));
           this.setText(this.peopleElement, people);
           this.setText(this.totalElement, this.formatMoney(data.total || 0));
+          this.renderDiscount(data);
 
           this.summaryElement.hidden = false;
+        }
+
+        renderDiscount(data) {
+          const discount = Number(data.discount || 0);
+          const regularTotal = Number(data.regularTotal || 0);
+          const hasDiscount = discount > 0;
+
+          if (this.regularRowElement) this.regularRowElement.hidden = !hasDiscount || regularTotal <= 0;
+          if (this.discountRowElement) this.discountRowElement.hidden = !hasDiscount;
+          this.setText(this.totalLabelElement, hasDiscount ? 'Total pagado' : 'Total');
+
+          if (!hasDiscount) return;
+
+          this.setText(this.regularElement, this.formatMoney(regularTotal));
+          this.setText(this.discountLabelElement, this.getDiscountLabel(data));
+          this.setText(this.discountElement, `-${this.formatMoney(discount)}`);
+        }
+
+        getDiscountLabel(data) {
+          if (data.discountSource === 'coupon') {
+            const coupon = data.coupon || {};
+            const code = coupon.code ? ` ${coupon.code}` : '';
+            const percent = coupon.percent ? ` (${coupon.percent}%)` : '';
+
+            return `Cupón${code}${percent}`;
+          }
+
+          if (data.discountSource === 'promo') return 'Descuento promoción';
+
+          return 'Descuento';
         }
 
         renderNotFound() {
@@ -320,6 +365,19 @@
 
   .santa-rita-tour-thank-you__summary div:last-child {
     border-bottom: 0;
+  }
+
+  .santa-rita-tour-thank-you__summary div[hidden] {
+    display: none;
+  }
+
+  .santa-rita-tour-thank-you__summary s {
+    color: #806b73;
+    font-weight: 500;
+  }
+
+  .santa-rita-tour-thank-you__summary .santa-rita-tour-thank-you__discount dd {
+    color: #2e6b3a;
   }
 
   .santa-rita-tour-thank-you__summary dt,
