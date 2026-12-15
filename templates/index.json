@@ -23,6 +23,20 @@
             "text": "",
             "button_label": "",
             "button_link": "shopify://collections/ganadores-sro",
+            "banner_link": "shopify://collections/ganadores-sro",
+            "banner_link_label": "Ver más",
+            "slide_duration": 0
+          }
+        },
+        "slide_yXrFdE": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "video_asset_name": "",
+            "heading": "Vinos y espumantes\nque cuentan historias,\ncon el sello de Santa Rita",
+            "text": "Cada botella guarda una pasión por descubrir.",
+            "button_label": "Ver ofertas",
+            "button_link": "",
             "banner_link": "",
             "banner_link_label": "Ver más",
             "slide_duration": 0
@@ -207,6 +221,7 @@
       },
       "block_order": [
         "slide_TWGQ3Q",
+        "slide_yXrFdE",
         "slide_FATm4t",
         "slide_Erk8hq",
         "slide_mdFL9p",
