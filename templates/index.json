@@ -17,8 +17,8 @@
           "name": "Video navidad",
           "settings": {
             "media_type": "video",
-            "video": "shopify://files/videos/Navidad-home-desktop (1).mp4",
-            "video_mobile": "shopify://files/videos/vinos-navidad (1).mp4",
+            "video": "shopify://files/videos/Navidad-home-desktop (2)_73659d68-3049-46aa-ac58-13d328f68eca.mp4",
+            "video_mobile": "shopify://files/videos/Navidad-home-desktop (1) (1).mp4",
             "video_asset_name": "",
             "heading": "",
             "text": "",
@@ -26,7 +26,7 @@
             "button_link": "",
             "banner_link": "shopify://collections/ganadores-sro",
             "banner_link_label": "Ver más",
-            "slide_duration": 22
+            "slide_duration": 21
           }
         },
         "slide_Erk8hq": {
