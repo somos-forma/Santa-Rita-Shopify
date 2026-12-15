@@ -59,7 +59,8 @@
           "name": "Día 10",
           "settings": {
             "number": 10,
-            "reveal": false,
+            "image": "shopify://shop_images/carmen-gran-reserva.webp",
+            "reveal": true,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -71,7 +72,8 @@
           "type": "day",
           "settings": {
             "number": 11,
-            "reveal": false,
+            "image": "shopify://shop_images/packs-de-vinos_9fe09913-e2ba-4ddd-9635-f300bba8cefd.webp",
+            "reveal": true,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -83,7 +85,8 @@
           "type": "day",
           "settings": {
             "number": 14,
-            "reveal": false,
+            "image": "shopify://shop_images/vino-medalla-real-gran-reserva.webp",
+            "reveal": true,
             "link": "",
             "image_alt": "",
             "sold_out": false,
@@ -95,8 +98,9 @@
           "type": "day",
           "settings": {
             "number": 15,
-            "reveal": false,
-            "link": "",
+            "image": "shopify://shop_images/martes-de-saldos_8d8f0eff-720e-44e1-86ac-5d2d3f81bf17.webp",
+            "reveal": true,
+            "link": "shopify://collections/saldos-de-exportacion",
             "image_alt": "",
             "sold_out": false,
             "sold_out_label": "Agotado",
