@@ -28,20 +28,6 @@
             "slide_duration": 0
           }
         },
-        "slide_yXrFdE": {
-          "type": "slide",
-          "settings": {
-            "media_type": "image",
-            "video_asset_name": "",
-            "heading": "Vinos y espumantes\nque cuentan historias,\ncon el sello de Santa Rita",
-            "text": "Cada botella guarda una pasión por descubrir.",
-            "button_label": "Ver ofertas",
-            "button_link": "",
-            "banner_link": "",
-            "banner_link_label": "Ver más",
-            "slide_duration": 0
-          }
-        },
         "slide_FATm4t": {
           "type": "slide",
           "name": "Video navidad",
@@ -115,7 +101,6 @@
         "slide_C9bfHe": {
           "type": "slide",
           "name": "120 Latas",
-          "disabled": true,
           "settings": {
             "media_type": "video",
             "video": "shopify://files/videos/120-Spriz-Latas.mp4",
@@ -221,7 +206,6 @@
       },
       "block_order": [
         "slide_TWGQ3Q",
-        "slide_yXrFdE",
         "slide_FATm4t",
         "slide_Erk8hq",
         "slide_mdFL9p",
