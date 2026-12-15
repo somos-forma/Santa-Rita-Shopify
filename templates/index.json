@@ -12,9 +12,25 @@
     "santa_rita_banner_slider": {
       "type": "santa-rita-banner-slider",
       "blocks": {
+        "slide_TWGQ3Q": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/vinos-navidad.webp",
+            "video_asset_name": "",
+            "heading": "",
+            "text": "",
+            "button_label": "",
+            "button_link": "shopify://collections/ganadores-sro",
+            "banner_link": "",
+            "banner_link_label": "Ver más",
+            "slide_duration": 0
+          }
+        },
         "slide_FATm4t": {
           "type": "slide",
           "name": "Video navidad",
+          "disabled": true,
           "settings": {
             "media_type": "video",
             "video": "shopify://files/videos/Navidad-home-desktop (2)_73659d68-3049-46aa-ac58-13d328f68eca.mp4",
@@ -187,6 +203,7 @@
         }
       },
       "block_order": [
+        "slide_TWGQ3Q",
         "slide_FATm4t",
         "slide_Erk8hq",
         "slide_mdFL9p",
