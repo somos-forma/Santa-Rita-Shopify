@@ -65,6 +65,7 @@
         },
         "slide_mdFL9p": {
           "type": "slide",
+          "name": "bodega",
           "settings": {
             "media_type": "image",
             "image": "shopify://shop_images/venta-de-bodega_1.webp",
@@ -100,6 +101,7 @@
         "slide_C9bfHe": {
           "type": "slide",
           "name": "120 Latas",
+          "disabled": true,
           "settings": {
             "media_type": "video",
             "video": "shopify://files/videos/120-Spriz-Latas.mp4",
