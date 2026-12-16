@@ -1,0 +1,627 @@
+{% comment %}
+  Section contract.
+  Popup "Regalo del dia" (calendario de adviento u otra campana). Vive en el grupo Footer,
+  asi aparece en todo el sitio. Espera a que el popup de mayoria de edad este aceptado y
+  cerrado, y luego cuenta su propio retraso (delay_seconds). Paso 1: regalo cerrado con
+  boton "Abre tu regalo". Paso 2: imagen de la oferta del dia, boton a la oferta y enlace
+  al calendario. Frecuencia: una vez al dia (hora de Chile), una vez por visita o siempre.
+  Cambiar la imagen de la oferta o el texto del dia vuelve a mostrarlo a quien ya lo vio.
+  En el editor no se abre solo: se abre al seleccionar la seccion.
+  @example
+  <!-- Grupo Footer: seccion "SR popup regalo del dia" -->
+{% endcomment %}
+
+{% liquid
+  assign sid = section.id
+  assign render_popup = section.settings.enabled
+
+  if section.settings.show_on == 'home' and request.page_type != 'index'
+    assign render_popup = false
+  endif
+
+  assign current_handle = page.handle | default: collection.handle | default: product.handle
+  if current_handle != blank and section.settings.hide_on_handles != blank
+    assign hidden_handles = section.settings.hide_on_handles | split: ','
+    for h in hidden_handles
+      assign clean_handle = h | strip
+      if clean_handle == current_handle
+        assign render_popup = false
+      endif
+    endfor
+  endif
+
+  if request.design_mode
+    assign render_popup = true
+  endif
+
+  assign offer_image = section.settings.offer_image
+  assign calendar_link = section.settings.calendar_link | default: '/pages/calendario-de-adviento'
+
+  capture campaign_key
+    echo 'sr-gift-popup:'
+    echo sid
+    echo ':'
+    if offer_image != blank
+      echo offer_image.id
+    else
+      echo 'sin-imagen'
+    endif
+    echo ':'
+    echo section.settings.intro_day | handleize
+  endcapture
+%}
+
+{% if render_popup %}
+  <style>
+    #shopify-section-{{ sid }} {
+      --sr-gift-bg: {{ section.settings.bg_color }};
+      --sr-gift-text: {{ section.settings.text_color }};
+      --sr-gift-accent: {{ section.settings.accent_color }};
+      --sr-gift-btn-bg: {{ section.settings.button_bg }};
+      --sr-gift-btn-text: {{ section.settings.button_text }};
+    }
+  </style>
+
+  <dialog
+    class="sr-gift"
+    data-sr-gift
+    data-section-id="{{ sid }}"
+    data-delay="{{ section.settings.delay_seconds }}"
+    data-frequency="{{ section.settings.frequency }}"
+    data-key="{{ campaign_key | strip | escape }}"
+    data-intro="{{ section.settings.show_intro }}"
+    aria-labelledby="sr-gift-title-{{ sid }}"
+  >
+    <div class="sr-gift__panel">
+      <button type="button" class="sr-gift__close" data-sr-gift-close aria-label="{{ section.settings.close_label | escape }}">
+        <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+
+      <span class="sr-gift__spark sr-gift__spark--a" aria-hidden="true"></span>
+      <span class="sr-gift__spark sr-gift__spark--b" aria-hidden="true"></span>
+      <span class="sr-gift__spark sr-gift__spark--c" aria-hidden="true"></span>
+
+      {%- comment -%} Paso 1: regalo cerrado {%- endcomment -%}
+      <div class="sr-gift__step sr-gift__step--intro" data-sr-gift-step="intro">
+        {% if section.settings.intro_eyebrow != blank %}
+          <p class="sr-gift__eyebrow">{{ section.settings.intro_eyebrow | escape }}</p>
+        {% endif %}
+        <h2 class="sr-gift__title" id="sr-gift-title-{{ sid }}">{{ section.settings.intro_title | escape }}</h2>
+        {% if section.settings.intro_day != blank %}
+          <p class="sr-gift__day">{{ section.settings.intro_day | escape }}</p>
+        {% endif %}
+
+        <div class="sr-gift__box" aria-hidden="true">
+          {% if section.settings.gift_image != blank %}
+            {{ section.settings.gift_image | image_url: width: 600 | image_tag: class: 'sr-gift__box-img', loading: 'lazy', alt: '' }}
+          {% else %}
+            <svg class="sr-gift__box-svg" viewBox="0 0 220 200" role="presentation">
+              <ellipse cx="110" cy="186" rx="78" ry="9" fill="#000" opacity=".22"/>
+              <rect x="38" y="86" width="144" height="98" rx="6" fill="#FFFBF6"/>
+              <rect x="38" y="86" width="144" height="16" fill="#000" opacity=".06"/>
+              <g class="sr-gift__lid">
+                <rect x="28" y="64" width="164" height="30" rx="6" fill="#FFFFFF"/>
+                <rect x="98" y="64" width="24" height="30" fill="var(--sr-gift-bg)"/>
+                <path d="M110 64c-10-30-46-40-50-20-3 15 30 20 50 20zm0 0c10-30 46-40 50-20 3 15-30 20-50 20z" fill="var(--sr-gift-accent)"/>
+                <circle cx="110" cy="62" r="8" fill="var(--sr-gift-accent)"/>
+              </g>
+              <rect x="98" y="94" width="24" height="90" fill="var(--sr-gift-bg)"/>
+            </svg>
+          {% endif %}
+        </div>
+
+        <button type="button" class="sr-gift__button" data-sr-gift-open>
+          {{ section.settings.intro_button | escape }}
+        </button>
+      </div>
+
+      {%- comment -%} Paso 2: regalo del dia {%- endcomment -%}
+      <div class="sr-gift__step sr-gift__step--offer" data-sr-gift-step="offer" hidden>
+        {% if section.settings.intro_eyebrow != blank %}
+          <p class="sr-gift__eyebrow">{{ section.settings.intro_eyebrow | escape }}</p>
+        {% endif %}
+        <h2 class="sr-gift__title" id="sr-gift-offer-title-{{ sid }}">{{ section.settings.offer_title | escape }}</h2>
+
+        {% if offer_image != blank %}
+          {% if section.settings.offer_link != blank %}<a href="{{ section.settings.offer_link }}" class="sr-gift__frame" tabindex="-1" aria-hidden="true">{% else %}<div class="sr-gift__frame">{% endif %}
+            {{
+              offer_image
+              | image_url: width: 900
+              | image_tag:
+                class: 'sr-gift__offer-img',
+                widths: '400, 600, 900',
+                sizes: '(min-width: 750px) 380px, 78vw',
+                loading: 'lazy',
+                alt: section.settings.offer_alt
+            }}
+          {% if section.settings.offer_link != blank %}</a>{% else %}</div>{% endif %}
+        {% elsif request.design_mode %}
+          <div class="sr-gift__frame sr-gift__frame--empty">Carga la imagen del regalo del día en «Paso 2: imagen de la oferta».</div>
+        {% endif %}
+
+        <div class="sr-gift__actions">
+          {% if section.settings.offer_link != blank and section.settings.offer_button != blank %}
+            <a href="{{ section.settings.offer_link }}" class="sr-gift__button" data-sr-gift-cta>
+              {{- section.settings.offer_button | escape -}}
+            </a>
+          {% endif %}
+          {% if section.settings.calendar_label != blank %}
+            <a href="{{ calendar_link }}" class="sr-gift__link">{{ section.settings.calendar_label | escape }}</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <style>
+    .sr-gift {
+      width: min(92vw, 460px);
+      max-width: none;
+      max-height: 92vh;
+      max-height: 92dvh;
+      margin: auto;
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      background: transparent;
+      color: var(--sr-gift-text);
+    }
+
+    .sr-gift::backdrop {
+      background: rgb(20 4 10 / 0.62);
+    }
+
+    .sr-gift[open] .sr-gift__panel {
+      animation: sr-gift-in 320ms cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .sr-gift__panel {
+      position: relative;
+      overflow: hidden;
+      max-height: 92vh;
+      max-height: 92dvh;
+      overflow-y: auto;
+      padding: 44px 28px 32px;
+      border-radius: 14px;
+      background:
+        radial-gradient(120% 70% at 50% 0%, rgb(255 255 255 / 0.10), transparent 60%),
+        var(--sr-gift-bg);
+      box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+      text-align: center;
+    }
+
+    .sr-gift__close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      display: grid;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 0.35);
+      border-radius: 999px;
+      background: rgb(0 0 0 / 0.15);
+      color: var(--sr-gift-text);
+      cursor: pointer;
+    }
+
+    .sr-gift__close:hover {
+      background: rgb(0 0 0 / 0.3);
+    }
+
+    .sr-gift__close:focus-visible,
+    .sr-gift__button:focus-visible,
+    .sr-gift__link:focus-visible {
+      outline: 2px solid var(--sr-gift-accent);
+      outline-offset: 3px;
+    }
+
+    .sr-gift__spark {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: var(--sr-gift-accent);
+      clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+      opacity: .9;
+      pointer-events: none;
+    }
+
+    .sr-gift__spark--a { top: 22px; left: 24px; width: 26px; height: 26px; }
+    .sr-gift__spark--b { top: 46%; right: 20px; }
+    .sr-gift__spark--c { bottom: 26px; left: 30px; width: 14px; height: 14px; opacity: .7; }
+
+    .sr-gift__step {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .sr-gift__step[hidden] {
+      display: none;
+    }
+
+    .sr-gift__step--offer:not([hidden]) {
+      animation: sr-gift-in 280ms ease;
+    }
+
+    .sr-gift__eyebrow {
+      margin: 0 0 6px;
+      color: var(--sr-gift-accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .sr-gift__title {
+      margin: 0;
+      color: inherit;
+      font-family: var(--font-heading--family);
+      font-size: clamp(24px, 6vw, 30px);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .sr-gift__day {
+      margin: 8px 0 0;
+      color: var(--sr-gift-accent);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .sr-gift__box {
+      display: grid;
+      width: min(70%, 240px);
+      margin: 22px 0 26px;
+      place-items: center;
+    }
+
+    .sr-gift__box-svg,
+    .sr-gift__box-img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .sr-gift__box-svg {
+      animation: sr-gift-wiggle 2.6s ease-in-out 1s infinite;
+      transform-origin: 50% 90%;
+    }
+
+    .sr-gift.is-opening .sr-gift__lid {
+      transform: translateY(-26px) rotate(-8deg);
+      transition: transform 260ms ease;
+    }
+
+    .sr-gift__frame {
+      display: block;
+      width: min(100%, 360px);
+      margin: 20px 0 22px;
+      padding: 8px;
+      border-radius: 12px;
+      background: var(--sr-gift-btn-bg);
+      box-shadow: 0 10px 30px rgb(0 0 0 / 0.28);
+    }
+
+    .sr-gift__frame--empty {
+      display: grid;
+      min-height: 220px;
+      padding: 20px;
+      place-items: center;
+      color: var(--sr-gift-btn-text);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .sr-gift__offer-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    .sr-gift__actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .sr-gift__button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: min(100%, 300px);
+      min-height: 48px;
+      padding: 12px 24px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--sr-gift-btn-bg);
+      color: var(--sr-gift-btn-text);
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .sr-gift__button:hover {
+      color: var(--sr-gift-btn-text);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgb(0 0 0 / 0.25);
+    }
+
+    .sr-gift__link,
+    .sr-gift__link:visited {
+      color: var(--sr-gift-text);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    body.sr-gift-is-open {
+      overflow: hidden;
+    }
+
+    @keyframes sr-gift-in {
+      from { opacity: 0; transform: translateY(12px) scale(.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes sr-gift-wiggle {
+      0%, 70%, 100% { transform: rotate(0); }
+      76% { transform: rotate(-4deg); }
+      82% { transform: rotate(4deg); }
+      88% { transform: rotate(-2deg); }
+      94% { transform: rotate(2deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sr-gift[open] .sr-gift__panel,
+      .sr-gift__step--offer:not([hidden]),
+      .sr-gift__box-svg {
+        animation: none;
+      }
+
+      .sr-gift.is-opening .sr-gift__lid {
+        transition: none;
+      }
+    }
+
+    @media screen and (max-width: 749px) {
+      .sr-gift__panel {
+        padding: 40px 20px 26px;
+      }
+
+      .sr-gift__box {
+        margin: 16px 0 20px;
+      }
+    }
+  </style>
+
+  <script>
+    (() => {
+      const AGE_KEY = 'santa-rita-age-gate-accepted';
+
+      const readStore = (store, key) => {
+        try { return window[store].getItem(key); } catch (_e) { return null; }
+      };
+      const writeStore = (store, key, value) => {
+        try { window[store].setItem(key, value); } catch (_e) { /* sin almacenamiento */ }
+      };
+
+      const todayInChile = () => {
+        try {
+          return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago' }).format(new Date());
+        } catch (_e) {
+          return new Date().toISOString().slice(0, 10);
+        }
+      };
+
+      const ageGateDone = () => {
+        const gate = document.querySelector('[data-age-gate]');
+        if (!gate) return true; // popup de edad desactivado o cliente con sesion
+        if (document.body.classList.contains('age-gate-is-open') || !gate.hidden) return false;
+        const expiry = Number.parseInt(readStore('localStorage', AGE_KEY) || readStore('sessionStorage', AGE_KEY) || '0', 10);
+        return expiry > Date.now();
+      };
+
+      const setup = (dialog) => {
+        if (!(dialog instanceof HTMLDialogElement) || dialog.dataset.ready === 'true') return;
+        dialog.dataset.ready = 'true';
+
+        const sectionId = dialog.dataset.sectionId;
+        const key = dialog.dataset.key || 'sr-gift-popup';
+        const frequency = dialog.dataset.frequency || 'day';
+        const delayMs = Math.max(0, Number.parseInt(dialog.dataset.delay || '8', 10)) * 1000;
+        const useIntro = dialog.dataset.intro === 'true';
+        const intro = dialog.querySelector('[data-sr-gift-step="intro"]');
+        const offer = dialog.querySelector('[data-sr-gift-step="offer"]');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const showStep = (name) => {
+          intro.hidden = name !== 'intro';
+          offer.hidden = name !== 'offer';
+          dialog.setAttribute('aria-labelledby', name === 'intro' ? `sr-gift-title-${sectionId}` : `sr-gift-offer-title-${sectionId}`);
+        };
+
+        const open = () => {
+          if (dialog.open || typeof dialog.showModal !== 'function') return;
+          showStep(useIntro ? 'intro' : 'offer');
+          dialog.classList.remove('is-opening');
+          dialog.showModal();
+          document.body.classList.add('sr-gift-is-open');
+          const first = dialog.querySelector(useIntro ? '[data-sr-gift-open]' : '[data-sr-gift-cta], .sr-gift__link');
+          first?.focus();
+        };
+
+        const close = () => {
+          if (dialog.open) dialog.close();
+        };
+
+        dialog.addEventListener('close', () => document.body.classList.remove('sr-gift-is-open'));
+        dialog.querySelector('[data-sr-gift-close]')?.addEventListener('click', close);
+        dialog.addEventListener('click', (event) => {
+          if (event.target === dialog) close();
+        });
+        dialog.querySelector('[data-sr-gift-open]')?.addEventListener('click', () => {
+          dialog.classList.add('is-opening');
+          window.setTimeout(() => {
+            showStep('offer');
+            dialog.querySelector('[data-sr-gift-cta], .sr-gift__link')?.focus();
+          }, reduceMotion ? 0 : 280);
+        });
+
+        // Editor: abrir solo al seleccionar la seccion
+        if (window.Shopify?.designMode) {
+          document.addEventListener('shopify:section:select', (event) => {
+            if (event.detail?.sectionId === sectionId) open();
+          });
+          document.addEventListener('shopify:section:deselect', (event) => {
+            if (event.detail?.sectionId === sectionId) close();
+          });
+          return;
+        }
+
+        // Frecuencia
+        if (frequency === 'day' && readStore('localStorage', key) === todayInChile()) return;
+        if (frequency === 'session' && readStore('sessionStorage', key) === '1') return;
+
+        const markSeen = () => {
+          if (frequency === 'day') writeStore('localStorage', key, todayInChile());
+          if (frequency === 'session') writeStore('sessionStorage', key, '1');
+        };
+
+        // Espera a que el popup de mayoria de edad este aceptado y cerrado, y luego el retraso
+        const waitAgeGate = window.setInterval(() => {
+          if (!ageGateDone()) return;
+          window.clearInterval(waitAgeGate);
+          window.setTimeout(() => {
+            if (document.querySelector('dialog[open]')) return; // otro dialogo abierto: no interrumpir
+            open();
+            markSeen();
+          }, delayMs);
+        }, 500);
+      };
+
+      const init = (root = document) => {
+        root.querySelectorAll('[data-sr-gift]').forEach(setup);
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => init());
+      } else {
+        init();
+      }
+
+      document.addEventListener('shopify:section:load', (event) => init(event.target));
+    })();
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "SR popup regalo del día",
+  "tag": "div",
+  "class": "sr-gift-section",
+  "settings": [
+    { "type": "header", "content": "Funcionamiento" },
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Mostrar el popup",
+      "info": "También se puede ocultar con el ojo de la sección.",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "delay_seconds",
+      "label": "Segundos de espera",
+      "info": "Se cuentan después de aceptar el popup de mayoría de edad (o desde que carga la página, si ya lo había aceptado).",
+      "min": 2,
+      "max": 30,
+      "step": 1,
+      "unit": "s",
+      "default": 8
+    },
+    {
+      "type": "select",
+      "id": "frequency",
+      "label": "Frecuencia",
+      "options": [
+        { "value": "day", "label": "Una vez al día" },
+        { "value": "session", "label": "Una vez por visita" },
+        { "value": "always", "label": "En cada página (solo para pruebas)" }
+      ],
+      "default": "day",
+      "info": "Si cambias la imagen de la oferta o el texto del día, vuelve a aparecer a quienes ya lo vieron."
+    },
+    {
+      "type": "select",
+      "id": "show_on",
+      "label": "Dónde aparece",
+      "options": [
+        { "value": "all", "label": "Todo el sitio" },
+        { "value": "home", "label": "Solo la página de inicio" }
+      ],
+      "default": "all"
+    },
+    {
+      "type": "text",
+      "id": "hide_on_handles",
+      "label": "No mostrar en (handles)",
+      "info": "Páginas, colecciones o productos donde no aparece, separados por coma.",
+      "default": "calendario-de-adviento"
+    },
+    { "type": "header", "content": "Paso 1: regalo cerrado" },
+    {
+      "type": "checkbox",
+      "id": "show_intro",
+      "label": "Mostrar primero el regalo cerrado",
+      "info": "Si lo apagas, el popup abre directo con la oferta del día.",
+      "default": true
+    },
+    { "type": "text", "id": "intro_eyebrow", "label": "Antetítulo", "default": "Navidad Santa Rita" },
+    { "type": "text", "id": "intro_title", "label": "Título", "default": "Calendario de Adviento" },
+    { "type": "text", "id": "intro_day", "label": "Día", "info": "Por ejemplo: Día 16 de 25. Cámbialo cada día.", "default": "Día 16" },
+    {
+      "type": "image_picker",
+      "id": "gift_image",
+      "label": "Imagen del regalo (opcional)",
+      "info": "Si queda vacía, se usa el regalo dibujado en los colores del popup."
+    },
+    { "type": "text", "id": "intro_button", "label": "Botón", "default": "Abre tu regalo" },
+    { "type": "header", "content": "Paso 2: regalo del día" },
+    { "type": "text", "id": "offer_title", "label": "Título", "default": "Disfruta el regalo del día" },
+    {
+      "type": "image_picker",
+      "id": "offer_image",
+      "label": "Paso 2: imagen de la oferta",
+      "info": "La misma imagen de la casilla del día en el calendario (1000 × 1000)."
+    },
+    { "type": "text", "id": "offer_alt", "label": "Descripción de la imagen", "info": "Ej.: Escudo de Casa Real al 45%." },
+    { "type": "url", "id": "offer_link", "label": "Enlace de la oferta" },
+    { "type": "text", "id": "offer_button", "label": "Botón de la oferta", "default": "Ir al regalo del día" },
+    { "type": "text", "id": "calendar_label", "label": "Texto del enlace al calendario", "default": "Ver todo el calendario" },
+    { "type": "url", "id": "calendar_link", "label": "Enlace al calendario", "info": "Si queda vacío, lleva a /pages/calendario-de-adviento." },
+    { "type": "text", "id": "close_label", "label": "Texto del botón cerrar (lectores de pantalla)", "default": "Cerrar" },
+    { "type": "header", "content": "Colores" },
+    { "type": "color", "id": "bg_color", "label": "Fondo", "default": "#621C2E" },
+    { "type": "color", "id": "text_color", "label": "Texto", "default": "#FFFBF6" },
+    { "type": "color", "id": "accent_color", "label": "Acento (estrellas, moño, antetítulo)", "default": "#C9A24B" },
+    { "type": "color", "id": "button_bg", "label": "Fondo del botón y marco de la imagen", "default": "#FFFBF6" },
+    { "type": "color", "id": "button_text", "label": "Texto del botón", "default": "#621C2E" }
+  ],
+  "presets": [
+    { "name": "SR popup regalo del día" }
+  ]
+}
+{% endschema %}
