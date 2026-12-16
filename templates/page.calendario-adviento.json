@@ -102,7 +102,7 @@
             "reveal": true,
             "link": "shopify://collections/saldos-de-exportacion",
             "image_alt": "",
-            "sold_out": false,
+            "sold_out": true,
             "sold_out_label": "Agotado",
             "style": "auto"
           }
@@ -111,8 +111,9 @@
           "type": "day",
           "settings": {
             "number": 16,
-            "reveal": false,
-            "link": "",
+            "image": "shopify://shop_images/vinos-vina-carmen_0da8f6e6-5551-4e00-87b7-fcb78fbf0fd6.webp",
+            "reveal": true,
+            "link": "shopify://collections/vinos-carmen",
             "image_alt": "",
             "sold_out": false,
             "sold_out_label": "Agotado",
