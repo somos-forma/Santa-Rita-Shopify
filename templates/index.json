@@ -63,6 +63,23 @@
             "slide_duration": 5
           }
         },
+        "slide_TAaNDH": {
+          "type": "slide",
+          "name": "Gran chiriquí",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/vino-gran-chiriqui.webp",
+            "image_mobile": "shopify://shop_images/vino-gran-chiriqui_e415c667-2e16-4889-bdec-3829885cbd8a.webp",
+            "video_asset_name": "",
+            "heading": "",
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "banner_link": "shopify://products/vino-tinto-pewen-de-apalta-carmenere",
+            "banner_link_label": "Ver más",
+            "slide_duration": 0
+          }
+        },
         "slide_mdFL9p": {
           "type": "slide",
           "name": "bodega",
@@ -209,6 +226,7 @@
         "slide_FATm4t",
         "slide_rkeWwR",
         "slide_Erk8hq",
+        "slide_TAaNDH",
         "slide_mdFL9p",
         "slide_intro",
         "slide_C9bfHe",
