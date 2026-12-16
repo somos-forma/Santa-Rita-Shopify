@@ -12,24 +12,6 @@
     "santa_rita_banner_slider": {
       "type": "santa-rita-banner-slider",
       "blocks": {
-        "slide_TWGQ3Q": {
-          "type": "slide",
-          "name": "Principal ",
-          "disabled": true,
-          "settings": {
-            "media_type": "image",
-            "video": "shopify://files/videos/Navidad-home-desktop (2)_73659d68-3049-46aa-ac58-13d328f68eca.mp4",
-            "video_mobile": "shopify://files/videos/Navidad-home-desktop (1) (1).mp4",
-            "video_asset_name": "",
-            "heading": "",
-            "text": "",
-            "button_label": "",
-            "button_link": "shopify://collections/ganadores-sro",
-            "banner_link": "shopify://collections/ganadores-sro",
-            "banner_link_label": "Ver más",
-            "slide_duration": 0
-          }
-        },
         "slide_FATm4t": {
           "type": "slide",
           "name": "Video navidad",
@@ -45,6 +27,23 @@
             "banner_link": "shopify://collections/ganadores-sro",
             "banner_link_label": "Ver más",
             "slide_duration": 21
+          }
+        },
+        "slide_rkeWwR": {
+          "type": "slide",
+          "name": "Pewen",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/vino-pewen_dee55977-dc20-426d-be50-b823b7eaf3b7.webp",
+            "image_mobile": "shopify://shop_images/vino-pewen_efb792d7-be2f-4efb-bf8f-7aca5b9f02b4.webp",
+            "video_asset_name": "",
+            "heading": "",
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "banner_link": "shopify://products/vino-tinto-pewen-de-apalta-carmenere",
+            "banner_link_label": "Ver más",
+            "slide_duration": 0
           }
         },
         "slide_Erk8hq": {
@@ -102,6 +101,7 @@
         "slide_C9bfHe": {
           "type": "slide",
           "name": "120 Latas",
+          "disabled": true,
           "settings": {
             "media_type": "video",
             "video": "shopify://files/videos/120-Spriz-Latas.mp4",
@@ -114,6 +114,24 @@
             "banner_link": "shopify://collections/ready-to-drink",
             "banner_link_label": "Ver más",
             "slide_duration": 5
+          }
+        },
+        "slide_TWGQ3Q": {
+          "type": "slide",
+          "name": "Principal ",
+          "disabled": true,
+          "settings": {
+            "media_type": "image",
+            "video": "shopify://files/videos/Navidad-home-desktop (2)_73659d68-3049-46aa-ac58-13d328f68eca.mp4",
+            "video_mobile": "shopify://files/videos/Navidad-home-desktop (1) (1).mp4",
+            "video_asset_name": "",
+            "heading": "",
+            "text": "",
+            "button_label": "",
+            "button_link": "shopify://collections/ganadores-sro",
+            "banner_link": "shopify://collections/ganadores-sro",
+            "banner_link_label": "Ver más",
+            "slide_duration": 0
           }
         },
         "slide_rrczQR": {
@@ -130,24 +148,6 @@
             "button_label": "",
             "button_link": "",
             "banner_link": "shopify://collections/saldos-de-exportacion",
-            "banner_link_label": "Ver más",
-            "slide_duration": 0
-          }
-        },
-        "slide_rkeWwR": {
-          "type": "slide",
-          "name": "Medalla Real",
-          "disabled": true,
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/Medalla_Real_Reserva.webp",
-            "image_mobile": "shopify://shop_images/Medalla_Real_Reserva_803171f1-0fdd-4f49-b53c-94e0ef749c70.webp",
-            "video_asset_name": "",
-            "heading": "",
-            "text": "",
-            "button_label": "",
-            "button_link": "",
-            "banner_link": "shopify://collections/vinos-medalla-real",
             "banner_link_label": "Ver más",
             "slide_duration": 0
           }
@@ -206,14 +206,14 @@
         }
       },
       "block_order": [
-        "slide_TWGQ3Q",
         "slide_FATm4t",
+        "slide_rkeWwR",
         "slide_Erk8hq",
         "slide_mdFL9p",
         "slide_intro",
         "slide_C9bfHe",
+        "slide_TWGQ3Q",
         "slide_rrczQR",
-        "slide_rkeWwR",
         "slide_FKmYi9",
         "slide_JzbzGd",
         "slide_CTczBP"
