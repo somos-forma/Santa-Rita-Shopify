@@ -381,11 +381,62 @@
               </select>
             </div>
 
+            {% unless is_free_tour or section.settings.show_coupon_field == false %}
+              {% comment %}
+                Cupón opcional: solo se valida al presionar "Aplicar" (o Enter). El precio siempre sale del quote del backend.
+              {% endcomment %}
+              <div class="santa-rita-tour-detail__coupon" data-tour-coupon>
+                <div class="santa-rita-tour-detail__coupon-row">
+                  <div class="santa-rita-tour-detail__field">
+                    <label for="TourCoupon-{{ section.id }}">{{ section.settings.coupon_label | default: 'Código de cupón' }}</label>
+                    <input
+                      id="TourCoupon-{{ section.id }}"
+                      class="santa-rita-tour-detail__coupon-input"
+                      type="text"
+                      name="coupon"
+                      maxlength="40"
+                      autocomplete="off"
+                      autocapitalize="characters"
+                      spellcheck="false"
+                      aria-describedby="TourCouponMessage-{{ section.id }}"
+                      data-tour-coupon-input
+                    >
+                  </div>
+
+                  <button type="button" class="santa-rita-tour-detail__coupon-button" data-tour-coupon-apply disabled>
+                    Aplicar
+                  </button>
+                  <button type="button" class="santa-rita-tour-detail__coupon-button" data-tour-coupon-remove hidden>
+                    Quitar
+                  </button>
+                </div>
+
+                <p
+                  id="TourCouponMessage-{{ section.id }}"
+                  class="santa-rita-tour-detail__coupon-message"
+                  role="status"
+                  data-tour-coupon-message
+                  hidden
+                ></p>
+              </div>
+            {% endunless %}
+
             {% if section.settings.reserve_note != blank %}
               <p class="santa-rita-tour-detail__reserve-note">{{ section.settings.reserve_note }}</p>
             {% endif %}
 
             <p class="santa-rita-tour-detail__message" data-tour-message hidden></p>
+
+            <div class="santa-rita-tour-detail__breakdown" data-tour-breakdown hidden>
+              <div class="santa-rita-tour-detail__breakdown-row" data-tour-regular-row>
+                <span>Precio regular</span>
+                <s data-tour-regular-total></s>
+              </div>
+              <div class="santa-rita-tour-detail__breakdown-row santa-rita-tour-detail__breakdown-row--discount">
+                <span data-tour-discount-label></span>
+                <span data-tour-discount-amount></span>
+              </div>
+            </div>
 
             <div class="santa-rita-tour-detail__total">
               <span>{{ section.settings.total_label }}</span>
@@ -608,11 +659,27 @@
           this.modalDialog = this.querySelector('.santa-rita-tour-detail__modal-dialog');
           this.modalSubmitButton = this.querySelector('[data-tour-modal-submit]');
           this.modalCloseButtons = Array.from(this.querySelectorAll('[data-tour-modal-close]'));
+          this.couponInput = this.querySelector('[data-tour-coupon-input]');
+          this.couponApplyButton = this.querySelector('[data-tour-coupon-apply]');
+          this.couponRemoveButton = this.querySelector('[data-tour-coupon-remove]');
+          this.couponMessageElement = this.querySelector('[data-tour-coupon-message]');
+          this.breakdownElement = this.querySelector('[data-tour-breakdown]');
+          this.regularRowElement = this.querySelector('[data-tour-regular-row]');
+          this.regularTotalElement = this.querySelector('[data-tour-regular-total]');
+          this.discountLabelElement = this.querySelector('[data-tour-discount-label]');
+          this.discountAmountElement = this.querySelector('[data-tour-discount-amount]');
           this.priceCents = Number(this.dataset.priceCents || 0);
           this.currency = this.dataset.priceCurrency || 'CLP';
           this.apiBase = '/apps/santa-rita/tours';
           this.availabilityTimer = null;
           this.availabilityRequestId = 0;
+          // Lo comparten availability y price: solo el quote más reciente se muestra.
+          this.quoteRequestId = 0;
+          this.quotePending = false;
+          this.hoursAvailable = false;
+          this.couponCode = '';
+          this.couponLoading = false;
+          this.couponBusyRetries = 2;
           this.nonce = '';
           this.nonceExpiresAt = '';
           this.rules = null;
@@ -632,6 +699,16 @@
             button.addEventListener('click', () => this.closeModal());
           });
           this.form?.addEventListener('submit', (event) => this.handleSubmit(event));
+          this.couponApplyButton?.addEventListener('click', () => this.applyCoupon());
+          this.couponRemoveButton?.addEventListener('click', () => this.removeCoupon());
+          this.couponInput?.addEventListener('input', () => this.refreshCouponButtons());
+          this.couponInput?.addEventListener('keydown', (event) => {
+            if (event.key !== 'Enter') return;
+
+            // Evita el envío implícito del formulario (abriría el modal).
+            event.preventDefault();
+            this.applyCoupon();
+          });
           this.addEventListener('keydown', (event) => {
             if (event.key === 'Escape') this.closeModal();
           });
@@ -788,69 +865,284 @@
             return;
           }
 
-          this.totalElement.textContent = new Intl.NumberFormat('es-CL', {
+          this.totalElement.textContent = this.formatMoney(total);
+        }
+
+        formatMoney(value) {
+          return new Intl.NumberFormat('es-CL', {
             style: 'currency',
             currency: this.currency,
             maximumFractionDigits: 0
-          }).format(total);
+          }).format(value);
         }
 
         scheduleAvailability() {
           window.clearTimeout(this.availabilityTimer);
+          this.hoursAvailable = false;
           this.setSubmitEnabled(false);
 
           this.availabilityTimer = window.setTimeout(() => this.loadAvailability(), 250);
         }
 
-        async loadAvailability() {
-          const date = this.calendarInput?.value || '';
-          const language = this.languageInput?.value || '';
-          const adults = this.adultsInput?.value || '0';
-          const children = this.childrenInput?.value || '0';
+        beginQuote() {
+          this.quotePending = true;
+          return ++this.quoteRequestId;
+        }
 
-          if (!this.tourHandle || !language || !date) {
+        endQuote(quoteRequestId) {
+          if (quoteRequestId !== this.quoteRequestId) return;
+
+          this.quotePending = false;
+          this.refreshSubmitState();
+        }
+
+        refreshSubmitState() {
+          this.setSubmitEnabled(this.hoursAvailable && !this.quotePending);
+        }
+
+        getQuoteParams() {
+          return {
+            tour: this.tourHandle,
+            date: this.calendarInput?.value || '',
+            adults: this.adultsInput?.value || '0',
+            children: this.childrenInput?.value || '0'
+          };
+        }
+
+        async loadAvailability() {
+          const { tour, date, adults, children } = this.getQuoteParams();
+          const language = this.languageInput?.value || '';
+
+          if (!tour || !language || !date) {
+            this.quoteRequestId += 1;
+            this.quotePending = false;
+            this.hoursAvailable = false;
             this.setTimeOptions([], 'Selecciona fecha');
-            this.updateTotal(0);
+            this.applyQuote(null);
+            this.refreshSubmitState();
             return;
           }
 
           const requestId = ++this.availabilityRequestId;
+          const quoteRequestId = this.beginQuote();
 
           try {
             this.setTimeOptions([], 'Cargando...');
 
             const params = new URLSearchParams({
-              tour: this.tourHandle,
+              tour,
               language,
               date,
               adults,
               children
             });
+            if (this.couponCode) params.set('coupon', this.couponCode);
+
             const data = await this.callTours(`availability?${params.toString()}`);
 
             if (requestId !== this.availabilityRequestId) return;
 
-            this.quote = data.quote || null;
-            this.updateTotal(this.quote?.total || 0);
+            if (quoteRequestId === this.quoteRequestId) this.applyQuote(data.quote || null);
 
             if (data.party && data.party.ok === false) {
+              this.hoursAvailable = false;
               this.setTimeOptions([], 'Sin horarios');
               this.showMessage(this.getPartyMessage(data.party.reason));
-              this.setSubmitEnabled(false);
               return;
             }
 
-            this.setTimeOptions(data.hours || [], 'Sin horarios');
-            this.showMessage((data.hours || []).length > 0 ? '' : 'No hay horarios disponibles para esta fecha.');
-            this.setSubmitEnabled((data.hours || []).length > 0);
+            const hours = data.hours || [];
+            this.hoursAvailable = hours.length > 0;
+            this.setTimeOptions(hours, 'Sin horarios');
+            this.showMessage(hours.length > 0 ? '' : 'No hay horarios disponibles para esta fecha.');
           } catch (error) {
             if (requestId !== this.availabilityRequestId) return;
 
+            this.hoursAvailable = false;
             this.setTimeOptions([], 'Sin horarios');
-            this.updateTotal(0);
+            if (quoteRequestId === this.quoteRequestId) this.applyQuote(null);
             this.showMessage(error.message);
-            this.setSubmitEnabled(false);
+          } finally {
+            this.endQuote(quoteRequestId);
+            this.refreshSubmitState();
           }
+        }
+
+        /**
+         * Recotiza solo el precio (sin tocar horarios) al aplicar o quitar un cupón.
+         * Si aún no hay fecha, la próxima consulta de availability llevará el cupón.
+         */
+        async requote() {
+          const { tour, date, adults, children } = this.getQuoteParams();
+
+          if (!tour || !date) {
+            this.renderCouponState(this.quote);
+            return;
+          }
+
+          const quoteRequestId = this.beginQuote();
+          this.refreshSubmitState();
+          this.setCouponLoading(true);
+
+          try {
+            const params = new URLSearchParams({ tour, date, adults, children });
+            if (this.couponCode) params.set('coupon', this.couponCode);
+
+            const quote = await this.callTours(`price?${params.toString()}`);
+
+            if (quoteRequestId !== this.quoteRequestId) return;
+
+            this.applyQuote(quote || null);
+          } catch (error) {
+            if (quoteRequestId !== this.quoteRequestId) return;
+
+            this.showCouponMessage(error.message, 'error');
+          } finally {
+            if (quoteRequestId === this.quoteRequestId) this.setCouponLoading(false);
+            this.endQuote(quoteRequestId);
+          }
+        }
+
+        applyQuote(quote) {
+          this.quote = quote;
+          this.updateTotal(quote?.total || 0);
+          this.renderBreakdown(quote);
+          this.renderCouponState(quote);
+        }
+
+        renderBreakdown(quote) {
+          if (!this.breakdownElement) return;
+
+          const discount = Number(quote?.discount || 0);
+
+          if (!quote || discount <= 0) {
+            this.breakdownElement.hidden = true;
+            return;
+          }
+
+          const regularTotal = Number(quote.regularTotal || 0);
+
+          if (this.regularRowElement) this.regularRowElement.hidden = regularTotal <= 0;
+          if (this.regularTotalElement) this.regularTotalElement.textContent = this.formatMoney(regularTotal);
+          if (this.discountLabelElement) this.discountLabelElement.textContent = this.getDiscountLabel(quote);
+          if (this.discountAmountElement) this.discountAmountElement.textContent = `-${this.formatMoney(discount)}`;
+
+          this.breakdownElement.hidden = false;
+        }
+
+        getDiscountLabel(quote) {
+          if (quote.discountSource === 'coupon') {
+            const coupon = quote.coupon || {};
+            const code = coupon.code || this.couponCode;
+            const percent = coupon.percent ? ` (${coupon.percent}%)` : '';
+
+            return `Cupón ${code}${percent}`;
+          }
+
+          if (quote.discountSource === 'promo') return 'Descuento promoción';
+
+          return 'Descuento';
+        }
+
+        renderCouponState(quote) {
+          const coupon = quote?.coupon;
+
+          if (!this.couponCode || !coupon) {
+            this.showCouponMessage('', null);
+            return;
+          }
+
+          if (coupon.applied) {
+            const percent = coupon.percent ? ` (${coupon.percent}%)` : '';
+            this.showCouponMessage(`Cupón ${coupon.code || this.couponCode} aplicado${percent}`, 'success');
+            return;
+          }
+
+          if (coupon.valid === false) {
+            this.showCouponMessage(coupon.message, 'error');
+            return;
+          }
+
+          if (coupon.reason === 'coupon_promo_better') {
+            this.showCouponMessage(coupon.message, 'warning');
+            return;
+          }
+
+          // valid sin aplicar y sin reason: todavía no hay personas elegidas.
+          this.showCouponMessage('', null);
+        }
+
+        normalizeCoupon(value) {
+          return String(value || '').replace(/\s+/g, '').toUpperCase();
+        }
+
+        applyCoupon() {
+          if (!this.couponInput) return;
+
+          const code = this.normalizeCoupon(this.couponInput.value);
+
+          if (!code) {
+            this.couponInput.focus();
+            return;
+          }
+
+          this.couponInput.value = code;
+          this.couponCode = code;
+          this.showCouponMessage('', null);
+          this.refreshCouponButtons();
+          if (!this.couponRemoveButton?.hidden) this.couponRemoveButton.focus();
+          this.requote();
+        }
+
+        removeCoupon() {
+          this.couponCode = '';
+          if (this.couponInput) this.couponInput.value = '';
+          this.showCouponMessage('', null);
+          this.refreshCouponButtons();
+          this.couponInput?.focus();
+          this.requote();
+        }
+
+        refreshCouponButtons() {
+          const typedCode = this.normalizeCoupon(this.couponInput?.value);
+          // "Quitar" mientras el input muestre el cupón aplicado (o esté vacío); "Aplicar" si escribe otro.
+          const showRemove = Boolean(this.couponCode) && (typedCode === this.couponCode || typedCode === '');
+
+          if (this.couponApplyButton) {
+            this.couponApplyButton.hidden = showRemove;
+            this.couponApplyButton.disabled = !typedCode;
+          }
+
+          if (this.couponRemoveButton) this.couponRemoveButton.hidden = !showRemove;
+        }
+
+        setCouponLoading(loading) {
+          this.couponLoading = loading;
+          this.couponMessageElement?.closest('[data-tour-coupon]')?.setAttribute('aria-busy', String(loading));
+        }
+
+        showCouponMessage(message, tone) {
+          if (this.couponInput) {
+            if (tone === 'error' && message) {
+              this.couponInput.setAttribute('aria-invalid', 'true');
+            } else {
+              this.couponInput.removeAttribute('aria-invalid');
+            }
+          }
+
+          if (!this.couponMessageElement) return;
+
+          this.couponMessageElement.textContent = message || '';
+          this.couponMessageElement.dataset.tone = message ? tone || '' : '';
+          this.couponMessageElement.hidden = !message;
+        }
+
+        getCouponForCreate() {
+          const coupon = this.quote?.coupon;
+
+          if (!this.couponCode || !coupon || coupon.valid !== true) return '';
+
+          return coupon.code || this.couponCode;
         }
 
         setTimeOptions(hours, emptyLabel) {
@@ -893,6 +1185,10 @@
             return;
           }
 
+          await this.submitReservation();
+        }
+
+        async submitReservation(attempt = 0) {
           try {
             this.setSubmitEnabled(false);
             this.setModalSubmitEnabled(false);
@@ -911,6 +1207,8 @@
               nationalityId: Number(this.nationalityInput?.value || 1),
               nonce: this.nonce
             };
+            const coupon = this.getCouponForCreate();
+            if (coupon) payload.coupon = coupon;
 
             this.debugLog('create payload', {
               ...payload,
@@ -929,6 +1227,18 @@
           } catch (error) {
             this.debugError('create failed', error);
 
+            // En los errores de cupón el nonce NO se consumió: se reintenta con el mismo.
+            if (error.code === 'coupon_busy' && attempt < this.couponBusyRetries) {
+              this.showModalMessage(error.message || 'Estamos procesando otra solicitud. Reintentando...');
+              await this.wait(3000);
+              return this.submitReservation(attempt + 1);
+            }
+
+            if (['coupon_invalid', 'coupon_expired', 'coupon_not_applicable', 'coupon_used'].includes(error.code)) {
+              this.handleCouponCreateError(error);
+              return;
+            }
+
             if (error.code === 'invalid_nonce' || error.code === 'request_expired' || error.code === 'payment_error') {
               await this.refreshNonce();
             }
@@ -937,6 +1247,30 @@
             this.setSubmitEnabled(!this.timeInput?.disabled && Boolean(this.timeInput?.value));
             this.setModalSubmitEnabled(true);
           }
+        }
+
+        handleCouponCreateError(error) {
+          const message = error.message || 'No pudimos aplicar el cupón.';
+
+          this.setModalSubmitEnabled(true);
+          this.showCouponMessage(message, 'error');
+
+          if (error.code === 'coupon_used') {
+            // Depende del correo: puede cambiarlo en el modal o cerrar y quitar el cupón.
+            this.showModalMessage(message);
+            this.refreshSubmitState();
+            return;
+          }
+
+          // El cupón ya no sirve: se cierra el modal y se recotiza para mostrar el precio real antes de reenviar.
+          this.showModalMessage('');
+          this.closeModal();
+          this.couponInput?.focus();
+          this.requote();
+        }
+
+        wait(ms) {
+          return new Promise((resolve) => window.setTimeout(resolve, ms));
         }
 
         async refreshNonceIfNeeded() {
@@ -1707,6 +2041,100 @@ box-shadow: 0px 2px 2px 0px #8C1A3E0D;
     display: none;
   }
 
+  .santa-rita-tour-detail__coupon {
+    display: grid;
+    gap: 6px;
+  }
+
+  .santa-rita-tour-detail__coupon-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .santa-rita-tour-detail__field .santa-rita-tour-detail__coupon-input {
+    text-transform: uppercase;
+  }
+
+  .santa-rita-tour-detail__coupon-button {
+    min-width: 76px;
+    min-height: 41px;
+    cursor: pointer;
+    border: 1px solid #8c1a3e;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #8c1a3e;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding-inline: 14px;
+  }
+
+  .santa-rita-tour-detail__coupon-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.62;
+  }
+
+  .santa-rita-tour-detail__coupon-button[hidden],
+  .santa-rita-tour-detail__coupon-message[hidden] {
+    display: none;
+  }
+
+  .santa-rita-tour-detail__coupon-message {
+    margin: 0;
+    color: #6e5a61;
+    font-size: 12px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .santa-rita-tour-detail__coupon-message[data-tone='success'] {
+    color: #2e6b3a;
+  }
+
+  .santa-rita-tour-detail__coupon-message[data-tone='warning'] {
+    color: #7a5200;
+  }
+
+  .santa-rita-tour-detail__coupon-message[data-tone='error'] {
+    color: #b3261e;
+  }
+
+  .santa-rita-tour-detail__field .santa-rita-tour-detail__coupon-input[aria-invalid='true'] {
+    border-color: #b3261e;
+  }
+
+  .santa-rita-tour-detail__breakdown {
+    display: grid;
+    gap: 4px;
+    padding-top: 8px;
+    color: #6e5a61;
+    font-size: 14px;
+  }
+
+  .santa-rita-tour-detail__breakdown[hidden],
+  .santa-rita-tour-detail__breakdown-row[hidden] {
+    display: none;
+  }
+
+  .santa-rita-tour-detail__breakdown-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .santa-rita-tour-detail__breakdown-row span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .santa-rita-tour-detail__breakdown-row--discount {
+    color: #2e6b3a;
+    font-weight: 600;
+  }
+
   .santa-rita-tour-detail__modal[hidden] {
     display: none;
   }
@@ -2116,8 +2544,14 @@ box-shadow: 0px 2px 2px 0px #8C1A3E0D;
     }
 
     .santa-rita-tour-detail__total,
-    .santa-rita-tour-detail__total strong {
+    .santa-rita-tour-detail__total strong,
+    .santa-rita-tour-detail__breakdown {
       font-size: 12px;
+    }
+
+    .santa-rita-tour-detail__coupon-button {
+      min-height: 35px;
+      font-size: 11px;
     }
 
     iframe[id*='chat' i],
@@ -2504,6 +2938,20 @@ box-shadow: 0px 2px 2px 0px #8C1A3E0D;
       "label": "Idiomas por defecto",
       "default": "Espanol, Ingles, Frances, Portugues",
       "info": "Separados por coma."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_coupon_field",
+      "label": "Mostrar campo cupón de descuento",
+      "info": "Los cupones se crean en la app (Tours → Cupones). No se muestra en tours gratuitos.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "coupon_label",
+      "label": "Etiqueta cupón",
+      "default": "Código de cupón",
+      "visible_if": "{{ section.settings.show_coupon_field }}"
     },
     {
       "type": "text",
