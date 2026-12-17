@@ -27,9 +27,30 @@
         "social_instagram"
       ],
       "settings": {}
+    },
+    "santa_rita_gift_popup": {
+      "type": "santa-rita-gift-popup",
+      "name": "Popup regalo del día",
+      "settings": {
+        "enabled": true,
+        "delay_seconds": 8,
+        "frequency": "day",
+        "show_on": "all",
+        "hide_on_handles": "calendario-de-adviento",
+        "show_intro": true,
+        "intro_eyebrow": "Navidad Santa Rita",
+        "intro_title": "Calendario de Adviento",
+        "intro_day": "Día 16",
+        "intro_button": "Abre tu regalo",
+        "offer_title": "Disfruta el regalo del día",
+        "offer_button": "Ir al regalo del día",
+        "calendar_label": "Ver todo el calendario",
+        "calendar_link": "shopify://pages/calendario-de-adviento"
+      }
     }
   },
   "order": [
-    "santa_rita_footer"
+    "santa_rita_footer",
+    "santa_rita_gift_popup"
   ]
 }

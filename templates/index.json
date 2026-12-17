@@ -17,8 +17,8 @@
           "name": "Video navidad",
           "settings": {
             "media_type": "video",
-            "video": "shopify://files/videos/Navidad-home-desktop (1).mp4",
-            "video_mobile": "shopify://files/videos/vinos-navidad (1).mp4",
+            "video": "shopify://files/videos/Navidad-home-desktop (2)_73659d68-3049-46aa-ac58-13d328f68eca.mp4",
+            "video_mobile": "shopify://files/videos/Navidad-home-desktop (1) (1).mp4",
             "video_asset_name": "",
             "heading": "",
             "text": "",
@@ -26,7 +26,24 @@
             "button_link": "",
             "banner_link": "shopify://collections/ganadores-sro",
             "banner_link_label": "Ver más",
-            "slide_duration": 22
+            "slide_duration": 21
+          }
+        },
+        "slide_rkeWwR": {
+          "type": "slide",
+          "name": "Pewen",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/vino-pewen_dee55977-dc20-426d-be50-b823b7eaf3b7.webp",
+            "image_mobile": "shopify://shop_images/vino-pewen_efb792d7-be2f-4efb-bf8f-7aca5b9f02b4.webp",
+            "video_asset_name": "",
+            "heading": "",
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "banner_link": "shopify://products/vino-tinto-pewen-de-apalta-carmenere",
+            "banner_link_label": "Ver más",
+            "slide_duration": 0
           }
         },
         "slide_Erk8hq": {
@@ -46,36 +63,19 @@
             "slide_duration": 5
           }
         },
-        "slide_mdFL9p": {
+        "slide_TAaNDH": {
           "type": "slide",
+          "name": "Gran chiriquí",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/venta-de-bodega_1.webp",
-            "image_mobile": "shopify://shop_images/venta-de-bodega.webp",
+            "image": "shopify://shop_images/vino-gran-chiriqui.webp",
+            "image_mobile": "shopify://shop_images/vino-gran-chiriqui_e415c667-2e16-4889-bdec-3829885cbd8a.webp",
             "video_asset_name": "",
             "heading": "",
             "text": "",
             "button_label": "",
             "button_link": "",
-            "banner_link": "",
-            "banner_link_label": "Ver más",
-            "slide_duration": 5
-          }
-        },
-        "slide_intro": {
-          "type": "slide",
-          "name": "test black",
-          "disabled": true,
-          "settings": {
-            "media_type": "video",
-            "video": "shopify://files/videos/vino-escudo-amaranta-medalla.mp4",
-            "video_mobile": "shopify://files/videos/vino-escudo--amaranta-medalla.mp4",
-            "video_asset_name": "",
-            "heading": "",
-            "text": "",
-            "button_label": "",
-            "button_link": "shopify://collections/all",
-            "banner_link": "shopify://collections/ofertas",
+            "banner_link": "shopify://products/gran-chiriqui-chardonnay-2025-750cc",
             "banner_link_label": "Ver más",
             "slide_duration": 0
           }
@@ -83,6 +83,7 @@
         "slide_C9bfHe": {
           "type": "slide",
           "name": "120 Latas",
+          "disabled": true,
           "settings": {
             "media_type": "video",
             "video": "shopify://files/videos/120-Spriz-Latas.mp4",
@@ -95,6 +96,24 @@
             "banner_link": "shopify://collections/ready-to-drink",
             "banner_link_label": "Ver más",
             "slide_duration": 5
+          }
+        },
+        "slide_TWGQ3Q": {
+          "type": "slide",
+          "name": "Principal ",
+          "disabled": true,
+          "settings": {
+            "media_type": "image",
+            "video": "shopify://files/videos/Navidad-home-desktop (2)_73659d68-3049-46aa-ac58-13d328f68eca.mp4",
+            "video_mobile": "shopify://files/videos/Navidad-home-desktop (1) (1).mp4",
+            "video_asset_name": "",
+            "heading": "",
+            "text": "",
+            "button_label": "",
+            "button_link": "shopify://collections/ganadores-sro",
+            "banner_link": "shopify://collections/ganadores-sro",
+            "banner_link_label": "Ver más",
+            "slide_duration": 0
           }
         },
         "slide_rrczQR": {
@@ -115,42 +134,6 @@
             "slide_duration": 0
           }
         },
-        "slide_rkeWwR": {
-          "type": "slide",
-          "name": "Medalla Real",
-          "disabled": true,
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/Medalla_Real_Reserva.webp",
-            "image_mobile": "shopify://shop_images/Medalla_Real_Reserva_803171f1-0fdd-4f49-b53c-94e0ef749c70.webp",
-            "video_asset_name": "",
-            "heading": "",
-            "text": "",
-            "button_label": "",
-            "button_link": "",
-            "banner_link": "shopify://collections/vinos-medalla-real",
-            "banner_link_label": "Ver más",
-            "slide_duration": 0
-          }
-        },
-        "slide_FKmYi9": {
-          "type": "slide",
-          "name": "Amaranta",
-          "disabled": true,
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/Espumante_Amaranta.webp",
-            "image_mobile": "shopify://shop_images/Espumante_Amaranta_76c89438-c481-4733-b3a7-e669a5d5e691.webp",
-            "video_asset_name": "",
-            "heading": "",
-            "text": "",
-            "button_label": "",
-            "button_link": "",
-            "banner_link": "shopify://collections/ganadores-sro",
-            "banner_link_label": "Ver más",
-            "slide_duration": 0
-          }
-        },
         "slide_JzbzGd": {
           "type": "slide",
           "name": "forbes",
@@ -166,37 +149,17 @@
             "banner_link_label": "Ver más",
             "slide_duration": 0
           }
-        },
-        "slide_CTczBP": {
-          "type": "slide",
-          "name": "Escudo CR",
-          "disabled": true,
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/Escudo_de_Casa_Real_1.webp",
-            "image_mobile": "shopify://shop_images/Escudo_de_Casa_Real_2.webp",
-            "video_asset_name": "",
-            "heading": "",
-            "text": "",
-            "button_label": "",
-            "button_link": "",
-            "banner_link": "shopify://collections/vinos-escudo-de-casa-real",
-            "banner_link_label": "Ver más",
-            "slide_duration": 0
-          }
         }
       },
       "block_order": [
         "slide_FATm4t",
-        "slide_Erk8hq",
-        "slide_mdFL9p",
-        "slide_intro",
-        "slide_C9bfHe",
-        "slide_rrczQR",
         "slide_rkeWwR",
-        "slide_FKmYi9",
-        "slide_JzbzGd",
-        "slide_CTczBP"
+        "slide_Erk8hq",
+        "slide_TAaNDH",
+        "slide_C9bfHe",
+        "slide_TWGQ3Q",
+        "slide_rrczQR",
+        "slide_JzbzGd"
       ],
       "name": "Banner",
       "settings": {
@@ -1169,11 +1132,11 @@
         "text": "Descubre etiquetas que reflejan excelencia, carácter y distinción.",
         "products": [
           "vino-tinto-pewen-de-apalta-carmenere",
+          "vino-floresta-carmenere-2025-750cc",
           "vino-tinto-floresta-cabernet-franc",
           "vino-tinto-floresta-cabernet-sauvignon",
           "vino-blanco-floresta-chardonnay",
           "vino-blanco-floresta-field-blend",
-          "vino-blanco-floresta-sauvignon-blanc",
           "vino-tinto-carmen-triple-c-red-blend",
           "vino-tinto-carmen-delanz-cabernet-sauvignon-alto-jahuel",
           "vino-carmen-delanz-carmenere-apalta-2024-750cc",
