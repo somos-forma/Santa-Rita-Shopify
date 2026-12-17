@@ -83,6 +83,7 @@
         "slide_mdFL9p": {
           "type": "slide",
           "name": "bodega",
+          "disabled": true,
           "settings": {
             "media_type": "image",
             "image": "shopify://shop_images/venta-de-bodega_1.webp",
