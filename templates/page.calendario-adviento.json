@@ -124,8 +124,9 @@
           "type": "day",
           "settings": {
             "number": 17,
+            "image": "shopify://shop_images/vinos-carmen-frida-kahlo.webp",
             "reveal": false,
-            "link": "",
+            "link": "shopify://collections/vinos-carmen-frida-kahlo",
             "image_alt": "",
             "sold_out": false,
             "sold_out_label": "Agotado",
