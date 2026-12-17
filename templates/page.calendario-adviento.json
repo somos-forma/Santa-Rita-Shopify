@@ -137,6 +137,7 @@
           "type": "day",
           "settings": {
             "number": 18,
+            "image": "shopify://shop_images/espumantes-amaranta-frida.webp",
             "reveal": false,
             "link": "",
             "image_alt": "",
