@@ -80,6 +80,23 @@
             "slide_duration": 0
           }
         },
+        "slide_UJ4LEy": {
+          "type": "slide",
+          "name": "Carmen Do",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/vino-carme-do.webp",
+            "image_mobile": "shopify://shop_images/vino-carmen-do.webp",
+            "video_asset_name": "",
+            "heading": "",
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "banner_link": "shopify://products/vino-tinto-carmen-do-matorral-chileno-red-blend",
+            "banner_link_label": "Ver más",
+            "slide_duration": 0
+          }
+        },
         "slide_C9bfHe": {
           "type": "slide",
           "name": "120 Latas",
@@ -156,6 +173,7 @@
         "slide_rkeWwR",
         "slide_Erk8hq",
         "slide_TAaNDH",
+        "slide_UJ4LEy",
         "slide_C9bfHe",
         "slide_TWGQ3Q",
         "slide_rrczQR",
