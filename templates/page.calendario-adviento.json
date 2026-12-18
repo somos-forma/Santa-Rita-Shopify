@@ -128,7 +128,7 @@
             "reveal": true,
             "link": "shopify://collections/vinos-carmen-frida-kahlo",
             "image_alt": "",
-            "sold_out": false,
+            "sold_out": true,
             "sold_out_label": "Agotado",
             "style": "auto"
           }
@@ -138,7 +138,7 @@
           "settings": {
             "number": 18,
             "image": "shopify://shop_images/espumantes-amaranta-frida.webp",
-            "reveal": false,
+            "reveal": true,
             "link": "shopify://collections/espumantes",
             "image_alt": "",
             "sold_out": false,
