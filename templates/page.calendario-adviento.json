@@ -150,8 +150,9 @@
           "type": "day",
           "settings": {
             "number": 21,
-            "reveal": false,
-            "link": "",
+            "image": "shopify://shop_images/escudo-de-casa-real_927d806f-088d-40b3-9b5f-14f190ee74b2.webp",
+            "reveal": true,
+            "link": "shopify://collections/vinos-escudo-de-casa-real",
             "image_alt": "",
             "sold_out": false,
             "sold_out_label": "Agotado",
