@@ -233,6 +233,7 @@
       "block_order": [
         "gsc_countdown_timer_countdown_JMMdnK"
       ],
+      "name": "Contador eventos",
       "settings": {
         "content_direction": "row",
         "vertical_on_mobile": true,
