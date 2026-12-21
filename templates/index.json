@@ -12,9 +12,27 @@
     "santa_rita_banner_slider": {
       "type": "santa-rita-banner-slider",
       "blocks": {
+        "slide_hU4zfA": {
+          "type": "slide",
+          "name": "Venta nocturna",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/vinos-venta-nocturna_2.webp",
+            "image_mobile": "shopify://shop_images/vinos-venta-nocturna_3.webp",
+            "video_asset_name": "",
+            "heading": "",
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "banner_link": "shopify://collections/ganadores-sro",
+            "banner_link_label": "Ver más",
+            "slide_duration": 0
+          }
+        },
         "slide_FATm4t": {
           "type": "slide",
           "name": "Video navidad",
+          "disabled": true,
           "settings": {
             "media_type": "video",
             "video": "shopify://files/videos/Navidad-home-desktop (2)_73659d68-3049-46aa-ac58-13d328f68eca.mp4",
@@ -169,6 +187,7 @@
         }
       },
       "block_order": [
+        "slide_hU4zfA",
         "slide_FATm4t",
         "slide_rkeWwR",
         "slide_Erk8hq",
@@ -201,6 +220,48 @@
         "button_text_color": "#ffffff"
       }
     },
+    "1797874750119953df": {
+      "type": "_blocks",
+      "blocks": {
+        "gsc_countdown_timer_countdown_JMMdnK": {
+          "type": "shopify://apps/gsc-countdown-timer/blocks/countdown/58dc5b1b-43d2-4209-b1f3-52aff31643ed",
+          "settings": {
+            "widget_id": "GSC-INLINE-BAR-WAcoLUFXpSMb"
+          }
+        }
+      },
+      "block_order": [
+        "gsc_countdown_timer_countdown_JMMdnK"
+      ],
+      "name": "Contador eventos",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "center",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "scheme-crema-sr",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
     "santa_rita_best_sellers": {
       "type": "santa-rita-best-sellers",
       "name": "Video navidad",
@@ -211,9 +272,9 @@
         "products": [],
         "collection": "ganadores-sro",
         "max_products": 12,
-        "padding_top": 64,
+        "padding_top": 24,
         "padding_bottom": 64,
-        "padding_top_mobile": 42,
+        "padding_top_mobile": 20,
         "padding_bottom_mobile": 48,
         "autoplay": true,
         "autoplay_speed": 5,
@@ -1445,6 +1506,7 @@
   },
   "order": [
     "santa_rita_banner_slider",
+    "1797874750119953df",
     "santa_rita_best_sellers",
     "santa_rita_image_banner_adviento",
     "santa_rita_awards_slider_dPzpD7",
