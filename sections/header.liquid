@@ -279,13 +279,39 @@
 
 <script type="application/ld+json">
   {
-    "@context": "http://schema.org",
-    "@type": "Organization",
+    "@context": "https://schema.org",
+    "@type": ["Organization", "OnlineStore"],
+    "@id": {{ request.origin | append: routes.root_url | append: '#organization' | json }},
     "name": {{ shop.name | json }},
+    "alternateName": "Tienda Santa Rita",
+    "description": "Tienda online oficial de Viña Santa Rita: vinos, espumantes, destilados y cervezas con despacho en Chile.",
+    "url": {{ request.origin | append: routes.root_url | json }},
     {% if settings.logo %}
       "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
     {% endif %}
-    "url": {{ request.origin | append: page.url | json }}
+    "sameAs": ["https://www.instagram.com/santaritaonline_cl/"],
+    "areaServed": { "@type": "Country", "name": "Chile" },
+    "knowsAbout": ["Vino chileno", "Valle del Maipo", "Carmenere", "Cabernet Sauvignon", "Espumantes", "Maridaje"],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      "telephone": "+56999533304",
+      "email": "contactosro@santarita.cl",
+      "areaServed": "CL",
+      "availableLanguage": "Spanish"
+    },
+    "parentOrganization": {
+      "@type": "Organization",
+      "@id": "https://www.santarita.cl/#organization",
+      "name": "Viña Santa Rita",
+      "legalName": "Sociedad Anónima Viña Santa Rita",
+      "url": "https://www.santarita.cl/",
+      "sameAs": [
+        "https://www.santarita.com/",
+        "https://es.wikipedia.org/wiki/Vi%C3%B1a_Santa_Rita",
+        "https://www.wikidata.org/wiki/Q6164444"
+      ]
+    }
   }
 </script>
 
