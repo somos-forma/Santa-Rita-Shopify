@@ -33,6 +33,23 @@
     {% endif %}
 
     {%- render 'meta-tags' -%}
+    {%- if request.page_type == 'index' -%}
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": {{ request.origin | append: routes.root_url | append: '#website' | json }},
+    "name": {{ shop.name | json }},
+    "alternateName": "Tienda Santa Rita",
+    "url": {{ request.origin | append: routes.root_url | json }},
+    "inLanguage": "es-CL",
+    "publisher": { "@id": {{ request.origin | append: routes.root_url | append: '#organization' | json }} }
+    }
+    </script>
+   {%- endif -%}
+
+  {%- render 'collection-schema' -%}
+
     {%- render 'stylesheets' -%}
     {%- render 'fonts' -%}
     {%- render 'scripts' -%}
