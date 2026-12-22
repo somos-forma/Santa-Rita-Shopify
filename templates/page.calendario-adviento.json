@@ -154,7 +154,7 @@
             "reveal": true,
             "link": "shopify://collections/vinos-escudo-de-casa-real",
             "image_alt": "",
-            "sold_out": false,
+            "sold_out": true,
             "sold_out_label": "Agotado",
             "style": "auto"
           }
@@ -163,8 +163,9 @@
           "type": "day",
           "settings": {
             "number": 22,
-            "reveal": false,
-            "link": "",
+            "image": "shopify://shop_images/martes-de-saldos_489be611-da1d-440c-84b7-0dbe4b4f483b.webp",
+            "reveal": true,
+            "link": "shopify://collections/saldos-de-exportacion",
             "image_alt": "",
             "sold_out": false,
             "sold_out_label": "Agotado",
