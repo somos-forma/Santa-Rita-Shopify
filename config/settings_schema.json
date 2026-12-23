@@ -2566,8 +2566,9 @@
       {
         "type": "color",
         "id": "webchat_color",
-        "label": "Color del botón (color)",
-        "default": "#ffffff"
+        "label": "Color principal del chat y botón (color)",
+        "info": "Define el color de las burbujas de mensajes enviados (texto blanco) y del botón. Usa un color oscuro para mantener buen contraste.",
+        "default": "#731A2D"
       },
       {
         "type": "range",
