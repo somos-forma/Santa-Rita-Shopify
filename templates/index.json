@@ -311,11 +311,11 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/pack-medalla-real_66509277-bb0c-4baa-9bce-545683fb77b6.webp",
+            "image": "shopify://shop_images/Espumante-Amaranta.png",
             "video_asset_name": "",
-            "title": "Bipack",
-            "subtitle": "Medalla Real Reserva",
-            "link": "shopify://products/bipack-santa-rita-medalla-real-reserva-carmenere-cabernet-sauvignon",
+            "title": "Espumante",
+            "subtitle": "Amaranta",
+            "link": "shopify://collections/espumantes",
             "button_label": ""
           }
         },
