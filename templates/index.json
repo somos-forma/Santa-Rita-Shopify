@@ -323,10 +323,10 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/espumante-carmen-frida-kahlo_156cdfcb-271a-464b-a6f9-4cb05df7fa35.webp",
+            "image": "shopify://shop_images/vino-escudo-de-casa-real.png",
             "video_asset_name": "",
-            "title": "Espumante",
-            "subtitle": "Carmen Gran Cuvee",
+            "title": "Vino",
+            "subtitle": "Escudo de Casa Real",
             "link": "shopify://collections/espumantes",
             "button_label": ""
           }
