@@ -371,11 +371,11 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/whisky-navidad-regalo_c7860aff-c2af-443c-8131-0b82912e0922.webp",
+            "image": "shopify://shop_images/pisco.webp",
             "video_asset_name": "",
-            "title": "Whisky",
-            "subtitle": "Glenfiddich 12 Años",
-            "link": "shopify://products/whisky-glenfiddich-12-anos-750-cc",
+            "title": "Pisco",
+            "subtitle": "Variedades",
+            "link": "shopify://collections/pisco",
             "button_label": ""
           }
         },
