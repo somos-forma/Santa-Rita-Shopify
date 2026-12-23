@@ -2612,8 +2612,14 @@
       {
         "type": "text",
         "id": "webchat_tooltip_text",
-        "label": "Texto del mensaje",
-        "default": "Hola ¿Necesitas ayuda?"
+        "label": "Texto principal del mensaje",
+        "default": "¿Necesitas ayuda?"
+      },
+      {
+        "type": "text",
+        "id": "webchat_tooltip_subtitle",
+        "label": "Texto secundario del mensaje",
+        "default": "Pregúntale a Rita"
       },
       {
         "type": "color",
