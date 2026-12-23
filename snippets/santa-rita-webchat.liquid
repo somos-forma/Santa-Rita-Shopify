@@ -1,0 +1,132 @@
+{%- doc -%}
+  Renders the Getwots Webchat (ktt10) script and customizable floating launcher styles
+  controlled from Shopify Theme Settings ("Webchat (Getwots)").
+  Only renders when enabled and both Webchat ID and Account ID are configured.
+  When no custom icon image or icon URL is configured, omits the `icon` option so
+  Getwots falls back to its default icon.
+
+  @example
+  {% render 'santa-rita-webchat' %}
+{%- enddoc -%}
+
+{% liquid
+  assign webchat_id = settings.webchat_id | strip
+  assign webchat_account_id = settings.webchat_account_id | strip
+  assign webchat_script_url = settings.webchat_script_url | strip | default: 'https://ai.getwots.com/webchat/plugin.js?v=6'
+  assign webchat_color = settings.webchat_color | default: '#ffffff'
+  assign webchat_button_size = settings.webchat_button_size | default: 60
+  assign webchat_offset_bottom = settings.webchat_offset_bottom | default: 20
+  assign webchat_offset_right = settings.webchat_offset_right | default: 20
+  assign webchat_tooltip_text = settings.webchat_tooltip_text | strip
+  assign webchat_tooltip_bg = settings.webchat_tooltip_bg | default: '#528ED6'
+  assign webchat_tooltip_text_color = settings.webchat_tooltip_text_color | default: '#ffffff'
+
+  assign webchat_icon = blank
+  if settings.webchat_icon_image != blank
+    assign webchat_icon = settings.webchat_icon_image | image_url: width: 240
+    assign webchat_icon_prefix = webchat_icon | slice: 0, 2
+    if webchat_icon_prefix == '//'
+      assign webchat_icon = 'https:' | append: webchat_icon
+    endif
+  elsif settings.webchat_icon_url != blank
+    assign webchat_icon = settings.webchat_icon_url | strip
+  endif
+%}
+
+{% if settings.webchat_enabled and webchat_id != blank and webchat_account_id != blank %}
+  <script id="santa-rita-webchat-script" src="{{ webchat_script_url | escape }}" defer></script>
+  <script>
+    (() => {
+      let initialized = false;
+
+      const initWebchat = () => {
+        if (initialized) return;
+        if (typeof window.ktt10 === 'undefined' || typeof window.ktt10.setup !== 'function') return;
+
+        initialized = true;
+        const config = {
+          id: {{ webchat_id | json }},
+          accountId: {{ webchat_account_id | json }},
+          color: {{ webchat_color | json }},
+          loadMessages: {{ settings.webchat_load_messages | default: false | json }}
+        };
+
+        {% if webchat_icon != blank %}
+          config.icon = {{ webchat_icon | json }};
+        {% endif %}
+
+        window.ktt10.setup(config);
+      };
+
+      const scriptEl = document.getElementById('santa-rita-webchat-script');
+      scriptEl?.addEventListener('load', initWebchat, { once: true });
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initWebchat, { once: true });
+      } else {
+        initWebchat();
+      }
+    })();
+  </script>
+
+  <style>
+    .ktt10-btn {
+      position: fixed !important;
+      bottom: {{ webchat_offset_bottom }}px !important;
+      right: {{ webchat_offset_right }}px !important;
+      width: {{ webchat_button_size }}px !important;
+      height: {{ webchat_button_size }}px !important;
+      border-radius: 50% !important;
+      background-color: {{ webchat_color }} !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      z-index: 8888 !important;
+      cursor: pointer !important;
+      border: 0 !important;
+      padding: 0 !important;
+      overflow: visible !important;
+    }
+
+    {% if webchat_icon != blank %}
+      .ktt10-btn img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        border-radius: 50% !important;
+      }
+    {% endif %}
+
+    {% if settings.webchat_show_tooltip and webchat_tooltip_text != blank %}
+      .ktt10-btn::after {
+        content: {{ webchat_tooltip_text | json }};
+        position: absolute;
+        right: calc(100% + 8px);
+        bottom: 50%;
+        transform: translateY(50%);
+        min-width: 154px;
+        height: 28px;
+        padding: 0 10px;
+        border-radius: 6px;
+        background: {{ webchat_tooltip_bg }};
+        color: {{ webchat_tooltip_text_color }};
+        font: 600 12px/28px 'Overpass', Arial, sans-serif;
+        white-space: nowrap;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        pointer-events: none;
+      }
+    {% endif %}
+
+    @media screen and (max-width: 749px) {
+      {% if settings.webchat_hide_tooltip_mobile %}
+        .ktt10-btn::after {
+          display: none !important;
+        }
+      {% endif %}
+
+      body:has(.santa-rita-sticky-bar.is-visible) .ktt10-btn {
+        bottom: calc(144px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+    }
+  </style>
+{% endif %}
