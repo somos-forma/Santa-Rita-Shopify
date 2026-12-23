@@ -176,8 +176,9 @@
           "type": "day",
           "settings": {
             "number": 23,
-            "reveal": false,
-            "link": "",
+            "image": "shopify://shop_images/vinos-medalla-real-gold.webp",
+            "reveal": true,
+            "link": "shopify://collections/vinos-medalla-real-gold",
             "image_alt": "",
             "sold_out": false,
             "sold_out_label": "Agotado",
