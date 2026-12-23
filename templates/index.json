@@ -311,7 +311,7 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/Espumante-Amaranta.png",
+            "image": "shopify://shop_images/Espumante-Amaranta.webp",
             "video_asset_name": "",
             "title": "Espumante",
             "subtitle": "Amaranta",
@@ -323,7 +323,7 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/vino-escudo-de-casa-real.png",
+            "image": "shopify://shop_images/vino-escudo-de-casa-real_276917d3-b1d7-4e49-aa42-bdb5ca070f8a.webp",
             "video_asset_name": "",
             "title": "Vino",
             "subtitle": "Escudo de Casa Real",
@@ -335,10 +335,10 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/vino-triple-c.webp",
+            "image": "shopify://shop_images/espumante-carmen-frida-kahlo_ecba8a03-cd14-4a3f-8178-6c8b3a2c5435.webp",
             "video_asset_name": "",
-            "title": "Vino",
-            "subtitle": "Triple C",
+            "title": "Espumante",
+            "subtitle": "Carmen Frida kahlo",
             "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend",
             "button_label": ""
           }
