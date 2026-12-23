@@ -18,7 +18,8 @@
   assign webchat_offset_bottom = settings.webchat_offset_bottom | default: 20
   assign webchat_offset_right = settings.webchat_offset_right | default: 20
   assign webchat_tooltip_text = settings.webchat_tooltip_text | strip
-  assign webchat_tooltip_bg = settings.webchat_tooltip_bg | default: '#528ED6'
+  assign webchat_tooltip_subtitle = settings.webchat_tooltip_subtitle | strip
+  assign webchat_tooltip_bg = settings.webchat_tooltip_bg | default: '#8c1a3e'
   assign webchat_tooltip_text_color = settings.webchat_tooltip_text_color | default: '#ffffff'
 
   assign webchat_icon = blank
@@ -34,40 +35,79 @@
 %}
 
 {% if settings.webchat_enabled and webchat_id != blank and webchat_account_id != blank %}
-  <script id="santa-rita-webchat-script" src="{{ webchat_script_url | escape }}" defer></script>
-  <script>
-    (() => {
-      let initialized = false;
+  <div class="chatbot-wots">
+    <script id="santa-rita-webchat-script" src="{{ webchat_script_url | escape }}" defer></script>
+    <script>
+      (() => {
+        let initialized = false;
+        let tooltipTimer = null;
+        const showTooltip = {{ settings.webchat_show_tooltip | default: true | json }};
+        const hideTooltipMobile = {{ settings.webchat_hide_tooltip_mobile | default: false | json }};
 
-      const initWebchat = () => {
-        if (initialized) return;
-        if (typeof window.ktt10 === 'undefined' || typeof window.ktt10.setup !== 'function') return;
+        const initWebchat = () => {
+          if (initialized) return;
+          if (typeof window.ktt10 === 'undefined' || typeof window.ktt10.setup !== 'function') return;
 
-        initialized = true;
-        const config = {
-          id: {{ webchat_id | json }},
-          accountId: {{ webchat_account_id | json }},
-          color: {{ webchat_color | json }},
-          loadMessages: {{ settings.webchat_load_messages | default: false | json }}
+          initialized = true;
+          const config = {
+            id: {{ webchat_id | json }},
+            accountId: {{ webchat_account_id | json }},
+            color: {{ webchat_color | json }},
+            loadMessages: {{ settings.webchat_load_messages | default: false | json }}
+          };
+
+          {% if webchat_icon != blank %}
+            config.icon = {{ webchat_icon | json }};
+          {% endif %}
+
+          window.ktt10.setup(config);
         };
 
-        {% if webchat_icon != blank %}
-          config.icon = {{ webchat_icon | json }};
-        {% endif %}
+        const scriptEl = document.getElementById('santa-rita-webchat-script');
+        scriptEl?.addEventListener('load', initWebchat, { once: true });
 
-        window.ktt10.setup(config);
-      };
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initWebchat, { once: true });
+        } else {
+          initWebchat();
+        }
 
-      const scriptEl = document.getElementById('santa-rita-webchat-script');
-      scriptEl?.addEventListener('load', initWebchat, { once: true });
+        if (showTooltip && !hideTooltipMobile) {
+          document.addEventListener(
+            'click',
+            (event) => {
+              const chatBtn = document.querySelector('.ktt10-btn');
+              if (!chatBtn) return;
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initWebchat, { once: true });
-      } else {
-        initWebchat();
-      }
-    })();
-  </script>
+              const clickedBtn = event.target instanceof Element && event.target.closest('.ktt10-btn');
+
+              if (!clickedBtn) {
+                chatBtn.classList.remove('active');
+                if (tooltipTimer) {
+                  window.clearTimeout(tooltipTimer);
+                  tooltipTimer = null;
+                }
+                return;
+              }
+
+              if (window.innerWidth < 768 && !chatBtn.classList.contains('active')) {
+                event.stopImmediatePropagation();
+                event.preventDefault();
+                chatBtn.classList.add('active');
+
+                if (tooltipTimer) window.clearTimeout(tooltipTimer);
+                tooltipTimer = window.setTimeout(() => {
+                  chatBtn.classList.remove('active');
+                  tooltipTimer = null;
+                }, 10000);
+              }
+            },
+            { capture: true }
+          );
+        }
+      })();
+    </script>
+  </div>
 
   <style>
     .ktt10-btn {
@@ -85,40 +125,90 @@
       cursor: pointer !important;
       border: 0 !important;
       padding: 0 !important;
+      outline: none;
       overflow: visible !important;
     }
 
     {% if webchat_icon != blank %}
       .ktt10-btn img {
-        width: 100% !important;
-        height: 100% !important;
+        z-index: 2005;
+        height: 95% !important;
+        width: 95% !important;
+        position: relative;
         object-fit: cover !important;
         border-radius: 50% !important;
       }
     {% endif %}
 
     {% if settings.webchat_show_tooltip and webchat_tooltip_text != blank %}
+      .ktt10-btn::before,
       .ktt10-btn::after {
-        content: {{ webchat_tooltip_text | json }};
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        pointer-events: none;
         position: absolute;
-        right: calc(100% + 8px);
-        bottom: 50%;
-        transform: translateY(50%);
-        min-width: 154px;
-        height: 28px;
-        padding: 0 10px;
-        border-radius: 6px;
+        top: 50%;
+      }
+
+      .ktt10-btn::before {
+        content: {{ webchat_tooltip_text | json }};
+        right: 5px;
+        transform: translateY(-50%);
+        min-width: 205px;
+        height: 60px;
+        padding: 5px 45px 0 11px;
+        border-radius: 25px;
         background: {{ webchat_tooltip_bg }};
         color: {{ webchat_tooltip_text_color }};
-        font: 600 12px/28px 'Overpass', Arial, sans-serif;
+        font: 500 15px / 28px 'Overpass', Arial, sans-serif;
         white-space: nowrap;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-        pointer-events: none;
+        z-index: 1000;
+        text-align: left;
+      }
+
+      {% if webchat_tooltip_subtitle != blank %}
+        .ktt10-btn::after {
+          content: {{ webchat_tooltip_subtitle | json }};
+          right: calc(35% + 14px);
+          transform: translateY(-10%);
+          min-width: 184px;
+          height: 60px;
+          padding: 0 10px;
+          color: {{ webchat_tooltip_text_color }};
+          font: 600 15px / 28px 'Overpass', Arial, sans-serif;
+          white-space: nowrap;
+          z-index: 2000;
+          text-align: left;
+        }
+      {% endif %}
+
+      .ktt10-btn.active::before,
+      .ktt10-btn.active::after {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      @media (min-width: 768px) {
+        .ktt10-btn:hover::before,
+        .ktt10-btn:hover::after {
+          opacity: 1;
+          visibility: visible;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ktt10-btn::before,
+        .ktt10-btn::after {
+          transition: none;
+        }
       }
     {% endif %}
 
     @media screen and (max-width: 749px) {
       {% if settings.webchat_hide_tooltip_mobile %}
+        .ktt10-btn::before,
         .ktt10-btn::after {
           display: none !important;
         }
