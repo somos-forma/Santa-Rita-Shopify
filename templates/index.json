@@ -47,20 +47,6 @@
             "slide_duration": 21
           }
         },
-        "slide_mjtydh": {
-          "type": "slide",
-          "settings": {
-            "media_type": "image",
-            "video_asset_name": "",
-            "heading": "Vinos y espumantes\nque cuentan historias,\ncon el sello de Santa Rita",
-            "text": "Cada botella guarda una pasión por descubrir.",
-            "button_label": "Ver ofertas",
-            "button_link": "",
-            "banner_link": "",
-            "banner_link_label": "Ver más",
-            "slide_duration": 0
-          }
-        },
         "slide_rkeWwR": {
           "type": "slide",
           "name": "Pewen",
@@ -204,7 +190,6 @@
       "block_order": [
         "slide_hU4zfA",
         "slide_FATm4t",
-        "slide_mjtydh",
         "slide_rkeWwR",
         "slide_Erk8hq",
         "slide_TAaNDH",
