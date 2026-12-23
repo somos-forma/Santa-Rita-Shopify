@@ -347,11 +347,11 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/latas-de-espumante.webp",
+            "image": "shopify://shop_images/vino-medalla-real.webp",
             "video_asset_name": "",
-            "title": "Latas",
-            "subtitle": "Cócteles",
-            "link": "shopify://collections/ready-to-drink",
+            "title": "Vino",
+            "subtitle": "Medalla Real",
+            "link": "shopify://collections/vinos-medalla-real",
             "button_label": ""
           }
         },
