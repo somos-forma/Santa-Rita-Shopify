@@ -98,6 +98,7 @@
     "webchat_id": "RxIV4nukbxVe",
     "webchat_account_id": "10860714",
     "webchat_icon_image": "shopify://shop_images/icono-chatbot-santaritaonline-big.png",
+    "webchat_color": "#731A2D",
     "webchat_offset_bottom": 60,
     "webchat_tooltip_bg": "#731A2D",
     "content_for_index": [],
