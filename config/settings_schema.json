@@ -2509,5 +2509,130 @@
         "label": "t:sr_exclusions.products"
       }
     ]
+  },
+  {
+    "name": "Webchat (Getwots)",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Configura el asistente Webchat de Getwots. El dominio de la tienda debe estar autorizado previamente por Getwots."
+      },
+      {
+        "type": "checkbox",
+        "id": "webchat_enabled",
+        "label": "Activar Webchat",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "webchat_id",
+        "label": "ID del Webchat (id)",
+        "info": "Requerido para inicializar el chat."
+      },
+      {
+        "type": "text",
+        "id": "webchat_account_id",
+        "label": "ID de cuenta (accountId)",
+        "info": "Requerido para inicializar el chat."
+      },
+      {
+        "type": "text",
+        "id": "webchat_script_url",
+        "label": "URL del script",
+        "default": "https://ai.getwots.com/webchat/plugin.js?v=6"
+      },
+      {
+        "type": "checkbox",
+        "id": "webchat_load_messages",
+        "label": "Cargar historial de conversación (loadMessages)",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "Ícono y botón"
+      },
+      {
+        "type": "image_picker",
+        "id": "webchat_icon_image",
+        "label": "Ícono personalizado",
+        "info": "Si se deja vacío (y sin URL externa), se muestra el ícono normal por defecto."
+      },
+      {
+        "type": "text",
+        "id": "webchat_icon_url",
+        "label": "URL de ícono externo (opcional)",
+        "info": "Se usa solo si no se eligió una imagen arriba. Si ambos quedan vacíos, se usa el ícono por defecto."
+      },
+      {
+        "type": "color",
+        "id": "webchat_color",
+        "label": "Color del botón (color)",
+        "default": "#ffffff"
+      },
+      {
+        "type": "range",
+        "id": "webchat_button_size",
+        "label": "Tamaño del botón",
+        "min": 44,
+        "max": 80,
+        "step": 2,
+        "unit": "px",
+        "default": 60
+      },
+      {
+        "type": "range",
+        "id": "webchat_offset_bottom",
+        "label": "Distancia desde abajo",
+        "min": 8,
+        "max": 120,
+        "step": 2,
+        "unit": "px",
+        "default": 20
+      },
+      {
+        "type": "range",
+        "id": "webchat_offset_right",
+        "label": "Distancia desde la derecha",
+        "min": 8,
+        "max": 80,
+        "step": 2,
+        "unit": "px",
+        "default": 20
+      },
+      {
+        "type": "header",
+        "content": "Mensaje flotante (Tooltip)"
+      },
+      {
+        "type": "checkbox",
+        "id": "webchat_show_tooltip",
+        "label": "Mostrar mensaje flotante",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "webchat_tooltip_text",
+        "label": "Texto del mensaje",
+        "default": "Hola ¿Necesitas ayuda?"
+      },
+      {
+        "type": "color",
+        "id": "webchat_tooltip_bg",
+        "label": "Color de fondo del mensaje",
+        "default": "#528ED6"
+      },
+      {
+        "type": "color",
+        "id": "webchat_tooltip_text_color",
+        "label": "Color de texto del mensaje",
+        "default": "#ffffff"
+      },
+      {
+        "type": "checkbox",
+        "id": "webchat_hide_tooltip_mobile",
+        "label": "Ocultar mensaje flotante en mobile",
+        "default": false
+      }
+    ]
   }
 ]
