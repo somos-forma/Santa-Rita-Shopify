@@ -94,6 +94,12 @@
     "santa_rita_footer_copyright_text": "© 2026 Viña Santa Rita S.A | Diseño y desarrollo por",
     "santa_rita_footer_partner_label": "Moovmedia Group",
     "santa_rita_footer_partner_link": "https://www.moovmedia.cl/",
+    "webchat_enabled": true,
+    "webchat_id": "RxIV4nukbxVe",
+    "webchat_account_id": "10860714",
+    "webchat_icon_image": "shopify://shop_images/icono-chatbot-santaritaonline-big.png",
+    "webchat_offset_bottom": 60,
+    "webchat_tooltip_bg": "#731A2D",
     "content_for_index": [],
     "blocks": {
       "14060646107696862457": {

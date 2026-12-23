@@ -153,19 +153,19 @@
 
       .ktt10-btn::before {
         content: {{ webchat_tooltip_text | json }};
-        right: 5px;
-        transform: translateY(-50%);
-        min-width: 205px;
-        height: 60px;
-        padding: 5px 45px 0 11px;
-        border-radius: 25px;
-        background: {{ webchat_tooltip_bg }};
-        color: {{ webchat_tooltip_text_color }};
-        font: 500 15px / 28px 'Overpass', Arial, sans-serif;
-        white-space: nowrap;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-        z-index: 1000;
-        text-align: left;
+        right: -2px;
+    transform: translateY(-50%);
+    min-width: 205px;
+    height: 60px;
+    padding: 5px 27px 0 11px;
+    border-radius: 60px;
+    background: #731A2D;
+    color: #ffffff;
+    font: 500 15px / 28px 'Overpass', Arial, sans-serif;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    text-align: left;
       }
 
       {% if webchat_tooltip_subtitle != blank %}
