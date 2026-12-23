@@ -383,11 +383,11 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/descorchador-de-vino.webp",
+            "image": "shopify://shop_images/Ramazzotti.webp",
             "video_asset_name": "",
-            "title": "Pack",
-            "subtitle": "Descorchador + Aireador",
-            "link": "shopify://products/pack-descorchador-y-aireador",
+            "title": "Cóctel",
+            "subtitle": "Ramazzotti",
+            "link": "shopify://products/ramazzotti-rosato",
             "button_label": ""
           }
         },
