@@ -359,11 +359,11 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/escudo-de-casa-real.webp",
+            "image": "shopify://shop_images/ready-to-drink.webp",
             "video_asset_name": "",
-            "title": "Vino",
-            "subtitle": "Escudo de Casa Real",
-            "link": "shopify://collections/vinos-escudo-de-casa-real",
+            "title": "Latas",
+            "subtitle": "Ready to drink",
+            "link": "shopify://collections/ready-to-drink",
             "button_label": ""
           }
         },
