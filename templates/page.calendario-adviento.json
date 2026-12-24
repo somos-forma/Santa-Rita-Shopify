@@ -180,7 +180,7 @@
             "reveal": true,
             "link": "shopify://collections/vinos-medalla-real-gold",
             "image_alt": "",
-            "sold_out": false,
+            "sold_out": true,
             "sold_out_label": "Agotado",
             "style": "auto"
           }
@@ -189,8 +189,9 @@
           "type": "day",
           "settings": {
             "number": 24,
-            "reveal": false,
-            "link": "",
+            "image": "shopify://shop_images/espumantes.webp",
+            "reveal": true,
+            "link": "shopify://collections/espumantes",
             "image_alt": "",
             "sold_out": false,
             "sold_out_label": "Agotado",
