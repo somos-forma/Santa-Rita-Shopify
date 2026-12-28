@@ -1,0 +1,29 @@
+{%- comment -%} snippets/collection-schema.liquid {%- endcomment -%}
+{%- if request.page_type == 'collection' and collection -%}
+  {%- assign parts = '' -%}
+  {%- if current_page == 1 or current_page == blank -%}
+    {%- for product in collection.products limit: 24 -%}
+      {%- assign img = product.featured_image | image_url: width: 1200 | prepend: 'https:' | replace: 'https:https://', 'https://' -%}
+      {%- capture one -%}{"@type":"ListItem","position":{{ forloop.index }},"item":{"@type":"Product","name":{{ product.title | json }},"url":{{ request.origin | append: product.url | json }}{% if product.featured_image %},"image":{{ img | json }}{% endif %}{% if product.vendor != blank %},"brand":{"@type":"Brand","name":{{ product.vendor | json }}}{% endif %},"offers":{"@type":"Offer","price":"{{ product.price | divided_by: 100 }}","priceCurrency":{{ cart.currency.iso_code | json }},"availability":"https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}","url":{{ request.origin | append: product.url | json }}}}}{%- endcapture -%}
+      {%- assign parts = parts | append: one | append: '|||' -%}
+    {%- endfor -%}
+  {%- endif -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": {{ canonical_url | append: '#collection' | json }},
+    "name": {{ collection.title | json }},
+    "url": {{ canonical_url | json }},
+    "inLanguage": "es-CL",
+    {% if collection.description != blank %}
+      "description": {{ collection.description | strip_html | strip | truncate: 300 | json }},
+    {% endif %}
+    "isPartOf": { "@id": {{ request.origin | append: routes.root_url | append: '#website' | json }} }
+    {%- if parts != blank -%}
+      {%- assign items = parts | split: '|||' | join: ',' -%}
+      ,"mainEntity": { "@type": "ItemList", "numberOfItems": {{ parts | split: '|||' | size }}, "itemListElement": [{{ items }}] }
+    {%- endif -%}
+  }
+  </script>
+{%- endif -%}
