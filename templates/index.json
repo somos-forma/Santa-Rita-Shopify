@@ -15,6 +15,7 @@
         "slide_hU4zfA": {
           "type": "slide",
           "name": "Venta nocturna",
+          "disabled": true,
           "settings": {
             "media_type": "image",
             "image": "shopify://shop_images/vinos-venta-nocturna_2.webp",
@@ -31,12 +32,11 @@
         },
         "slide_FATm4t": {
           "type": "slide",
-          "name": "Video navidad",
-          "disabled": true,
+          "name": "Video año nuevo",
           "settings": {
             "media_type": "video",
-            "video": "shopify://files/videos/Navidad-home-desktop (2)_73659d68-3049-46aa-ac58-13d328f68eca.mp4",
-            "video_mobile": "shopify://files/videos/Navidad-home-desktop (1) (1).mp4",
+            "video": "shopify://files/videos/video-año-nuevo.mp4",
+            "video_mobile": "shopify://files/videos/Espumantes-navidad.mp4",
             "video_asset_name": "",
             "heading": "",
             "text": "",
@@ -67,6 +67,7 @@
         "slide_Erk8hq": {
           "type": "slide",
           "name": "Calendario",
+          "disabled": true,
           "settings": {
             "media_type": "image",
             "image": "shopify://shop_images/calendario-de-adviento_2_10e1a7eb-3302-493a-bb2a-d241e58494f1.webp",
@@ -225,6 +226,7 @@
       "blocks": {
         "gsc_countdown_timer_countdown_JMMdnK": {
           "type": "shopify://apps/gsc-countdown-timer/blocks/countdown/58dc5b1b-43d2-4209-b1f3-52aff31643ed",
+          "disabled": true,
           "settings": {
             "widget_id": "GSC-INLINE-BAR-WAcoLUFXpSMb"
           }
@@ -267,15 +269,15 @@
       "name": "Video navidad",
       "settings": {
         "product_card_image_scale": 100,
-        "heading": "Especial Navidad",
+        "heading": "Especial Año Nuevo",
         "text": "Es el momento perfecto para llevar tus favoritos a precios especiales.",
         "products": [],
         "collection": "ganadores-sro",
         "max_products": 12,
-        "padding_top": 24,
-        "padding_bottom": 64,
+        "padding_top": 40,
+        "padding_bottom": 24,
         "padding_top_mobile": 20,
-        "padding_bottom_mobile": 48,
+        "padding_bottom_mobile": 22,
         "autoplay": true,
         "autoplay_speed": 5,
         "infinite_loop": true,
@@ -289,18 +291,18 @@
     },
     "santa_rita_image_banner_adviento": {
       "type": "santa-rita-image-banner",
-      "name": "Banner Calendario de Adviento",
+      "name": "Banner año nuevo",
       "settings": {
-        "image": "shopify://shop_images/calendario-de-adviento_2_5c9f0112-8bee-42d9-81eb-a371aaad56a6.webp",
-        "image_mobile": "shopify://shop_images/calendario-de-adviento_3_3bf93f4e-fb32-4843-bcce-52c01f85c6b4.webp",
+        "image": "shopify://shop_images/espumante-ano-nuevo_4f9ce1f1-763f-464b-a4cc-a2b223218f79.webp",
+        "image_mobile": "shopify://shop_images/espumante-ano-nuevo_1.webp",
         "image_alt": "",
-        "link": "shopify://pages/calendario-de-adviento",
+        "link": "shopify://collections/ganadores-sro",
         "radius": 12,
         "background": "#fbf8f1",
         "padding_top": 0,
-        "padding_bottom": 64,
+        "padding_bottom": 36,
         "padding_top_mobile": 0,
-        "padding_bottom_mobile": 48
+        "padding_bottom_mobile": 36
       }
     },
     "santa_rita_awards_slider_dPzpD7": {
@@ -310,11 +312,11 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/pack-medalla-real_66509277-bb0c-4baa-9bce-545683fb77b6.webp",
+            "image": "shopify://shop_images/Espumante-Amaranta.webp",
             "video_asset_name": "",
-            "title": "Bipack",
-            "subtitle": "Medalla Real Reserva",
-            "link": "shopify://products/bipack-santa-rita-medalla-real-reserva-carmenere-cabernet-sauvignon",
+            "title": "Espumante",
+            "subtitle": "Amaranta",
+            "link": "shopify://collections/espumantes",
             "button_label": ""
           }
         },
@@ -322,11 +324,11 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/espumante-carmen-frida-kahlo_156cdfcb-271a-464b-a6f9-4cb05df7fa35.webp",
+            "image": "shopify://shop_images/vino-escudo-de-casa-real_276917d3-b1d7-4e49-aa42-bdb5ca070f8a.webp",
             "video_asset_name": "",
-            "title": "Espumante",
-            "subtitle": "Carmen Gran Cuvee",
-            "link": "shopify://collections/espumantes",
+            "title": "Vino",
+            "subtitle": "Escudo de Casa Real",
+            "link": "shopify://collections/vinos-escudo-de-casa-real",
             "button_label": ""
           }
         },
@@ -334,10 +336,10 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/vino-triple-c.webp",
+            "image": "shopify://shop_images/espumante-carmen-frida-kahlo_ecba8a03-cd14-4a3f-8178-6c8b3a2c5435.webp",
             "video_asset_name": "",
-            "title": "Vino",
-            "subtitle": "Triple C",
+            "title": "Espumante",
+            "subtitle": "Carmen Frida kahlo",
             "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend",
             "button_label": ""
           }
@@ -346,11 +348,11 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/latas-de-espumante.webp",
+            "image": "shopify://shop_images/vino-medalla-real.webp",
             "video_asset_name": "",
-            "title": "Latas",
-            "subtitle": "Cócteles",
-            "link": "shopify://collections/ready-to-drink",
+            "title": "Vino",
+            "subtitle": "Medalla Real",
+            "link": "shopify://collections/vinos-medalla-real",
             "button_label": ""
           }
         },
@@ -358,11 +360,11 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/escudo-de-casa-real.webp",
+            "image": "shopify://shop_images/ready-to-drink.webp",
             "video_asset_name": "",
-            "title": "Vino",
-            "subtitle": "Escudo de Casa Real",
-            "link": "shopify://collections/vinos-escudo-de-casa-real",
+            "title": "Latas",
+            "subtitle": "Ready to drink",
+            "link": "shopify://collections/ready-to-drink",
             "button_label": ""
           }
         },
@@ -370,11 +372,11 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/whisky-navidad-regalo_c7860aff-c2af-443c-8131-0b82912e0922.webp",
+            "image": "shopify://shop_images/pisco.webp",
             "video_asset_name": "",
-            "title": "Whisky",
-            "subtitle": "Glenfiddich 12 Años",
-            "link": "shopify://products/whisky-glenfiddich-12-anos-750-cc",
+            "title": "Pisco",
+            "subtitle": "Variedades",
+            "link": "shopify://collections/pisco",
             "button_label": ""
           }
         },
@@ -382,11 +384,11 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/descorchador-de-vino.webp",
+            "image": "shopify://shop_images/Ramazzotti.webp",
             "video_asset_name": "",
-            "title": "Pack",
-            "subtitle": "Descorchador + Aireador",
-            "link": "shopify://products/pack-descorchador-y-aireador",
+            "title": "Cóctel",
+            "subtitle": "Ramazzotti",
+            "link": "shopify://products/ramazzotti-rosato",
             "button_label": ""
           }
         },
@@ -394,7 +396,7 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/vino-carmen-frida-kahlo.webp",
+            "image": "shopify://shop_images/vino-carmen-frida-kahlo-carmenere.webp",
             "video_asset_name": "",
             "title": "Vino",
             "subtitle": "Carmen Gran Reserva",
@@ -459,8 +461,8 @@
         "autoplay_desktop": false,
         "autoplay_mobile": false,
         "show_stars": false,
-        "heading": "Especial Navidad",
-        "text": "Encuentra el regalo perfecto para compartir y el vino o espumante que no puede faltar en tu mesa esta Navidad.",
+        "heading": "Especial 2027",
+        "text": "Encuentra los vinos y espumantes ideales para compartir, brindar la llegada del Año Nuevo junto a quienes más quieres.",
         "button_label": "",
         "button_link": "",
         "button_background": "#ffffff",

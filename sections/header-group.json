@@ -29,9 +29,24 @@
           },
           "blocks": {}
         },
+        "announcement_BxgCk9": {
+          "type": "_announcement",
+          "settings": {
+            "text": "#1 MEJOR VIÑA DEL MUNDO",
+            "span": "GUÍA FORBES",
+            "link": "",
+            "font": "var(--font-heading--family)",
+            "font_size": "1rem",
+            "weight": "",
+            "letter_spacing": "normal",
+            "case": "none"
+          },
+          "blocks": {}
+        },
         "announcement_yqja8b": {
           "type": "_announcement",
           "name": "t:names.announcement",
+          "disabled": true,
           "settings": {
             "text": "Descubre nuestro",
             "span": "<em><strong>Calendario de Adviento</strong></em>",
@@ -59,28 +74,13 @@
             "case": "none"
           },
           "blocks": {}
-        },
-        "announcement_BxgCk9": {
-          "type": "_announcement",
-          "disabled": true,
-          "settings": {
-            "text": "#1 MEJOR VIÑA DEL MUNDO",
-            "span": "GUÍA FORBES",
-            "link": "",
-            "font": "var(--font-heading--family)",
-            "font_size": "1rem",
-            "weight": "",
-            "letter_spacing": "normal",
-            "case": "none"
-          },
-          "blocks": {}
         }
       },
       "block_order": [
         "announcement_KeVUtN",
+        "announcement_BxgCk9",
         "announcement_yqja8b",
-        "announcement_hChRfC",
-        "announcement_BxgCk9"
+        "announcement_hChRfC"
       ],
       "name": "t:names.announcement_bar",
       "settings": {
