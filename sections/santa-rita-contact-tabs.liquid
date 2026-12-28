@@ -199,6 +199,19 @@
             </details>
           {% endfor %}
         </div>
+          {%- assign faq_parts = '' -%}
+  {%- for block in faq_blocks -%}
+    {%- if block.settings.question != blank and block.settings.answer != blank -%}
+      {%- capture faq_one -%}{"@type":"Question","name":{{ block.settings.question | strip_html | strip | json }},"acceptedAnswer":{"@type":"Answer","text":{{ block.settings.answer | strip_html | strip | json }}}}{%- endcapture -%}
+      {%- assign faq_parts = faq_parts | append: faq_one | append: '|||' -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if faq_parts != blank -%}
+    {%- assign faq_items = faq_parts | split: '|||' | join: ',' -%}
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","@id":"{{ canonical_url }}#faq","url":"{{ canonical_url }}","inLanguage":"es-CL","mainEntity":[{{ faq_items }}]}
+    </script>
+  {%- endif -%}
       </div>
     </div>
   </div>
