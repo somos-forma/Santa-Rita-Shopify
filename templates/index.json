@@ -32,11 +32,10 @@
         },
         "slide_FATm4t": {
           "type": "slide",
-          "name": "Video año nuevo",
+          "name": "Video Verano",
           "settings": {
             "media_type": "video",
-            "video": "shopify://files/videos/video-año-nuevo.mp4",
-            "video_mobile": "shopify://files/videos/Espumantes-navidad.mp4",
+            "video": "shopify://files/videos/Copia de video-año-nuevo (1) (1).mp4",
             "video_asset_name": "",
             "heading": "",
             "text": "",
