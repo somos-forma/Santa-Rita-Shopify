@@ -47,6 +47,23 @@
             "slide_duration": 21
           }
         },
+        "slide_Erk8hq": {
+          "type": "slide",
+          "name": "Calendario",
+          "settings": {
+            "media_type": "image",
+            "video": "shopify://files/videos/Copia de video-año-nuevo (1) (1).mp4",
+            "video_mobile": "shopify://files/videos/Navidad-home-desktop.mp4",
+            "video_asset_name": "",
+            "heading": "",
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "banner_link": "shopify://collections/ganadores-sro",
+            "banner_link_label": "Ver más",
+            "slide_duration": 5
+          }
+        },
         "slide_rkeWwR": {
           "type": "slide",
           "name": "Pewen",
@@ -62,22 +79,6 @@
             "banner_link": "shopify://products/vino-tinto-pewen-de-apalta-carmenere",
             "banner_link_label": "Ver más",
             "slide_duration": 0
-          }
-        },
-        "slide_Erk8hq": {
-          "type": "slide",
-          "name": "Calendario",
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/vinos-verano.webp",
-            "video_asset_name": "",
-            "heading": "",
-            "text": "",
-            "button_label": "",
-            "button_link": "",
-            "banner_link": "shopify://collections/ganadores-sro",
-            "banner_link_label": "Ver más",
-            "slide_duration": 5
           }
         },
         "slide_TAaNDH": {
@@ -188,8 +189,8 @@
       "block_order": [
         "slide_hU4zfA",
         "slide_FATm4t",
-        "slide_rkeWwR",
         "slide_Erk8hq",
+        "slide_rkeWwR",
         "slide_TAaNDH",
         "slide_UJ4LEy",
         "slide_C9bfHe",
