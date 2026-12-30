@@ -269,8 +269,8 @@
       "name": "Video navidad",
       "settings": {
         "product_card_image_scale": 100,
-        "heading": "Especial Año Nuevo",
-        "text": "Es el momento perfecto para llevar tus favoritos a precios especiales.",
+        "heading": "Especial Verano",
+        "text": "El verano se disfruta mejor con tus vinos y espumantes favoritos.",
         "products": [],
         "collection": "ganadores-sro",
         "max_products": 12,
@@ -293,8 +293,6 @@
       "type": "santa-rita-image-banner",
       "name": "Banner año nuevo",
       "settings": {
-        "image": "shopify://shop_images/espumante-ano-nuevo_4f9ce1f1-763f-464b-a4cc-a2b223218f79.webp",
-        "image_mobile": "shopify://shop_images/espumante-ano-nuevo_1.webp",
         "image_alt": "",
         "link": "shopify://collections/ganadores-sro",
         "radius": 12,
@@ -312,11 +310,11 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/Espumante-Amaranta.webp",
+            "image": "shopify://shop_images/Medalla-Real-Reserva-Carmenere.png",
             "video_asset_name": "",
-            "title": "Espumante",
-            "subtitle": "Amaranta",
-            "link": "shopify://collections/espumantes",
+            "title": "Medalla Real",
+            "subtitle": "",
+            "link": "shopify://collections/vinos-medalla-real",
             "button_label": ""
           }
         },
@@ -327,7 +325,7 @@
             "image": "shopify://shop_images/vino-escudo-de-casa-real_276917d3-b1d7-4e49-aa42-bdb5ca070f8a.webp",
             "video_asset_name": "",
             "title": "Vino",
-            "subtitle": "Escudo de Casa Real",
+            "subtitle": "",
             "link": "shopify://collections/vinos-escudo-de-casa-real",
             "button_label": ""
           }
@@ -339,7 +337,7 @@
             "image": "shopify://shop_images/espumante-carmen-frida-kahlo_ecba8a03-cd14-4a3f-8178-6c8b3a2c5435.webp",
             "video_asset_name": "",
             "title": "Espumante",
-            "subtitle": "Carmen Frida kahlo",
+            "subtitle": "",
             "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend",
             "button_label": ""
           }
@@ -351,56 +349,8 @@
             "image": "shopify://shop_images/vino-medalla-real.webp",
             "video_asset_name": "",
             "title": "Vino",
-            "subtitle": "Medalla Real",
+            "subtitle": "",
             "link": "shopify://collections/vinos-medalla-real",
-            "button_label": ""
-          }
-        },
-        "slide_aAcw7m": {
-          "type": "slide",
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/ready-to-drink.webp",
-            "video_asset_name": "",
-            "title": "Latas",
-            "subtitle": "Ready to drink",
-            "link": "shopify://collections/ready-to-drink",
-            "button_label": ""
-          }
-        },
-        "slide_DrRdit": {
-          "type": "slide",
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/pisco.webp",
-            "video_asset_name": "",
-            "title": "Pisco",
-            "subtitle": "Variedades",
-            "link": "shopify://collections/pisco",
-            "button_label": ""
-          }
-        },
-        "slide_9tWBQY": {
-          "type": "slide",
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/Ramazzotti.webp",
-            "video_asset_name": "",
-            "title": "Cóctel",
-            "subtitle": "Ramazzotti",
-            "link": "shopify://products/ramazzotti-rosato",
-            "button_label": ""
-          }
-        },
-        "slide_waPgL4": {
-          "type": "slide",
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/vino-carmen-frida-kahlo-carmenere.webp",
-            "video_asset_name": "",
-            "title": "Vino",
-            "subtitle": "Carmen Gran Reserva",
-            "link": "shopify://collections/vinos-carmen-gran-reserva",
             "button_label": ""
           }
         },
@@ -448,10 +398,6 @@
         "slide_JV3HVJ",
         "slide_Tajw4Y",
         "slide_Gz9Eyw",
-        "slide_aAcw7m",
-        "slide_DrRdit",
-        "slide_9tWBQY",
-        "slide_waPgL4",
         "slide_NCxhnx",
         "slide_AdpFiK",
         "slide_tr4zW8"
@@ -461,8 +407,8 @@
         "autoplay_desktop": false,
         "autoplay_mobile": false,
         "show_stars": false,
-        "heading": "Especial 2027",
-        "text": "Encuentra los vinos y espumantes ideales para compartir, brindar la llegada del Año Nuevo junto a quienes más quieres.",
+        "heading": "Especial Verano",
+        "text": "Este verano, disfruta y brinda los mejores momentos con vinos y espumantes ideales para compartir.",
         "button_label": "",
         "button_link": "",
         "button_background": "#ffffff",
