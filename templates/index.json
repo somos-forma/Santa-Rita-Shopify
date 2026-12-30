@@ -33,6 +33,7 @@
         "slide_FATm4t": {
           "type": "slide",
           "name": "Video Verano",
+          "disabled": true,
           "settings": {
             "media_type": "video",
             "video": "shopify://files/videos/Copia de video-año-nuevo (1) (1).mp4",
@@ -66,17 +67,15 @@
         "slide_Erk8hq": {
           "type": "slide",
           "name": "Calendario",
-          "disabled": true,
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/calendario-de-adviento_2_10e1a7eb-3302-493a-bb2a-d241e58494f1.webp",
-            "image_mobile": "shopify://shop_images/calendario-de-adviento_1_bbde0ca7-4b68-4be9-8484-bd2a28969ddd.webp",
+            "image": "shopify://shop_images/vinos-verano.webp",
             "video_asset_name": "",
             "heading": "",
             "text": "",
             "button_label": "",
             "button_link": "",
-            "banner_link": "shopify://pages/calendario-de-adviento",
+            "banner_link": "shopify://collections/ganadores-sro",
             "banner_link_label": "Ver más",
             "slide_duration": 5
           }
