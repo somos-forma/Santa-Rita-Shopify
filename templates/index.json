@@ -354,6 +354,18 @@
             "button_label": ""
           }
         },
+        "slide_F9drqh": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/Vino-Secret-Reserve.webp",
+            "video_asset_name": "",
+            "title": "Secret Reserve",
+            "subtitle": "",
+            "link": "shopify://collections/vinos-secret-reserve",
+            "button_label": ""
+          }
+        },
         "slide_NCxhnx": {
           "type": "slide",
           "disabled": true,
@@ -398,6 +410,7 @@
         "slide_Gz9Eyw",
         "slide_JV3HVJ",
         "slide_Tajw4Y",
+        "slide_F9drqh",
         "slide_NCxhnx",
         "slide_AdpFiK",
         "slide_tr4zW8"
