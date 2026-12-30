@@ -51,7 +51,7 @@
           "type": "slide",
           "name": "Calendario",
           "settings": {
-            "media_type": "image",
+            "media_type": "video",
             "video": "shopify://files/videos/Copia de video-año-nuevo (1) (1).mp4",
             "video_mobile": "shopify://files/videos/Navidad-home-desktop.mp4",
             "video_asset_name": "",
