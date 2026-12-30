@@ -402,6 +402,18 @@
             "button_label": ""
           }
         },
+        "slide_XyewLH": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/licor-43.webp",
+            "video_asset_name": "",
+            "title": "Licor 43",
+            "subtitle": "",
+            "link": "shopify://products/licor-43-31-700cc",
+            "button_label": ""
+          }
+        },
         "slide_NCxhnx": {
           "type": "slide",
           "disabled": true,
@@ -450,6 +462,7 @@
         "slide_gaJaQL",
         "slide_F9drqh",
         "slide_jLXRUJ",
+        "slide_XyewLH",
         "slide_NCxhnx",
         "slide_AdpFiK",
         "slide_tr4zW8"
