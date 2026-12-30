@@ -318,6 +318,18 @@
             "button_label": ""
           }
         },
+        "slide_Gz9Eyw": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/Espumante-amaranta-brut.webp",
+            "video_asset_name": "",
+            "title": "Espumante Amaranta",
+            "subtitle": "",
+            "link": "shopify://collections/espumantes-amaranta",
+            "button_label": ""
+          }
+        },
         "slide_JV3HVJ": {
           "type": "slide",
           "settings": {
@@ -336,21 +348,9 @@
             "media_type": "image",
             "image": "shopify://shop_images/Vino-escudo-de-casa-real_4bceea2e-b104-48f0-9ea3-0cc4b40d3b1c.webp",
             "video_asset_name": "",
-            "title": "Espumante",
+            "title": "Escudo de Casa Real",
             "subtitle": "",
             "link": "shopify://collections/vinos-escudo-de-casa-real",
-            "button_label": ""
-          }
-        },
-        "slide_Gz9Eyw": {
-          "type": "slide",
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/vino-medalla-real.webp",
-            "video_asset_name": "",
-            "title": "Vino",
-            "subtitle": "",
-            "link": "shopify://collections/vinos-medalla-real",
             "button_label": ""
           }
         },
@@ -395,9 +395,9 @@
       },
       "block_order": [
         "slide_RtRQtm",
+        "slide_Gz9Eyw",
         "slide_JV3HVJ",
         "slide_Tajw4Y",
-        "slide_Gz9Eyw",
         "slide_NCxhnx",
         "slide_AdpFiK",
         "slide_tr4zW8"
