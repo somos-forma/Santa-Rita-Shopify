@@ -310,9 +310,9 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/Medalla-Real-Reserva-Carmenere.png",
+            "image": "shopify://shop_images/Medalla-Real-Reserva-Carmenere.webp",
             "video_asset_name": "",
-            "title": "Medalla Real",
+            "title": "Medalla Real Reserva",
             "subtitle": "",
             "link": "shopify://collections/vinos-medalla-real",
             "button_label": ""
@@ -322,11 +322,11 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/vino-escudo-de-casa-real_276917d3-b1d7-4e49-aa42-bdb5ca070f8a.webp",
+            "image": "shopify://shop_images/Vino-Carmen-gran-reserva-sauvignon-blanc.webp",
             "video_asset_name": "",
-            "title": "Vino",
+            "title": "Carmen Gran Reserva",
             "subtitle": "",
-            "link": "shopify://collections/vinos-escudo-de-casa-real",
+            "link": "shopify://collections/vinos-carmen-gran-reserva",
             "button_label": ""
           }
         },
@@ -334,11 +334,11 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/espumante-carmen-frida-kahlo_ecba8a03-cd14-4a3f-8178-6c8b3a2c5435.webp",
+            "image": "shopify://shop_images/Vino-escudo-de-casa-real_4bceea2e-b104-48f0-9ea3-0cc4b40d3b1c.webp",
             "video_asset_name": "",
             "title": "Espumante",
             "subtitle": "",
-            "link": "shopify://products/vino-tinto-carmen-triple-c-red-blend",
+            "link": "shopify://collections/vinos-escudo-de-casa-real",
             "button_label": ""
           }
         },
