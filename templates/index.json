@@ -390,6 +390,18 @@
             "button_label": ""
           }
         },
+        "slide_jLXRUJ": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/Vino-carmen-winemaker_s.webp",
+            "video_asset_name": "",
+            "title": "Carmen Winemaker's",
+            "subtitle": "",
+            "link": "shopify://products/vino-tinto-carmen-winemakers-red-blend",
+            "button_label": ""
+          }
+        },
         "slide_NCxhnx": {
           "type": "slide",
           "disabled": true,
@@ -437,6 +449,7 @@
         "slide_Tajw4Y",
         "slide_gaJaQL",
         "slide_F9drqh",
+        "slide_jLXRUJ",
         "slide_NCxhnx",
         "slide_AdpFiK",
         "slide_tr4zW8"
