@@ -330,6 +330,18 @@
             "button_label": ""
           }
         },
+        "slide_nwapJn": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/Ramazzotti_c8176a80-91ad-498f-a302-9ef58a990b18.webp",
+            "video_asset_name": "",
+            "title": "Ramazzotti",
+            "subtitle": "",
+            "link": "shopify://products/ramazzotti-rosato",
+            "button_label": ""
+          }
+        },
         "slide_JV3HVJ": {
           "type": "slide",
           "settings": {
@@ -354,18 +366,6 @@
             "button_label": ""
           }
         },
-        "slide_F9drqh": {
-          "type": "slide",
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/Vino-Secret-Reserve.webp",
-            "video_asset_name": "",
-            "title": "Secret Reserve",
-            "subtitle": "",
-            "link": "shopify://collections/vinos-secret-reserve",
-            "button_label": ""
-          }
-        },
         "slide_gaJaQL": {
           "type": "slide",
           "settings": {
@@ -375,6 +375,18 @@
             "title": "Cerveza Corona",
             "subtitle": "",
             "link": "shopify://products/cerveza-corona-botella",
+            "button_label": ""
+          }
+        },
+        "slide_F9drqh": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/Vino-Secret-Reserve.webp",
+            "video_asset_name": "",
+            "title": "Secret Reserve",
+            "subtitle": "",
+            "link": "shopify://collections/vinos-secret-reserve",
             "button_label": ""
           }
         },
@@ -420,10 +432,11 @@
       "block_order": [
         "slide_RtRQtm",
         "slide_Gz9Eyw",
+        "slide_nwapJn",
         "slide_JV3HVJ",
         "slide_Tajw4Y",
-        "slide_F9drqh",
         "slide_gaJaQL",
+        "slide_F9drqh",
         "slide_NCxhnx",
         "slide_AdpFiK",
         "slide_tr4zW8"
